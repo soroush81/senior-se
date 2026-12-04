@@ -1,0 +1,52 @@
+month: 3
+slug: cache-async
+title: "Caching, Messaging and Async Systems"
+titleFa: "Caching، Messaging و سیستم‌های Async"
+difficulty: 3
+objectives:
+  - "الگوهای cache و invalidation"
+  - "queue و stream و delivery semantics"
+  - "rate limiting و job scheduling"
+targets: {SD: 3, DIST: 3}
+project: "سند طراحی یک notification system چندکاناله با queue، retry و rate limit"
+weeks:
+  - week: 10
+    theme: "Caching in Depth"
+    sessions:
+      - {day: 1, kind: CORE, title: "Cache patterns: cache-aside, read-through, write-through, write-behind", topics: [sd.cache-patterns]}
+      - {day: 2, kind: CORE, title: "Invalidation, TTLs and stale data", topics: [sd.cache-invalidation]}
+      - {day: 3, kind: CORE, title: "Cache stampedes and the thundering herd", topics: [sd.caching]}
+      - {day: 4, kind: CORE, title: "Distributed caches: Redis eviction and clustering", topics: [db.redis]}
+      - {day: 5, kind: CORE, title: "Multi-level caching and HTTP cache control at the CDN", topics: [sd.cdn]}
+      - {day: 6, kind: LAB, title: "Lab: caching for a product page under heavy read load", topics: [sd.cache-patterns, sd.cache-invalidation]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۰ و Weekly Assessment"}
+  - week: 11
+    theme: "Queues"
+    sessions:
+      - {day: 1, kind: CORE, title: "Why async: decoupling, smoothing load, retries", topics: [sd.queues-streaming]}
+      - {day: 2, kind: CORE, title: "Queues vs publish/subscribe", topics: [sd.messaging-models]}
+      - {day: 3, kind: CORE, title: "Delivery semantics: at-most-once, at-least-once, exactly-once", topics: [dist.delivery-semantics]}
+      - {day: 4, kind: CORE, title: "Idempotent consumers and deduplication", topics: [dist.idempotency]}
+      - {day: 5, kind: CORE, title: "Backpressure, poison messages and dead-letter queues", topics: [dist.backpressure-dlq]}
+      - {day: 6, kind: LAB, title: "Lab: async order processing with failures", topics: [sd.queues-streaming, dist.backpressure-dlq]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۱ و Weekly Assessment"}
+  - week: 12
+    theme: "Event Streaming"
+    sessions:
+      - {day: 1, kind: CORE, title: "Kafka architecture: brokers, topics, replication", topics: [dist.kafka]}
+      - {day: 2, kind: CORE, title: "Partitions, ordering and consumer groups", topics: [dist.kafka-partitions]}
+      - {day: 3, kind: CORE, title: "Kafka vs RabbitMQ: log vs broker", topics: [dist.kafka-vs-rabbitmq]}
+      - {day: 4, kind: CORE, title: "Event contracts and schema evolution", topics: [dist.schema-evolution]}
+      - {day: 5, kind: CORE, title: "Stream processing: windows, state and late events", topics: [dist.stream-processing]}
+      - {day: 6, kind: LAB, title: "Lab: an activity-feed event pipeline", topics: [dist.kafka-partitions, dist.stream-processing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۲ و Weekly Assessment"}
+  - week: 13
+    theme: "Rate Limiting and Scheduling"
+    sessions:
+      - {day: 1, kind: CORE, title: "Rate-limiting algorithms: token bucket, leaky bucket, windows", topics: [sd.rate-limiting]}
+      - {day: 2, kind: CORE, title: "Case study: distributed rate limiter", topics: [sd.case-rate-limiter]}
+      - {day: 3, kind: CORE, title: "Case study: distributed job scheduler", topics: [sd.case-job-scheduler]}
+      - {day: 4, kind: CORE, title: "Case study: notification system", topics: [sd.case-notifications]}
+      - {day: 5, kind: CORE, title: "Case study: news feed (fan-out on write vs read)", topics: [sd.case-twitter-timeline]}
+      - {day: 6, kind: LAB, title: "Lab: design review of your notification system", topics: [sd.case-notifications]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۳)"}

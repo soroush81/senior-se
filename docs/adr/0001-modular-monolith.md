@@ -1,4 +1,8 @@
 # ADR-0001: Modular monolith with Spring Modulith
+
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Status: Proposed · Date: 2026-12-04
 
 ## Context

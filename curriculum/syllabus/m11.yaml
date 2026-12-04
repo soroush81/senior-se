@@ -1,0 +1,51 @@
+month: 11
+slug: capstone-design
+title: "Capstone Design"
+titleFa: "پروژه‌ی طراحی نهایی"
+difficulty: 5
+objectives:
+  - "طراحی کامل یک سیستم بزرگ از requirements تا cost"
+  - "دفاع از تصمیم‌ها با trade-off و عدد"
+targets: {SD: 4.5, ARCH: 4, LEAD: 3.5}
+project: "Capstone: سند طراحی کامل یک سیستم بزرگ به انتخاب خودت، با RFC، ADRها و برنامه‌ی rollout"
+weeks:
+  - week: 44
+    theme: "Capstone: Scope and Requirements"
+    sessions:
+      - {day: 1, kind: CORE, title: "Choosing the capstone system and its scope", topics: [sd.design-doc]}
+      - {day: 2, kind: CORE, title: "Requirements and SLOs", topics: [sd.requirements, perf.slo]}
+      - {day: 3, kind: CORE, title: "Estimation and capacity", topics: [sd.estimation, perf.capacity-planning]}
+      - {day: 4, kind: CORE, title: "API design", topics: [sd.api-design]}
+      - {day: 5, kind: CORE, title: "Data model and storage choices", topics: [sd.data-modeling, db.sql-vs-nosql]}
+      - {day: 6, kind: LAB, title: "Lab: peer-style review of scope and requirements", topics: [sd.requirements]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۴ و Weekly Assessment"}
+  - week: 45
+    theme: "Capstone: High-Level Design"
+    sessions:
+      - {day: 1, kind: CORE, title: "High-level architecture", topics: [sd.hld-lld]}
+      - {day: 2, kind: CORE, title: "Service boundaries and communication", topics: [arch.decomposition, arch.service-communication]}
+      - {day: 3, kind: CORE, title: "Caching and async flows", topics: [sd.cache-patterns, sd.queues-streaming]}
+      - {day: 4, kind: CORE, title: "Consistency and transactions", topics: [dist.consistency-models, dist.saga]}
+      - {day: 5, kind: CORE, title: "ADRs for the key decisions", topics: [arch.adr]}
+      - {day: 6, kind: LAB, title: "Lab: architecture review of the high-level design", topics: [lead.architecture-review]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۵ و Weekly Assessment"}
+  - week: 46
+    theme: "Capstone: Scale and Reliability"
+    sessions:
+      - {day: 1, kind: CORE, title: "Scaling the bottlenecks", topics: [sd.scaling]}
+      - {day: 2, kind: CORE, title: "Failure modes and resilience", topics: [dist.circuit-breaker-bulkhead, sd.high-availability]}
+      - {day: 3, kind: CORE, title: "Observability plan", topics: [perf.observability]}
+      - {day: 4, kind: CORE, title: "Disaster recovery and multi-region", topics: [sd.disaster-recovery, dist.multi-region]}
+      - {day: 5, kind: CORE, title: "Security and threat model", topics: [sec.threat-modeling]}
+      - {day: 6, kind: LAB, title: "Lab: failure-injection walkthrough on paper", topics: [perf.chaos]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۶ و Weekly Assessment"}
+  - week: 47
+    theme: "Capstone: Cost, Rollout and Defense"
+    sessions:
+      - {day: 1, kind: CORE, title: "Cost model", topics: [sd.cost]}
+      - {day: 2, kind: CORE, title: "Rollout and migration plan", topics: [infra.deployment-strategies, lead.estimation-risk]}
+      - {day: 3, kind: CORE, title: "Writing the final design document", topics: [sd.design-doc]}
+      - {day: 4, kind: CORE, title: "Preparing the defense", topics: [lead.communication]}
+      - {day: 5, kind: PROJECT, title: "Capstone defense", topics: [lead.architecture-review]}
+      - {day: 6, kind: LAB, title: "Lab: defense rehearsal with hard questions", topics: [lead.communication]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱۱)"}

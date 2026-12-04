@@ -1,0 +1,51 @@
+month: 7
+slug: security-cases
+title: "Security and Classic Case Studies"
+titleFa: "امنیت و Case Studyهای کلاسیک"
+difficulty: 4
+objectives:
+  - "امنیت در طراحی: threat model، authn/authz"
+  - "case studyهای کلاسیک feed، video و location"
+targets: {SD: 4, SEC: 3}
+project: "سند طراحی کامل یک ride-hailing app"
+weeks:
+  - week: 28
+    theme: "Security by Design"
+    sessions:
+      - {day: 1, kind: CORE, title: "Threat modeling", topics: [sec.threat-modeling]}
+      - {day: 2, kind: CORE, title: "OAuth 2.0 and OpenID Connect", topics: [sec.oauth-oidc]}
+      - {day: 3, kind: CORE, title: "Sessions vs tokens, JWT pitfalls", topics: [sec.jwt]}
+      - {day: 4, kind: CORE, title: "Encryption in transit and at rest", topics: [sec.encryption]}
+      - {day: 5, kind: CORE, title: "Secrets management", topics: [sec.secrets]}
+      - {day: 6, kind: LAB, title: "Lab: threat model of a file-sharing service", topics: [sec.threat-modeling]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۸ و Weekly Assessment"}
+  - week: 29
+    theme: "Feeds and Search"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: Twitter/X timeline", topics: [sd.case-twitter-timeline]}
+      - {day: 2, kind: CORE, title: "Case study: Instagram", topics: [sd.case-instagram]}
+      - {day: 3, kind: CORE, title: "Case study: search autocomplete", topics: [sd.case-typeahead]}
+      - {day: 4, kind: CORE, title: "Case study: web crawler", topics: [sd.case-web-crawler]}
+      - {day: 5, kind: CORE, title: "Case study: search engine", topics: [sd.case-search-engine]}
+      - {day: 6, kind: LAB, title: "Lab: design a news feed in 45 minutes", topics: [sd.case-twitter-timeline]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۹ و Weekly Assessment"}
+  - week: 30
+    theme: "Video"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: YouTube", topics: [sd.case-youtube]}
+      - {day: 2, kind: CORE, title: "Case study: video upload and transcoding", topics: [sd.case-video-pipeline]}
+      - {day: 3, kind: CORE, title: "Case study: Netflix", topics: [sd.case-netflix]}
+      - {day: 4, kind: CORE, title: "CDNs at scale", topics: [sd.cdn]}
+      - {day: 5, kind: CORE, title: "Case study: live streaming", topics: [sd.case-live-streaming]}
+      - {day: 6, kind: LAB, title: "Lab: design a video platform in 45 minutes", topics: [sd.case-youtube]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۰ و Weekly Assessment"}
+  - week: 31
+    theme: "Location and Commerce"
+    sessions:
+      - {day: 1, kind: CORE, title: "Geospatial indexing: geohash and quadtrees", topics: [sd.geospatial]}
+      - {day: 2, kind: CORE, title: "Case study: Uber", topics: [sd.case-uber]}
+      - {day: 3, kind: CORE, title: "Case study: e-commerce platform", topics: [sd.case-ecommerce]}
+      - {day: 4, kind: CORE, title: "Case study: flash sale and inventory", topics: [sd.case-flash-sale]}
+      - {day: 5, kind: CORE, title: "Case study: hotel and ticket booking", topics: [sd.case-booking]}
+      - {day: 6, kind: LAB, title: "Lab: design a ride-hailing app in 45 minutes", topics: [sd.case-uber]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۷)"}

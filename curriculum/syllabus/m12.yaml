@@ -1,0 +1,61 @@
+month: 12
+slug: final
+title: "Interview Readiness and Final Evaluation"
+titleFa: "آمادگی مصاحبه و ارزیابی نهایی"
+difficulty: 5
+objectives:
+  - "آمادگی مصاحبه‌ی Senior / Tech Lead در system design"
+  - "ارزیابی نهایی فقط بر اساس شواهد"
+targets: {SD: 4.5, LEAD: 4}
+project: "پرونده‌ی شواهد: design docها، ADRها، RFC و mock interviewها"
+weeks:
+  - week: 48
+    theme: "Mock Interviews I"
+    sessions:
+      - {day: 1, kind: CORE, title: "Mock interview: URL shortener at global scale", topics: [sd.case-url-shortener, sd.interviewing]}
+      - {day: 2, kind: CORE, title: "Mock interview: notification system", topics: [sd.case-notifications, sd.interviewing]}
+      - {day: 3, kind: CORE, title: "Mock interview: rate limiter", topics: [sd.case-rate-limiter, sd.interviewing]}
+      - {day: 4, kind: CORE, title: "Mock interview: distributed cache", topics: [sd.case-distributed-cache, sd.interviewing]}
+      - {day: 5, kind: CORE, title: "Mock interview: job scheduler", topics: [sd.case-job-scheduler, sd.interviewing]}
+      - {day: 6, kind: LAB, title: "Lab: review your weakest interview", topics: [sd.interviewing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۸ و Weekly Assessment"}
+  - week: 49
+    theme: "Mock Interviews II"
+    sessions:
+      - {day: 1, kind: CORE, title: "Mock interview: Instagram", topics: [sd.case-instagram, sd.interviewing]}
+      - {day: 2, kind: CORE, title: "Mock interview: Uber", topics: [sd.case-uber, sd.interviewing]}
+      - {day: 3, kind: CORE, title: "Mock interview: collaborative editing", topics: [sd.case-collab-editing, sd.interviewing]}
+      - {day: 4, kind: CORE, title: "Mock interview: metrics system", topics: [sd.case-metrics-system, sd.interviewing]}
+      - {day: 5, kind: CORE, title: "Mock interview: ad click aggregation", topics: [sd.case-ad-aggregation, sd.interviewing]}
+      - {day: 6, kind: LAB, title: "Lab: review your weakest interview", topics: [sd.interviewing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۹ و Weekly Assessment"}
+  - week: 50
+    theme: "Leadership Scenarios"
+    sessions:
+      - {day: 1, kind: CORE, title: "Scenario: a design you disagree with", topics: [lead.conflict]}
+      - {day: 2, kind: CORE, title: "Scenario: a major incident in production", topics: [lead.incident-leadership]}
+      - {day: 3, kind: CORE, title: "Scenario: a deadline that doesn't fit the design", topics: [lead.estimation-risk]}
+      - {day: 4, kind: CORE, title: "Scenario: debt vs features", topics: [lead.tech-debt-prioritization]}
+      - {day: 5, kind: CORE, title: "Scenario: setting technical direction for a team", topics: [lead.strategy-culture]}
+      - {day: 6, kind: LAB, title: "Lab: presentation rehearsal with questions", topics: [lead.communication]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۵۰ و Weekly Assessment"}
+  - week: 51
+    theme: "Gaps"
+    sessions:
+      - {day: 1, kind: CORE, title: "Gap review: your weakest system design areas", topics: [sd.process]}
+      - {day: 2, kind: CORE, title: "Gap review: distributed systems", topics: [dist.consistency-models]}
+      - {day: 3, kind: CORE, title: "Gap review: data", topics: [sd.data-modeling]}
+      - {day: 4, kind: CORE, title: "Gap review: reliability", topics: [sd.high-availability]}
+      - {day: 5, kind: CORE, title: "Gap review: leadership", topics: [lead.decision-making]}
+      - {day: 6, kind: LAB, title: "Lab: final mock interview", topics: [sd.interviewing]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱۲)"}
+  - week: 52
+    theme: "Final Evaluation"
+    sessions:
+      - {day: 1, kind: EXAM, title: "Final: system design interview", topics: [sd.interviewing]}
+      - {day: 2, kind: EXAM, title: "Final: second system design interview", topics: [sd.interviewing]}
+      - {day: 3, kind: EXAM, title: "Final: architecture review", topics: [lead.architecture-review]}
+      - {day: 4, kind: EXAM, title: "Final: leadership interview", topics: [lead.communication]}
+      - {day: 5, kind: EXAM, title: "Final: capstone defense", topics: [sd.design-doc]}
+      - {day: 6, kind: EXAM, title: "Final: evidence review"}
+      - {day: 7, kind: EXAM, title: "گزارش نهایی آمادگی (Senior / Tech Lead) بر اساس شواهد"}

@@ -1,0 +1,52 @@
+month: 1
+slug: sd-foundations
+title: "System Design Foundations"
+titleFa: "مبانی System Design"
+difficulty: 2
+objectives:
+  - "فکر کردن به سیستم با trade-off، نه با ابزار"
+  - "requirements و تخمین عددی قبل از طراحی"
+  - "شبکه و API از دید طراح سیستم"
+targets: {SD: 2.5, CS: 2.5}
+project: "سند طراحی (design doc) یک URL shortener: requirements، تخمین، API، داده، scaling"
+weeks:
+  - week: 1
+    theme: "Thinking in Systems"
+    sessions:
+      - {day: 1, kind: CORE, title: "What system design is: components, trade-offs and a repeatable process", topics: [sd.process], lesson: m01/w01/d01-what-is-system-design}
+      - {day: 2, kind: CORE, title: "Requirements: functional vs non-functional, constraints and clarifying questions", topics: [sd.requirements], lesson: m01/w01/d02-requirements}
+      - {day: 3, kind: CORE, title: "Latency and throughput: percentiles, p99 and tail latency", topics: [sd.latency-throughput], lesson: m01/w01/d03-latency-throughput}
+      - {day: 4, kind: CORE, title: "Availability in numbers: nines, SLIs, SLOs and error budgets", topics: [perf.slo], lesson: m01/w01/d04-availability-slo}
+      - {day: 5, kind: CORE, title: "Back-of-the-envelope estimation: QPS, storage and bandwidth", topics: [sd.estimation], lesson: m01/w01/d05-estimation}
+      - {day: 6, kind: LAB, title: "Lab: requirements and estimates for a photo-sharing app", topics: [sd.requirements, sd.estimation], lesson: m01/w01/d06-lab-photo-sharing}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment", lesson: m01/w01/d07-review}
+  - week: 2
+    theme: "Networking for System Designers"
+    sessions:
+      - {day: 1, kind: CORE, title: "The life of a web request: DNS, TCP, TLS, HTTP, servers", topics: [cs.request-lifecycle]}
+      - {day: 2, kind: CORE, title: "TCP and UDP for designers: connections, handshake cost, head-of-line blocking", topics: [cs.tcp-ip]}
+      - {day: 3, kind: CORE, title: "HTTP/1.1, HTTP/2, HTTP/3: keep-alive and connection reuse", topics: [cs.http]}
+      - {day: 4, kind: CORE, title: "DNS: resolution, TTL, DNS-based load balancing and failover", topics: [cs.dns]}
+      - {day: 5, kind: CORE, title: "TLS and HTTPS: handshake cost and where TLS terminates", topics: [cs.tls]}
+      - {day: 6, kind: LAB, title: "Lab: latency budget of one request, end to end", topics: [sd.latency-throughput, cs.request-lifecycle]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲ و Weekly Assessment"}
+  - week: 3
+    theme: "APIs"
+    sessions:
+      - {day: 1, kind: CORE, title: "API styles: REST, RPC/gRPC, GraphQL and when to use each", topics: [sd.api-styles]}
+      - {day: 2, kind: CORE, title: "REST resource modeling, status codes and versioning", topics: [sd.api-design]}
+      - {day: 3, kind: CORE, title: "Pagination, filtering and idempotency keys", topics: [dist.idempotency]}
+      - {day: 4, kind: CORE, title: "Real-time APIs: polling, long polling, SSE, WebSockets", topics: [sd.real-time]}
+      - {day: 5, kind: CORE, title: "API gateway, BFF and authentication at the edge", topics: [arch.api-gateway]}
+      - {day: 6, kind: LAB, title: "Lab: the API of a URL shortener", topics: [sd.api-design]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳ و Weekly Assessment"}
+  - week: 4
+    theme: "Scaling Basics"
+    sessions:
+      - {day: 1, kind: CORE, title: "Vertical vs horizontal scaling and stateless services", topics: [sd.scaling]}
+      - {day: 2, kind: CORE, title: "Load balancing: L4 vs L7, algorithms, health checks", topics: [cs.load-balancing]}
+      - {day: 3, kind: CORE, title: "Caching: where to cache and what a hit ratio buys you", topics: [sd.caching]}
+      - {day: 4, kind: CORE, title: "CDNs and static content", topics: [sd.cdn]}
+      - {day: 5, kind: CORE, title: "Case study: URL shortener, end to end", topics: [sd.case-url-shortener]}
+      - {day: 6, kind: LAB, title: "Lab: scale the URL shortener 100x", topics: [sd.scaling, sd.case-url-shortener]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱)"}

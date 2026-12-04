@@ -1,5 +1,8 @@
 # Database Design (PostgreSQL 17, Flyway)
 
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Conventions: `bigint generated always as identity` PKs (internal), `uuid` public ids where exposed in URLs;
 `timestamptz` UTC; `created_at`/`updated_at` on every table; `version int` for optimistic locking on
 mutable aggregates; enums as `text` + `CHECK` (easier migrations than PG enums); JSONB only for
@@ -89,7 +92,7 @@ erDiagram
 ### competency
 | Table | Key columns |
 |---|---|
-| `competency_domains` | id, code ('JAVA','SPRING','CS','DB','ARCH','DIST','SD','INFRA','PERF','SEC','LEAD'), title |
+| `competency_domains` | id, code ('JAVA','SPRING','CS','DB','ARCH','DIST','SD','INFRA','PERF','SEC','LEAD'), title — *M2: created in the `curriculum` schema (code is the PK) because topics reference it; the competency module reads it there.* |
 | `evidence` | id, user_id, topic_id, source_type ('QUIZ','EXERCISE','LAB','PROJECT','REVIEW','EXAM','SELF','CODE_REVIEW'), source_id, score 0–1, difficulty 1–5, confidence 0–1, weight, occurred_at — append-only |
 | `topic_mastery` | user_id, topic_id, mastery 0–1, attempts, failures_recent, last_evidence_at, PK(user_id, topic_id) |
 | `competency_scores` | id, user_id, domain_id, level numeric(2,1) 0–5, gate_status jsonb, computed_at, evidence_count — history kept (one row per recomputation per day) |

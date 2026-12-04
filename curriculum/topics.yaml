@@ -1,0 +1,210 @@
+# Topic catalog. Each topic belongs to one competency domain
+# (CS, DB, ARCH, DIST, SD, INFRA, PERF, SEC, LEAD). The year is system-design centred (owner decision
+# 2026-12-04): no Java/Spring coding track.
+# level = the domain level (2..5) this topic mainly supports; requires = prerequisite topics (must form a DAG).
+topics:
+
+
+  # --- CS ---
+  - {slug: cs.threads-scheduling, domain: CS, title: "Processes, threads, context switch and scheduling", level: 2}
+  - {slug: cs.os-memory-io, domain: CS, title: "Virtual memory, page cache, file I/O and syscalls", level: 3, requires: [cs.threads-scheduling]}
+  - {slug: cs.tcp-ip, domain: CS, title: "TCP/IP, handshake, flow and congestion control", level: 2}
+  - {slug: cs.http, domain: CS, title: "HTTP/1.1, HTTP/2, HTTP/3 and connection pooling", level: 3, requires: [cs.tcp-ip]}
+  - {slug: cs.dns, domain: CS, title: "DNS resolution, TTL and failure modes", level: 2}
+  - {slug: cs.tls, domain: CS, title: "TLS 1.3, certificates and mTLS", level: 3, requires: [cs.tcp-ip]}
+  - {slug: cs.load-balancing, domain: CS, title: "L4 vs L7 load balancing and health checks", level: 3, requires: [cs.http]}
+
+  # --- DB ---
+  - {slug: db.internals, domain: DB, title: "Relational internals and PostgreSQL architecture (WAL, buffers)", level: 3}
+  - {slug: db.indexing, domain: DB, title: "B-tree, hash and composite indexes", level: 3, requires: [db.internals]}
+  - {slug: db.query-plans, domain: DB, title: "Execution plans and EXPLAIN ANALYZE", level: 3, requires: [db.indexing]}
+  - {slug: db.normalization, domain: DB, title: "Normalization and denormalization", level: 2}
+  - {slug: db.acid, domain: DB, title: "ACID", level: 2}
+  - {slug: db.isolation-levels, domain: DB, title: "Isolation levels and anomalies", level: 3, requires: [db.acid]}
+  - {slug: db.mvcc, domain: DB, title: "MVCC in PostgreSQL", level: 4, requires: [db.isolation-levels, db.internals]}
+  - {slug: db.locking, domain: DB, title: "Locking, deadlocks, optimistic vs pessimistic", level: 3, requires: [db.isolation-levels]}
+  - {slug: db.connection-pooling, domain: DB, title: "Connection pooling and HikariCP sizing", level: 3}
+  - {slug: db.replication, domain: DB, title: "Database replication", level: 3}
+  - {slug: db.partitioning-sharding, domain: DB, title: "Partitioning and sharding", level: 4, requires: [db.indexing]}
+  - {slug: db.sql-vs-nosql, domain: DB, title: "SQL vs NoSQL trade-offs", level: 3}
+  - {slug: db.redis, domain: DB, title: "Redis data structures, persistence and eviction", level: 3}
+
+  # --- ARCH ---
+  - {slug: arch.characteristics, domain: ARCH, title: "Architectural characteristics and quality attributes", level: 2}
+  - {slug: arch.coupling-cohesion, domain: ARCH, title: "Coupling, cohesion and connascence", level: 3}
+  - {slug: arch.layered, domain: ARCH, title: "Layered architecture", level: 2}
+  - {slug: arch.tradeoffs, domain: ARCH, title: "Architecture trade-off analysis", level: 3, requires: [arch.characteristics]}
+  - {slug: arch.clean-hexagonal, domain: ARCH, title: "Clean, hexagonal and onion architecture", level: 3, requires: [arch.layered, arch.coupling-cohesion]}
+  - {slug: arch.modular-monolith, domain: ARCH, title: "Modular monolith", level: 3, requires: [arch.coupling-cohesion]}
+  - {slug: arch.microservices, domain: ARCH, title: "Microservices and their real costs", level: 3, requires: [arch.modular-monolith]}
+  - {slug: arch.ddd-strategic, domain: ARCH, title: "Strategic DDD, bounded contexts and context mapping", level: 3}
+  - {slug: arch.event-storming, domain: ARCH, title: "Event storming", level: 3, requires: [arch.ddd-strategic]}
+  - {slug: arch.ddd-tactical, domain: ARCH, title: "Aggregates, entities, value objects, domain events", level: 3, requires: [arch.ddd-strategic]}
+  - {slug: arch.cqrs, domain: ARCH, title: "CQRS", level: 4, requires: [arch.ddd-tactical]}
+  - {slug: arch.event-sourcing, domain: ARCH, title: "Event sourcing and when not to use it", level: 4, requires: [arch.cqrs]}
+  - {slug: arch.adr, domain: ARCH, title: "Architecture decision records", level: 2}
+  - {slug: arch.evolutionary, domain: ARCH, title: "Evolutionary architecture and fitness functions", level: 4, requires: [arch.characteristics]}
+  - {slug: arch.architecture-testing, domain: ARCH, title: "Architecture tests (ArchUnit, Modulith)", level: 3}
+  - {slug: arch.eda, domain: ARCH, title: "Event-driven architecture", level: 3}
+  - {slug: arch.service-communication, domain: ARCH, title: "REST, gRPC, API gateway and service mesh", level: 3}
+  - {slug: arch.tech-debt, domain: ARCH, title: "Technical debt and migration strategies", level: 4}
+  - {slug: arch.multi-tenancy, domain: ARCH, title: "Multi-tenant SaaS isolation models", level: 4}
+
+  # --- DIST ---
+  - {slug: dist.fundamentals, domain: DIST, title: "Fallacies, partitions and partial failures", level: 2}
+  - {slug: dist.cap-pacelc, domain: DIST, title: "CAP and PACELC", level: 3, requires: [dist.fundamentals]}
+  - {slug: dist.consistency-models, domain: DIST, title: "Consistency models", level: 3, requires: [dist.cap-pacelc]}
+  - {slug: dist.two-phase-commit, domain: DIST, title: "Distributed transactions and 2PC", level: 3, requires: [db.acid, dist.fundamentals]}
+  - {slug: dist.saga, domain: DIST, title: "Saga, choreography vs orchestration", level: 3, requires: [dist.two-phase-commit]}
+  - {slug: dist.outbox, domain: DIST, title: "Transactional outbox", level: 3, requires: [db.acid]}
+  - {slug: dist.idempotency, domain: DIST, title: "Idempotency", level: 3}
+  - {slug: dist.retries, domain: DIST, title: "Retries, backoff and jitter", level: 3, requires: [dist.idempotency]}
+  - {slug: dist.circuit-breaker-bulkhead, domain: DIST, title: "Circuit breaker, bulkhead and timeouts", level: 3, requires: [dist.retries]}
+  - {slug: dist.service-discovery, domain: DIST, title: "Service discovery", level: 3}
+  - {slug: dist.replication, domain: DIST, title: "Replication strategies", level: 3, requires: [dist.consistency-models]}
+  - {slug: dist.distributed-locking, domain: DIST, title: "Distributed locking and its dangers", level: 4, requires: [dist.fundamentals]}
+  - {slug: dist.consensus-raft, domain: DIST, title: "Leader election, consensus and Raft", level: 4, requires: [dist.replication]}
+  - {slug: dist.delivery-semantics, domain: DIST, title: "Message ordering and delivery semantics", level: 4, requires: [dist.idempotency]}
+  - {slug: dist.kafka, domain: DIST, title: "Kafka architecture, partitions, consumer groups, ISR", level: 3, requires: [dist.delivery-semantics]}
+  - {slug: dist.kafka-vs-rabbitmq, domain: DIST, title: "Kafka vs RabbitMQ", level: 3, requires: [dist.kafka]}
+  - {slug: dist.schema-evolution, domain: DIST, title: "Event contracts and schema evolution", level: 4}
+  - {slug: dist.tracing, domain: DIST, title: "Distributed tracing", level: 3}
+  - {slug: dist.cdc, domain: DIST, title: "Change data capture and DLQs", level: 4, requires: [dist.outbox]}
+  - {slug: dist.multi-region, domain: DIST, title: "Multi-region consistency, HA and DR", level: 5, requires: [dist.replication]}
+  - {slug: dist.stream-processing, domain: DIST, title: "Stream processing and backpressure", level: 4}
+
+  # --- SD ---
+  - {slug: sd.estimation, domain: SD, title: "Back-of-the-envelope estimation", level: 2}
+  - {slug: sd.requirements, domain: SD, title: "Functional and non-functional requirements", level: 2}
+  - {slug: sd.api-design, domain: SD, title: "API design and resource modeling", level: 2}
+  - {slug: sd.data-modeling, domain: SD, title: "Data modeling for system design", level: 3}
+  - {slug: sd.hld-lld, domain: SD, title: "High-level vs low-level design", level: 3}
+  - {slug: sd.scaling, domain: SD, title: "Horizontal vs vertical scaling", level: 3}
+  - {slug: sd.caching, domain: SD, title: "Caching strategies and stampedes", level: 3}
+  - {slug: sd.cdn, domain: SD, title: "CDN", level: 3}
+  - {slug: sd.queues-streaming, domain: SD, title: "Message queues and event streaming", level: 3}
+  - {slug: sd.rate-limiting, domain: SD, title: "Rate limiting", level: 3}
+  - {slug: sd.high-availability, domain: SD, title: "Fault tolerance and high availability", level: 3}
+  - {slug: sd.disaster-recovery, domain: SD, title: "Disaster recovery, RPO and RTO", level: 4}
+  - {slug: sd.cost, domain: SD, title: "Cost-aware architecture", level: 4}
+  - {slug: sd.search, domain: SD, title: "Search architecture", level: 4}
+  - {slug: sd.real-time, domain: SD, title: "Real-time systems", level: 4}
+  - {slug: sd.interviewing, domain: SD, title: "System design interview method", level: 3}
+  - {slug: sd.case-url-shortener, domain: SD, title: "Case study: URL shortener", level: 3}
+  - {slug: sd.case-whatsapp, domain: SD, title: "Case study: WhatsApp", level: 4}
+  - {slug: sd.case-instagram, domain: SD, title: "Case study: Instagram", level: 4}
+  - {slug: sd.case-twitter-timeline, domain: SD, title: "Case study: Twitter/X timeline", level: 4}
+  - {slug: sd.case-youtube, domain: SD, title: "Case study: YouTube", level: 4}
+  - {slug: sd.case-netflix, domain: SD, title: "Case study: Netflix", level: 4}
+  - {slug: sd.case-uber, domain: SD, title: "Case study: Uber", level: 4}
+  - {slug: sd.case-payments, domain: SD, title: "Case study: Payment processing", level: 4}
+  - {slug: sd.case-notifications, domain: SD, title: "Case study: Notification system", level: 3}
+  - {slug: sd.case-ecommerce, domain: SD, title: "Case study: E-commerce platform", level: 4}
+  - {slug: sd.case-job-scheduler, domain: SD, title: "Case study: Distributed job scheduler", level: 4}
+  - {slug: sd.case-rate-limiter, domain: SD, title: "Case study: API rate limiter", level: 3}
+  - {slug: sd.case-chat, domain: SD, title: "Case study: Real-time chat system", level: 4}
+  - {slug: sd.case-search-engine, domain: SD, title: "Case study: Search engine", level: 5}
+  - {slug: sd.case-file-storage, domain: SD, title: "Case study: Cloud file storage", level: 5}
+
+  # --- INFRA ---
+  - {slug: infra.linux, domain: INFRA, title: "Linux essentials for backend engineers", level: 2}
+  - {slug: infra.docker, domain: INFRA, title: "Docker and container internals", level: 3, requires: [infra.linux]}
+  - {slug: infra.kubernetes, domain: INFRA, title: "Kubernetes core objects, probes and resources", level: 3, requires: [infra.docker]}
+  - {slug: infra.helm, domain: INFRA, title: "Helm", level: 3, requires: [infra.kubernetes]}
+  - {slug: infra.ci-cd, domain: INFRA, title: "CI/CD and GitHub Actions", level: 3}
+  - {slug: infra.deployment-strategies, domain: INFRA, title: "Rolling, blue-green and canary deployments", level: 3, requires: [infra.kubernetes]}
+  - {slug: infra.autoscaling, domain: INFRA, title: "Autoscaling (HPA)", level: 4, requires: [infra.kubernetes]}
+  - {slug: infra.cloud-aws, domain: INFRA, title: "Cloud fundamentals and AWS architecture", level: 3}
+  - {slug: infra.iac-terraform, domain: INFRA, title: "Infrastructure as code with Terraform", level: 3}
+
+  # --- PERF ---
+  - {slug: perf.engineering, domain: PERF, title: "Performance engineering method", level: 3}
+  - {slug: perf.load-testing, domain: PERF, title: "Load and stress testing", level: 3}
+  - {slug: perf.observability, domain: PERF, title: "Metrics, logs, traces and OpenTelemetry", level: 3}
+  - {slug: perf.slo, domain: PERF, title: "SLI, SLO, SLA and error budgets", level: 3}
+  - {slug: perf.incidents, domain: PERF, title: "Incident management and blameless postmortems", level: 3}
+
+  # --- SEC ---
+  - {slug: sec.owasp, domain: SEC, title: "OWASP Top 10", level: 2}
+  - {slug: sec.oauth-oidc, domain: SEC, title: "OAuth 2.0 and OpenID Connect", level: 3}
+  - {slug: sec.jwt, domain: SEC, title: "JWT and common mistakes", level: 3, requires: [sec.oauth-oidc]}
+  - {slug: sec.encryption, domain: SEC, title: "Encryption at rest and in transit", level: 3, requires: [cs.tls]}
+  - {slug: sec.secrets, domain: SEC, title: "Secrets management", level: 3}
+  - {slug: sec.password-storage, domain: SEC, title: "Password storage and session security", level: 3}
+
+  # --- LEAD ---
+  - {slug: lead.decision-making, domain: LEAD, title: "Technical decision making", level: 3}
+  - {slug: lead.architecture-review, domain: LEAD, title: "Architecture reviews", level: 4}
+  - {slug: lead.rfc-writing, domain: LEAD, title: "RFC and ADR writing", level: 3}
+  - {slug: lead.code-review, domain: LEAD, title: "Code reviews", level: 3}
+  - {slug: lead.mentoring, domain: LEAD, title: "Mentoring", level: 3}
+  - {slug: lead.standards-docs, domain: LEAD, title: "Engineering standards and documentation", level: 3}
+  - {slug: lead.communication, domain: LEAD, title: "Engineering and stakeholder communication", level: 3}
+  - {slug: lead.estimation-risk, domain: LEAD, title: "Project estimation and risk management", level: 4}
+  - {slug: lead.tech-debt-prioritization, domain: LEAD, title: "Technical debt prioritization", level: 4}
+  - {slug: lead.collaboration, domain: LEAD, title: "Cross-team collaboration", level: 4}
+  - {slug: lead.conflict, domain: LEAD, title: "Conflict resolution", level: 4}
+  - {slug: lead.incident-leadership, domain: LEAD, title: "Incident leadership", level: 4}
+  - {slug: lead.strategy-culture, domain: LEAD, title: "Team technical strategy and engineering culture", level: 5}
+
+  # --- added for the system-design-centred plan ---
+  - {slug: sd.process, domain: SD, title: "The system design process and thinking in trade-offs", level: 2}
+  - {slug: sd.latency-throughput, domain: SD, title: "Latency, throughput, percentiles and tail latency", level: 2}
+  - {slug: cs.request-lifecycle, domain: CS, title: "The life of a web request, end to end", level: 2}
+  - {slug: sd.api-styles, domain: SD, title: "API styles: REST, RPC/gRPC, GraphQL", level: 2}
+  - {slug: arch.api-gateway, domain: ARCH, title: "API gateway and backend-for-frontend", level: 3, requires: [sd.api-design]}
+  - {slug: db.storage-engines, domain: DB, title: "Storage engines: B-trees vs LSM-trees, WAL", level: 3, requires: [db.internals]}
+  - {slug: db.read-replicas, domain: DB, title: "Read replicas and replication lag", level: 3, requires: [db.replication]}
+  - {slug: dist.consistent-hashing, domain: DIST, title: "Consistent hashing", level: 3}
+  - {slug: db.hot-partitions, domain: DB, title: "Hot keys, hot partitions and resharding", level: 4, requires: [db.partitioning-sharding]}
+  - {slug: db.kv-document, domain: DB, title: "Key-value and document stores", level: 3, requires: [db.sql-vs-nosql]}
+  - {slug: db.wide-column, domain: DB, title: "Wide-column stores", level: 4, requires: [db.sql-vs-nosql]}
+  - {slug: db.specialized, domain: DB, title: "Time-series, graph and other specialized databases", level: 3, requires: [db.sql-vs-nosql]}
+  - {slug: sd.object-storage, domain: SD, title: "Object (blob) storage", level: 3}
+  - {slug: db.oltp-olap, domain: DB, title: "OLTP vs OLAP, data warehouses and lakes", level: 3}
+  - {slug: sd.cache-patterns, domain: SD, title: "Cache-aside, read-through, write-through, write-behind", level: 3, requires: [sd.caching]}
+  - {slug: sd.cache-invalidation, domain: SD, title: "Cache invalidation, TTLs and consistency", level: 3, requires: [sd.cache-patterns]}
+  - {slug: sd.messaging-models, domain: SD, title: "Point-to-point queues vs publish/subscribe", level: 3, requires: [sd.queues-streaming]}
+  - {slug: dist.backpressure-dlq, domain: DIST, title: "Backpressure, poison messages and dead-letter queues", level: 3, requires: [sd.queues-streaming]}
+  - {slug: dist.kafka-partitions, domain: DIST, title: "Partitions, ordering and consumer groups", level: 3, requires: [dist.kafka]}
+  - {slug: dist.time-clocks, domain: DIST, title: "Time, clocks and ordering of events", level: 3, requires: [dist.fundamentals]}
+  - {slug: dist.conflict-resolution, domain: DIST, title: "Conflict resolution, last-write-wins and CRDTs", level: 4, requires: [dist.consistency-models]}
+  - {slug: dist.quorums, domain: DIST, title: "Quorums and leaderless replication", level: 4, requires: [dist.replication]}
+  - {slug: dist.leader-election, domain: DIST, title: "Leader election, leases and fencing", level: 4, requires: [dist.replication]}
+  - {slug: dist.coordination, domain: DIST, title: "Coordination services (ZooKeeper, etcd)", level: 4, requires: [dist.consensus-raft]}
+  - {slug: dist.load-shedding, domain: DIST, title: "Load shedding and graceful degradation", level: 3, requires: [dist.circuit-breaker-bulkhead]}
+  - {slug: dist.failure-detection, domain: DIST, title: "Health checks and failure detection", level: 3, requires: [dist.fundamentals]}
+  - {slug: sd.case-presence, domain: SD, title: "Case study: online presence", level: 4}
+  - {slug: sd.case-ledger, domain: SD, title: "Case study: ledger and double-entry bookkeeping", level: 4}
+  - {slug: arch.decomposition, domain: ARCH, title: "Service boundaries and decomposition", level: 3, requires: [arch.coupling-cohesion]}
+  - {slug: arch.data-ownership, domain: ARCH, title: "Data ownership and sharing between services", level: 4, requires: [arch.microservices]}
+  - {slug: perf.alerting, domain: PERF, title: "Alerting on symptoms", level: 3, requires: [perf.slo]}
+  - {slug: perf.capacity-planning, domain: PERF, title: "Capacity planning", level: 3, requires: [sd.estimation]}
+  - {slug: sd.failover, domain: SD, title: "Redundancy and failover patterns", level: 3, requires: [sd.high-availability]}
+  - {slug: sd.backups, domain: SD, title: "Backups and restore testing", level: 3}
+  - {slug: perf.queueing, domain: PERF, title: "Queueing basics and Little's law", level: 3}
+  - {slug: perf.chaos, domain: PERF, title: "Chaos engineering", level: 4, requires: [sd.high-availability]}
+  - {slug: sec.threat-modeling, domain: SEC, title: "Threat modeling", level: 3}
+  - {slug: sd.case-typeahead, domain: SD, title: "Case study: search autocomplete", level: 4}
+  - {slug: sd.case-web-crawler, domain: SD, title: "Case study: web crawler", level: 4}
+  - {slug: sd.case-video-pipeline, domain: SD, title: "Case study: video upload and transcoding pipeline", level: 4}
+  - {slug: sd.case-live-streaming, domain: SD, title: "Case study: live streaming", level: 5}
+  - {slug: sd.geospatial, domain: SD, title: "Geospatial indexing (geohash, quadtree)", level: 4}
+  - {slug: sd.case-flash-sale, domain: SD, title: "Case study: flash sale and inventory", level: 4}
+  - {slug: sd.case-collab-editing, domain: SD, title: "Case study: collaborative editing", level: 5, requires: [dist.conflict-resolution]}
+  - {slug: sd.case-metrics-system, domain: SD, title: "Case study: metrics and monitoring system", level: 4}
+  - {slug: sd.case-kv-store, domain: SD, title: "Case study: distributed key-value store", level: 5, requires: [dist.quorums]}
+  - {slug: sd.case-distributed-cache, domain: SD, title: "Case study: distributed cache", level: 4}
+  - {slug: sd.case-message-queue, domain: SD, title: "Case study: distributed message queue", level: 5}
+  - {slug: sd.case-id-generator, domain: SD, title: "Case study: unique ID generator", level: 3}
+  - {slug: sd.case-booking, domain: SD, title: "Case study: hotel/ticket booking", level: 4}
+  - {slug: sd.case-ad-aggregation, domain: SD, title: "Case study: ad click aggregation", level: 5}
+  - {slug: sd.case-leaderboard, domain: SD, title: "Case study: real-time leaderboard", level: 3}
+  - {slug: dist.batch-vs-stream, domain: DIST, title: "Batch vs stream processing", level: 3}
+  - {slug: sd.data-pipelines, domain: SD, title: "Data pipelines, ETL and ELT", level: 3}
+  - {slug: sd.geo-routing, domain: SD, title: "Geo-routing, anycast and global load balancing", level: 4}
+  - {slug: sd.data-residency, domain: SD, title: "Data residency and compliance constraints", level: 4}
+  - {slug: sd.case-recommendations, domain: SD, title: "Case study: recommendation system", level: 5}
+  - {slug: sd.case-fraud, domain: SD, title: "Case study: real-time fraud detection", level: 5}
+  - {slug: lead.build-vs-buy, domain: LEAD, title: "Build vs buy decisions", level: 4}
+  - {slug: sd.design-doc, domain: SD, title: "Writing a system design document", level: 3}

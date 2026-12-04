@@ -1,0 +1,62 @@
+month: 2
+slug: data
+title: "Data and Databases"
+titleFa: "داده و پایگاه‌داده"
+difficulty: 3
+objectives:
+  - "مدل‌سازی داده و index برای الگوی دسترسی"
+  - "transaction و isolation در عمل"
+  - "replication، sharding و انتخاب نوع ذخیره‌ساز"
+targets: {DB: 3, SD: 3}
+project: "سند طراحی لایه‌ی داده‌ی یک فروشگاه اینترنتی: schema، index، replication، sharding"
+weeks:
+  - week: 5
+    theme: "Relational Data Modeling"
+    sessions:
+      - {day: 1, kind: CORE, title: "Data modeling from access patterns", topics: [sd.data-modeling]}
+      - {day: 2, kind: CORE, title: "Normalization and deliberate denormalization", topics: [db.normalization]}
+      - {day: 3, kind: CORE, title: "Indexes: B-tree, composite and covering indexes", topics: [db.indexing]}
+      - {day: 4, kind: CORE, title: "Reading query plans: why a query is slow", topics: [db.query-plans]}
+      - {day: 5, kind: CORE, title: "Storage engines: B-trees vs LSM-trees and the write-ahead log", topics: [db.storage-engines]}
+      - {day: 6, kind: LAB, title: "Lab: schema and indexes for a product catalog", topics: [sd.data-modeling, db.indexing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۵ و Weekly Assessment"}
+  - week: 6
+    theme: "Transactions"
+    sessions:
+      - {day: 1, kind: CORE, title: "ACID: what each letter really promises", topics: [db.acid]}
+      - {day: 2, kind: CORE, title: "Isolation levels and anomalies", topics: [db.isolation-levels]}
+      - {day: 3, kind: CORE, title: "MVCC: how readers and writers avoid blocking", topics: [db.mvcc]}
+      - {day: 4, kind: CORE, title: "Locking: optimistic vs pessimistic, deadlocks", topics: [db.locking]}
+      - {day: 5, kind: CORE, title: "The database as a bottleneck: connections and pooling", topics: [db.connection-pooling]}
+      - {day: 6, kind: LAB, title: "Lab: prevent double booking in a ticketing system", topics: [db.locking, db.isolation-levels]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۶ و Weekly Assessment"}
+  - week: 7
+    theme: "Scaling Databases"
+    sessions:
+      - {day: 1, kind: CORE, title: "Replication: leader-follower, synchronous vs asynchronous", topics: [db.replication]}
+      - {day: 2, kind: CORE, title: "Read replicas and replication lag", topics: [db.read-replicas]}
+      - {day: 3, kind: CORE, title: "Partitioning and sharding strategies", topics: [db.partitioning-sharding]}
+      - {day: 4, kind: CORE, title: "Consistent hashing", topics: [dist.consistent-hashing]}
+      - {day: 5, kind: CORE, title: "Hot keys, hot partitions and resharding", topics: [db.hot-partitions]}
+      - {day: 6, kind: LAB, title: "Lab: shard a users and posts dataset", topics: [db.partitioning-sharding, dist.consistent-hashing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۷ و Weekly Assessment"}
+  - week: 8
+    theme: "Beyond Relational"
+    sessions:
+      - {day: 1, kind: CORE, title: "SQL vs NoSQL: choosing by workload, not by fashion", topics: [db.sql-vs-nosql]}
+      - {day: 2, kind: CORE, title: "Key-value and document stores", topics: [db.kv-document]}
+      - {day: 3, kind: CORE, title: "Wide-column stores", topics: [db.wide-column]}
+      - {day: 4, kind: CORE, title: "Redis: data structures, persistence and eviction", topics: [db.redis]}
+      - {day: 5, kind: CORE, title: "Time-series, graph and search engines as databases", topics: [db.specialized]}
+      - {day: 6, kind: LAB, title: "Lab: pick the storage for four different workloads", topics: [db.sql-vs-nosql]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۸ و Weekly Assessment"}
+  - week: 9
+    theme: "Files, Search and Analytics"
+    sessions:
+      - {day: 1, kind: CORE, title: "Object storage for files, images and video", topics: [sd.object-storage]}
+      - {day: 2, kind: CORE, title: "Search: inverted indexes and a search architecture", topics: [sd.search]}
+      - {day: 3, kind: CORE, title: "OLTP vs OLAP: warehouses and lakes", topics: [db.oltp-olap]}
+      - {day: 4, kind: CORE, title: "Case study: cloud file storage", topics: [sd.case-file-storage]}
+      - {day: 5, kind: CORE, title: "Case study: the Instagram data layer", topics: [sd.case-instagram]}
+      - {day: 6, kind: LAB, title: "Lab: storage design for a photo-sharing app", topics: [sd.object-storage, sd.data-modeling]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۲)"}

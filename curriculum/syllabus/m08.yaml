@@ -1,0 +1,52 @@
+month: 8
+slug: advanced-cases
+title: "Advanced Case Studies"
+titleFa: "Case Studyهای پیشرفته"
+difficulty: 5
+objectives:
+  - "طراحی خود زیرساخت‌ها: KV store، cache، queue"
+  - "سیستم‌های داده‌محور و real-time"
+  - "روش مصاحبه‌ی system design"
+targets: {SD: 4, DIST: 4}
+project: "سند طراحی یک distributed key-value store"
+weeks:
+  - week: 32
+    theme: "Collaboration and Monitoring"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: cloud file sync and conflicts", topics: [sd.case-file-storage, dist.conflict-resolution]}
+      - {day: 2, kind: CORE, title: "Case study: collaborative editing", topics: [sd.case-collab-editing]}
+      - {day: 3, kind: CORE, title: "Case study: metrics and monitoring system", topics: [sd.case-metrics-system]}
+      - {day: 4, kind: CORE, title: "Case study: real-time leaderboard", topics: [sd.case-leaderboard]}
+      - {day: 5, kind: CORE, title: "Case study: unique ID generator", topics: [sd.case-id-generator]}
+      - {day: 6, kind: LAB, title: "Lab: design a monitoring system in 45 minutes", topics: [sd.case-metrics-system]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۲ و Weekly Assessment"}
+  - week: 33
+    theme: "Building the Building Blocks"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: distributed key-value store", topics: [sd.case-kv-store]}
+      - {day: 2, kind: CORE, title: "Case study: distributed cache", topics: [sd.case-distributed-cache]}
+      - {day: 3, kind: CORE, title: "Case study: distributed message queue", topics: [sd.case-message-queue]}
+      - {day: 4, kind: CORE, title: "Case study: distributed job scheduler, revisited", topics: [sd.case-job-scheduler]}
+      - {day: 5, kind: CORE, title: "Case study: rate limiter at global scale", topics: [sd.case-rate-limiter]}
+      - {day: 6, kind: LAB, title: "Lab: design a key-value store in 45 minutes", topics: [sd.case-kv-store]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۳ و Weekly Assessment"}
+  - week: 34
+    theme: "Money and Data"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: payment system, deep dive", topics: [sd.case-payments]}
+      - {day: 2, kind: CORE, title: "Case study: digital wallet and ledger", topics: [sd.case-ledger]}
+      - {day: 3, kind: CORE, title: "Case study: ad click aggregation", topics: [sd.case-ad-aggregation]}
+      - {day: 4, kind: CORE, title: "Batch vs stream processing", topics: [dist.batch-vs-stream]}
+      - {day: 5, kind: CORE, title: "Data pipelines: ETL and ELT", topics: [sd.data-pipelines]}
+      - {day: 6, kind: LAB, title: "Lab: design ad click aggregation in 45 minutes", topics: [sd.case-ad-aggregation]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۴ و Weekly Assessment"}
+  - week: 35
+    theme: "The System Design Interview"
+    sessions:
+      - {day: 1, kind: CORE, title: "The interview method: structure and time management", topics: [sd.interviewing]}
+      - {day: 2, kind: CORE, title: "Mock interview: chat system", topics: [sd.case-chat, sd.interviewing]}
+      - {day: 3, kind: CORE, title: "Mock interview: news feed", topics: [sd.case-twitter-timeline, sd.interviewing]}
+      - {day: 4, kind: CORE, title: "Mock interview: file storage", topics: [sd.case-file-storage, sd.interviewing]}
+      - {day: 5, kind: CORE, title: "Mock interview: payment system", topics: [sd.case-payments, sd.interviewing]}
+      - {day: 6, kind: LAB, title: "Lab: self-review of your four mock interviews", topics: [sd.interviewing]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۸)"}

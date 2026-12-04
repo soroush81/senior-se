@@ -1,12 +1,16 @@
 # Technical Dependencies, External Services and Costs
 
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Nothing below is assumed to work until it has been configured and tested. Prices: Anthropic first-party
 list prices as of the design date (Nov 2026 snapshot) — **verify on the pricing page before approving spend**.
 
 ## 1. External services
 | Service | Needed for | Credential | Cost | When |
 |---|---|---|---|---|
-| **Anthropic Claude API** | Mentor, grading, lesson generation, radar, reports | `ANTHROPIC_API_KEY` (Console account, prepaid credits) | Pay per token (below) | M3/M6 |
+| ~~Anthropic Claude API~~ | Not used (ADR-0009) | none | **$0** | optional later |
+| Claude subscription (Claude Code) | Lesson writing, grading, mentor answers, reports, through repo commands + Agent Bridge | owner's existing plan | $0 extra (uses plan limits) | from M3 |
 | **Telegram Bot API** | Bot | `TELEGRAM_BOT_TOKEN` from @BotFather | Free | M7 |
 | **Public HTTPS host** | Webhook mode + 24/7 notifications | SSH key to server; domain optional | ~$5–10/month small VPS (+ ~$10/yr domain, optional) | M7/M14 (local polling works without it) |
 | **GitHub** (repo + Actions) | CI | existing | Free tier minutes for private repos (limited; enough for this project if builds are cached) | M0 |
@@ -22,7 +26,7 @@ Testcontainers, WireMock, JUnit 5, Mockito, AssertJ, JMH (learning projects);
 React, TypeScript, Vite, Mantine, React Router, TanStack Query, react-markdown, Shiki, Mermaid, Vitest,
 Testing Library, Playwright; fonts Vazirmatn + JetBrains Mono (OFL).
 
-## 3. LLM cost estimate (all on `claude-opus-5-5`: $4 / 1M input, $20 / 1M output; cache reads $0.20 / 1M; batch −50%)
+## 3. LLM API cost estimate (NOT USED: kept for reference if an API key is ever added) (all on `claude-opus-5-5`: $4 / 1M input, $20 / 1M output; cache reads $0.20 / 1M; batch −50%)
 | Feature | Assumption | ≈ Cost |
 |---|---|---|
 | Mentor chat | 10 msgs/day × (8k input, ~50% cached; 800 output) | ~$10–15 / month |

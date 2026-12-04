@@ -1,0 +1,52 @@
+month: 9
+slug: global-scale
+title: "Global Scale and Data-Intensive Systems"
+titleFa: "مقیاس جهانی و سیستم‌های داده‌محور"
+difficulty: 5
+objectives:
+  - "multi-region و geo-routing"
+  - "سیستم‌های داده‌محور و ML-backed"
+  - "case studyهای سخت"
+targets: {SD: 4.5, DIST: 4}
+project: "سند طراحی active-active multi-region برای یک سرویس پیام‌رسان"
+weeks:
+  - week: 36
+    theme: "Going Global"
+    sessions:
+      - {day: 1, kind: CORE, title: "Multi-region active-active", topics: [dist.multi-region]}
+      - {day: 2, kind: CORE, title: "Geo-routing, anycast and global load balancing", topics: [sd.geo-routing]}
+      - {day: 3, kind: CORE, title: "Data residency and compliance constraints", topics: [sd.data-residency]}
+      - {day: 4, kind: CORE, title: "Edge computing and CDNs as compute", topics: [sd.cdn]}
+      - {day: 5, kind: CORE, title: "Cost at global scale", topics: [sd.cost]}
+      - {day: 6, kind: LAB, title: "Lab: take a single-region service global", topics: [dist.multi-region, sd.geo-routing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۶ و Weekly Assessment"}
+  - week: 37
+    theme: "Data-Intensive Systems"
+    sessions:
+      - {day: 1, kind: CORE, title: "Lambda and Kappa architectures", topics: [dist.stream-processing, dist.batch-vs-stream]}
+      - {day: 2, kind: CORE, title: "Warehouses, lakes and lakehouses", topics: [db.oltp-olap]}
+      - {day: 3, kind: CORE, title: "Change data capture at scale", topics: [dist.cdc]}
+      - {day: 4, kind: CORE, title: "Case study: recommendation system", topics: [sd.case-recommendations]}
+      - {day: 5, kind: CORE, title: "Case study: real-time fraud detection", topics: [sd.case-fraud]}
+      - {day: 6, kind: LAB, title: "Lab: design a real-time analytics pipeline", topics: [sd.data-pipelines, dist.stream-processing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۷ و Weekly Assessment"}
+  - week: 38
+    theme: "Hard Problems"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: live streaming at scale, revisited", topics: [sd.case-live-streaming]}
+      - {day: 2, kind: CORE, title: "Case study: global chat with presence", topics: [sd.case-whatsapp, sd.case-presence]}
+      - {day: 3, kind: CORE, title: "Case study: Uber dispatch at peak", topics: [sd.case-uber]}
+      - {day: 4, kind: CORE, title: "Case study: search engine ranking and freshness", topics: [sd.case-search-engine]}
+      - {day: 5, kind: CORE, title: "Case study: Netflix-style resilience", topics: [sd.case-netflix]}
+      - {day: 6, kind: LAB, title: "Lab: mock interview with a hard follow-up", topics: [sd.interviewing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۸ و Weekly Assessment"}
+  - week: 39
+    theme: "Synthesis"
+    sessions:
+      - {day: 1, kind: CORE, title: "Patterns that repeat across systems", topics: [sd.process]}
+      - {day: 2, kind: CORE, title: "Common design mistakes and how to spot them", topics: [arch.tradeoffs]}
+      - {day: 3, kind: CORE, title: "Mock interview: global e-commerce", topics: [sd.case-ecommerce, sd.interviewing]}
+      - {day: 4, kind: CORE, title: "Mock interview: video platform", topics: [sd.case-youtube, sd.interviewing]}
+      - {day: 5, kind: CORE, title: "Mock interview: booking system", topics: [sd.case-booking, sd.interviewing]}
+      - {day: 6, kind: LAB, title: "Lab: review of your design doc from month 8", topics: [sd.design-doc]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۹)"}

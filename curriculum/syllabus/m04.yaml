@@ -1,0 +1,62 @@
+month: 4
+slug: distributed
+title: "Distributed Systems Fundamentals"
+titleFa: "مبانی سیستم‌های توزیع‌شده"
+difficulty: 4
+objectives:
+  - "partial failure، زمان و ترتیب"
+  - "consistency، replication و consensus"
+  - "transaction توزیع‌شده و resilience"
+targets: {DIST: 3.5, SD: 3}
+project: "سند طراحی checkout یک فروشگاه با saga، outbox و resilience"
+weeks:
+  - week: 14
+    theme: "Failure, Time and Consistency"
+    sessions:
+      - {day: 1, kind: CORE, title: "Fallacies of distributed computing and partial failure", topics: [dist.fundamentals]}
+      - {day: 2, kind: CORE, title: "Time, clocks and ordering", topics: [dist.time-clocks]}
+      - {day: 3, kind: CORE, title: "CAP and PACELC", topics: [dist.cap-pacelc]}
+      - {day: 4, kind: CORE, title: "Consistency models: from linearizable to eventual", topics: [dist.consistency-models]}
+      - {day: 5, kind: CORE, title: "Conflicts: last-write-wins, version vectors, CRDTs", topics: [dist.conflict-resolution]}
+      - {day: 6, kind: LAB, title: "Lab: pick a consistency model for five features", topics: [dist.consistency-models]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۴ و Weekly Assessment"}
+  - week: 15
+    theme: "Replication and Consensus"
+    sessions:
+      - {day: 1, kind: CORE, title: "Replication strategies: single-leader, multi-leader, leaderless", topics: [dist.replication]}
+      - {day: 2, kind: CORE, title: "Quorums and leaderless replication", topics: [dist.quorums]}
+      - {day: 3, kind: CORE, title: "Leader election, leases and fencing tokens", topics: [dist.leader-election]}
+      - {day: 4, kind: CORE, title: "Consensus with Raft", topics: [dist.consensus-raft]}
+      - {day: 5, kind: CORE, title: "Coordination services: ZooKeeper and etcd", topics: [dist.coordination]}
+      - {day: 6, kind: LAB, title: "Lab: what happens during a network partition", topics: [dist.consensus-raft, dist.leader-election]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۵ و Weekly Assessment"}
+  - week: 16
+    theme: "Distributed Transactions"
+    sessions:
+      - {day: 1, kind: CORE, title: "Two-phase commit and its limits", topics: [dist.two-phase-commit]}
+      - {day: 2, kind: CORE, title: "Sagas: choreography vs orchestration", topics: [dist.saga]}
+      - {day: 3, kind: CORE, title: "Transactional outbox", topics: [dist.outbox]}
+      - {day: 4, kind: CORE, title: "Change data capture", topics: [dist.cdc]}
+      - {day: 5, kind: CORE, title: "Distributed locks and why they are dangerous", topics: [dist.distributed-locking]}
+      - {day: 6, kind: LAB, title: "Lab: checkout across order, payment and stock services", topics: [dist.saga, dist.outbox]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۶ و Weekly Assessment"}
+  - week: 17
+    theme: "Resilience"
+    sessions:
+      - {day: 1, kind: CORE, title: "Timeouts, retries, backoff and jitter", topics: [dist.retries]}
+      - {day: 2, kind: CORE, title: "Circuit breakers and bulkheads", topics: [dist.circuit-breaker-bulkhead]}
+      - {day: 3, kind: CORE, title: "Load shedding and graceful degradation", topics: [dist.load-shedding]}
+      - {day: 4, kind: CORE, title: "Service discovery", topics: [dist.service-discovery]}
+      - {day: 5, kind: CORE, title: "Health checks and failure detection", topics: [dist.failure-detection]}
+      - {day: 6, kind: LAB, title: "Lab: make a slow dependency survivable", topics: [dist.retries, dist.circuit-breaker-bulkhead]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۷ و Weekly Assessment"}
+  - week: 18
+    theme: "Case Studies: Messaging and Money"
+    sessions:
+      - {day: 1, kind: CORE, title: "Case study: real-time chat", topics: [sd.case-chat]}
+      - {day: 2, kind: CORE, title: "Case study: WhatsApp-scale messaging", topics: [sd.case-whatsapp]}
+      - {day: 3, kind: CORE, title: "Case study: online presence", topics: [sd.case-presence]}
+      - {day: 4, kind: CORE, title: "Case study: payment processing", topics: [sd.case-payments]}
+      - {day: 5, kind: CORE, title: "Case study: ledger and double-entry bookkeeping", topics: [sd.case-ledger]}
+      - {day: 6, kind: LAB, title: "Lab: design a chat system end to end", topics: [sd.case-chat]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۴)"}

@@ -1,0 +1,21 @@
+# Hosts a lesson may cite (ADR-0005 / AI_INTEGRATION_DESIGN §5): official documentation, specifications and
+# primary sources only. A lesson reference on any other host fails validation. Add hosts deliberately.
+hosts:
+  - docs.oracle.com        # JLS, JVMS, JDK guides and API docs
+  - openjdk.org            # JEPs, HotSpot docs, code tools
+  - docs.spring.io
+  - spring.io
+  - www.postgresql.org
+  - kafka.apache.org
+  - kubernetes.io
+  - martinfowler.com
+  - www.rfc-editor.org
+  - datatracker.ietf.org
+  - raft.github.io
+  - developer.mozilla.org
+  - redis.io
+  - owasp.org
+  - cheatsheetseries.owasp.org
+  - opentelemetry.io
+  - sre.google
+  - www.infoq.com

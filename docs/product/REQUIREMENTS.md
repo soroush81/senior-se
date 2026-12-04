@@ -41,13 +41,13 @@ IDs are referenced by ACCEPTANCE_CRITERIA and tests. MVP items are marked **[MVP
 - **CA-5** Self-assessment input (low weight).
 
 ### AI Mentor (AM)
-- **AM-1 [MVP]** Chat with streaming responses in the web app; conversation history persisted.
+- **AM-1 [MVP]** Asynchronous mentor threads (web + Telegram), answered through the Agent Bridge in Claude Code sessions (ADR-0009); history persisted.
 - **AM-2 [MVP]** Context: current phase/lesson, completed lessons, competency snapshot, gaps, recent results,
   upcoming reviews, active project.
 - **AM-3 [MVP]** Review mode with the 8-question rubric (correct / incorrect / missing / assumptions /
   senior view / staff view / production / improvement).
 - **AM-4** Interview modes (Senior, Tech Lead), architecture-review simulation.
-- **AM-5 [MVP]** Token usage + cost recorded per call; monthly budget with soft warning and hard stop.
+- **AM-5** If an API provider is ever enabled: token usage + cost per call, monthly budget with hard stop. Default provider `none` = $0.
 
 ### Labs (LB)
 - **LB-1** System Design Lab: 11-step state machine, weighted score (spec §8), reference solution unlocked only after attempt.

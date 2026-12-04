@@ -1,0 +1,52 @@
+month: 5
+slug: architecture
+title: "Software Architecture"
+titleFa: "معماری نرم‌افزار"
+difficulty: 4
+objectives:
+  - "تحلیل trade-off معماری و ADR"
+  - "monolith ماژولار در برابر microservices"
+  - "DDD، EDA و CQRS"
+targets: {ARCH: 3.5, SD: 3.5}
+project: "سند معماری و چند ADR برای شکستن یک monolith (strangler fig)"
+weeks:
+  - week: 19
+    theme: "Architecture Thinking"
+    sessions:
+      - {day: 1, kind: CORE, title: "Architecture characteristics (quality attributes)", topics: [arch.characteristics]}
+      - {day: 2, kind: CORE, title: "Trade-off analysis", topics: [arch.tradeoffs]}
+      - {day: 3, kind: CORE, title: "Coupling and cohesion", topics: [arch.coupling-cohesion]}
+      - {day: 4, kind: CORE, title: "Layered, clean and hexagonal architecture", topics: [arch.clean-hexagonal]}
+      - {day: 5, kind: CORE, title: "Architecture decision records", topics: [arch.adr]}
+      - {day: 6, kind: LAB, title: "Lab: write an ADR for a real decision", topics: [arch.adr, arch.tradeoffs]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۹ و Weekly Assessment"}
+  - week: 20
+    theme: "Monoliths and Services"
+    sessions:
+      - {day: 1, kind: CORE, title: "The modular monolith", topics: [arch.modular-monolith]}
+      - {day: 2, kind: CORE, title: "Microservices and their real costs", topics: [arch.microservices]}
+      - {day: 3, kind: CORE, title: "Finding service boundaries", topics: [arch.decomposition]}
+      - {day: 4, kind: CORE, title: "Sync vs async communication between services", topics: [arch.service-communication]}
+      - {day: 5, kind: CORE, title: "Data ownership between services", topics: [arch.data-ownership]}
+      - {day: 6, kind: LAB, title: "Lab: split a monolith on paper", topics: [arch.decomposition, arch.data-ownership]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۰ و Weekly Assessment"}
+  - week: 21
+    theme: "Domain-Driven Design"
+    sessions:
+      - {day: 1, kind: CORE, title: "Strategic DDD: bounded contexts and context maps", topics: [arch.ddd-strategic]}
+      - {day: 2, kind: CORE, title: "Event storming", topics: [arch.event-storming]}
+      - {day: 3, kind: CORE, title: "Tactical DDD: aggregates and domain events", topics: [arch.ddd-tactical]}
+      - {day: 4, kind: CORE, title: "Event-driven architecture", topics: [arch.eda]}
+      - {day: 5, kind: CORE, title: "CQRS", topics: [arch.cqrs]}
+      - {day: 6, kind: LAB, title: "Lab: event storming a food-delivery domain", topics: [arch.event-storming, arch.ddd-strategic]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۱ و Weekly Assessment"}
+  - week: 22
+    theme: "Evolving Architecture"
+    sessions:
+      - {day: 1, kind: CORE, title: "Event sourcing and when not to use it", topics: [arch.event-sourcing]}
+      - {day: 2, kind: CORE, title: "Migrations and the strangler fig", topics: [arch.tech-debt]}
+      - {day: 3, kind: CORE, title: "Evolutionary architecture and fitness functions", topics: [arch.evolutionary]}
+      - {day: 4, kind: CORE, title: "Multi-tenant SaaS isolation models", topics: [arch.multi-tenancy]}
+      - {day: 5, kind: CORE, title: "Writing a system design document", topics: [sd.design-doc]}
+      - {day: 6, kind: LAB, title: "Lab: architecture review of last month's design", topics: [arch.tradeoffs, sd.design-doc]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۵)"}

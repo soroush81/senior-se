@@ -11,5 +11,6 @@ Persian; answer in the language used. Keep replies short; the owner often reads 
 - Secrets only from env/secret store; never in code, logs, frontend or commits.
 - Claude Code is the dev agent, not the runtime LLM provider.
 - Don't claim a feature is done unless it is implemented and verified (test or recorded manual check).
-- Modular monolith; respect module boundaries (Spring Modulith verify test).
+- Stack (ADR-0011): static React app on Vercel + Supabase (Auth + Postgres with RLS). No own server.
+- Before pushing: `cd frontend && npm run lint && npm run curriculum:check && npm test && npm run build`.
 - Commit and push to the working branch after each milestone; report done / verified / remaining.
