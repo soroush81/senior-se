@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: engineering-growth-academy
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/ega}
+    username: ${DB_USER:ega}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+  mvc:
+    problemdetails:
+      enabled: true
+
+server:
+  shutdown: graceful
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+
+ega:
+  default-timezone: ${EGA_DEFAULT_TIMEZONE:Europe/Amsterdam}
+  ai-provider: ${EGA_AI_PROVIDER:none}
+  public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:8080}
