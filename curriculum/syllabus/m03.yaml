@@ -1,0 +1,52 @@
+month: 3
+slug: databases
+title: Database Engineering
+titleFa: مهندسی پایگاه داده
+difficulty: 3
+objectives:
+  - فهم درونی PostgreSQL و index
+  - تحلیل و بهینه‌سازی query
+  - Transaction، isolation و مقیاس‌پذیری داده
+targets: {DB: 3}
+project: طراحی و بهینه‌سازی یک application پرترافیک (دیتاست بزرگ، load test، index tuning، گزارش قبل/بعد)
+weeks:
+  - week: 10
+    theme: Internals & Indexing
+    sessions:
+      - {day: 1, kind: CORE, title: "Relational database internals", topics: [db.internals]}
+      - {day: 2, kind: CORE, title: "PostgreSQL architecture: processes, shared buffers, WAL", topics: [db.internals]}
+      - {day: 3, kind: CORE, title: "B-tree indexes", topics: [db.indexing]}
+      - {day: 4, kind: CORE, title: "Hash indexes and index types", topics: [db.indexing]}
+      - {day: 5, kind: CORE, title: "Composite indexes and column order", topics: [db.indexing]}
+      - {day: 6, kind: LAB, title: "Lab: Data modeling for an online shop", topics: [sd.data-modeling, db.normalization]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۰ و Weekly Assessment"}
+  - week: 11
+    theme: Query Performance
+    sessions:
+      - {day: 1, kind: CORE, title: "Query execution plans", topics: [db.query-plans]}
+      - {day: 2, kind: CORE, title: "EXPLAIN ANALYZE in practice", topics: [db.query-plans]}
+      - {day: 3, kind: CORE, title: "Query optimization", topics: [db.query-plans, db.indexing]}
+      - {day: 4, kind: CORE, title: "Normalization", topics: [db.normalization]}
+      - {day: 5, kind: CORE, title: "Denormalization: when and why", topics: [db.normalization]}
+      - {day: 6, kind: LAB, title: "Lab: Schema optimization under load", topics: [db.query-plans]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۱ و Weekly Assessment"}
+  - week: 12
+    theme: Transactions & Concurrency
+    sessions:
+      - {day: 1, kind: CORE, title: "ACID", topics: [db.acid]}
+      - {day: 2, kind: CORE, title: "Isolation levels and anomalies", topics: [db.isolation-levels]}
+      - {day: 3, kind: CORE, title: "MVCC in PostgreSQL", topics: [db.mvcc]}
+      - {day: 4, kind: CORE, title: "Locking and deadlocks", topics: [db.locking]}
+      - {day: 5, kind: CORE, title: "Optimistic vs pessimistic locking", topics: [db.locking]}
+      - {day: 6, kind: LAB, title: "Lab: Seat reservation without double booking", topics: [db.locking, db.isolation-levels]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۲ و Weekly Assessment"}
+  - week: 13
+    theme: Scaling Data
+    sessions:
+      - {day: 1, kind: CORE, title: "Connection pooling and HikariCP sizing", topics: [db.connection-pooling]}
+      - {day: 2, kind: CORE, title: "Replication", topics: [db.replication]}
+      - {day: 3, kind: CORE, title: "Partitioning and sharding", topics: [db.partitioning-sharding]}
+      - {day: 4, kind: CORE, title: "SQL vs NoSQL", topics: [db.sql-vs-nosql]}
+      - {day: 5, kind: CORE, title: "Redis internals: data structures, persistence, eviction", topics: [db.redis]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #1 — URL Shortener", topics: [sd.case-url-shortener]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review + Quarterly simulation #1 (ماه ۳)"}

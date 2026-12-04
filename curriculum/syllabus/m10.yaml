@@ -1,0 +1,52 @@
+month: 10
+slug: sd-architecture-mastery
+title: Advanced System Design & Architecture Mastery
+titleFa: تسلط بر System Design و معماری
+difficulty: 5
+objectives:
+  - سیستم‌های چند-region و توزیع جهانی
+  - SaaS چندمستأجری و پردازش داده در مقیاس
+  - تکامل معماری و مدیریت technical debt
+targets: {SD: 4, ARCH: 4}
+project: طراحی SaaS چندمستأجری بزرگ (سند معماری، C4، ADRها، cost model)
+weeks:
+  - week: 40
+    theme: Global Scale
+    sessions:
+      - {day: 1, kind: CORE, title: "Multi-region architecture", topics: [dist.multi-region]}
+      - {day: 2, kind: CORE, title: "Global distributed systems", topics: [dist.multi-region]}
+      - {day: 3, kind: CORE, title: "Data consistency across regions", topics: [dist.multi-region, dist.consistency-models]}
+      - {day: 4, kind: CORE, title: "High availability across regions", topics: [sd.high-availability, dist.multi-region]}
+      - {day: 5, kind: CORE, title: "Disaster recovery at global scale", topics: [sd.disaster-recovery]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #14 — Search Engine", topics: [sd.case-search-engine]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۰ و Weekly Assessment"}
+  - week: 41
+    theme: SaaS & Data at Scale
+    sessions:
+      - {day: 1, kind: CORE, title: "Multi-tenant systems: isolation models", topics: [arch.multi-tenancy]}
+      - {day: 2, kind: CORE, title: "Multi-tenancy: data, noisy neighbours, cost", topics: [arch.multi-tenancy, sd.cost]}
+      - {day: 3, kind: CORE, title: "Large-scale data processing", topics: [dist.stream-processing]}
+      - {day: 4, kind: CORE, title: "Stream processing", topics: [dist.stream-processing]}
+      - {day: 5, kind: CORE, title: "Backpressure", topics: [dist.stream-processing]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #15 — Cloud File Storage", topics: [sd.case-file-storage]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۱ و Weekly Assessment"}
+  - week: 42
+    theme: Specialized Architectures
+    sessions:
+      - {day: 1, kind: CORE, title: "Distributed caching", topics: [sd.caching, db.redis]}
+      - {day: 2, kind: CORE, title: "Search architecture", topics: [sd.search]}
+      - {day: 3, kind: CORE, title: "Real-time systems", topics: [sd.real-time]}
+      - {day: 4, kind: CORE, title: "Cost-aware architecture", topics: [sd.cost]}
+      - {day: 5, kind: CORE, title: "Trade-off review across specialized architectures", topics: [arch.tradeoffs]}
+      - {day: 6, kind: LAB, title: "Lab: Senior+ mock system design interview", topics: [sd.interviewing]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۲ و Weekly Assessment"}
+  - week: 43
+    theme: Architecture Evolution
+    sessions:
+      - {day: 1, kind: CORE, title: "Architecture evolution", topics: [arch.evolutionary]}
+      - {day: 2, kind: CORE, title: "Technical debt management", topics: [arch.tech-debt]}
+      - {day: 3, kind: CORE, title: "Migration strategies: strangler fig", topics: [arch.tech-debt]}
+      - {day: 4, kind: CORE, title: "Data migrations without downtime", topics: [arch.tech-debt, db.internals]}
+      - {day: 5, kind: CORE, title: "Fitness functions for evolving systems", topics: [arch.evolutionary, arch.architecture-testing]}
+      - {day: 6, kind: LAB, title: "Lab: Migration plan for a legacy system", topics: [arch.tech-debt]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۱۰)"}

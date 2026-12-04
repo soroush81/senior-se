@@ -1,0 +1,52 @@
+month: 5
+slug: distributed-systems
+title: Distributed Systems
+titleFa: سیستم‌های توزیع‌شده
+difficulty: 4
+objectives:
+  - مدل‌های consistency و شکست‌های جزئی
+  - transaction بین سرویس‌ها (Saga، Outbox، Idempotency)
+  - resilience و هماهنگی (consensus، locking)
+targets: {DIST: 3}
+project: سیستم event-driven پردازش سفارش (Outbox، idempotent consumers، Saga، failure injection)
+weeks:
+  - week: 19
+    theme: Distributed Systems Fundamentals
+    sessions:
+      - {day: 1, kind: CORE, title: "Fallacies of distributed computing", topics: [dist.fundamentals]}
+      - {day: 2, kind: CORE, title: "Network partitions and partial failures", topics: [dist.fundamentals]}
+      - {day: 3, kind: CORE, title: "CAP and PACELC", topics: [dist.cap-pacelc]}
+      - {day: 4, kind: CORE, title: "Consistency models: strong, eventual", topics: [dist.consistency-models]}
+      - {day: 5, kind: CORE, title: "Consistency models: causal, read-your-writes", topics: [dist.consistency-models]}
+      - {day: 6, kind: LAB, title: "Lab: Choosing consistency for a shopping cart", topics: [dist.consistency-models]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱۹ و Weekly Assessment"}
+  - week: 20
+    theme: Transactions Across Services
+    sessions:
+      - {day: 1, kind: CORE, title: "Distributed transactions", topics: [dist.two-phase-commit]}
+      - {day: 2, kind: CORE, title: "Two-phase commit", topics: [dist.two-phase-commit]}
+      - {day: 3, kind: CORE, title: "Saga: choreography vs orchestration", topics: [dist.saga]}
+      - {day: 4, kind: CORE, title: "Transactional outbox", topics: [dist.outbox]}
+      - {day: 5, kind: CORE, title: "Idempotency", topics: [dist.idempotency]}
+      - {day: 6, kind: LAB, title: "Lab: Designing an order saga", topics: [dist.saga, dist.outbox]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۰ و Weekly Assessment"}
+  - week: 21
+    theme: Resilience
+    sessions:
+      - {day: 1, kind: CORE, title: "Retry strategies", topics: [dist.retries]}
+      - {day: 2, kind: CORE, title: "Exponential backoff and jitter", topics: [dist.retries]}
+      - {day: 3, kind: CORE, title: "Circuit breaker", topics: [dist.circuit-breaker-bulkhead]}
+      - {day: 4, kind: CORE, title: "Bulkhead and timeouts", topics: [dist.circuit-breaker-bulkhead]}
+      - {day: 5, kind: CORE, title: "Service discovery", topics: [dist.service-discovery]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #12 — API Rate Limiter", topics: [sd.case-rate-limiter, sd.rate-limiting]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۱ و Weekly Assessment"}
+  - week: 22
+    theme: Coordination
+    sessions:
+      - {day: 1, kind: CORE, title: "Replication strategies", topics: [dist.replication]}
+      - {day: 2, kind: CORE, title: "Distributed locking and its dangers", topics: [dist.distributed-locking]}
+      - {day: 3, kind: CORE, title: "Leader election and consensus fundamentals", topics: [dist.consensus-raft]}
+      - {day: 4, kind: CORE, title: "Raft", topics: [dist.consensus-raft]}
+      - {day: 5, kind: CORE, title: "Message ordering and delivery semantics (and their practical limits)", topics: [dist.delivery-semantics]}
+      - {day: 6, kind: LAB, title: "Lab: Failure scenarios for the monthly project", topics: [dist.fundamentals, dist.idempotency]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۵)"}

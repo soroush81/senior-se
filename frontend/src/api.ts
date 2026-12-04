@@ -111,3 +111,52 @@ export const updateMe = (update: MeUpdate) => request<Me>('PATCH', '/api/v1/me',
 
 export const changePassword = (currentPassword: string, newPassword: string) =>
   request<void>('POST', '/api/v1/me/password', { currentPassword, newPassword });
+
+export type SessionKind = 'CORE' | 'LAB' | 'REVIEW' | 'EXAM' | 'PROJECT';
+export type ContentStatus = 'SYLLABUS' | 'DRAFT' | 'VALIDATED' | 'REVIEWED';
+
+export interface CurriculumSession {
+  dayNo: number;
+  dayOfWeek: number;
+  kind: SessionKind;
+  title: string;
+  estMinutes: number;
+  difficulty: number;
+  lessonRef: string | null;
+  contentStatus: ContentStatus;
+  topics: string[];
+}
+
+export interface CurriculumWeek {
+  week: number;
+  theme: string;
+  sessions: CurriculumSession[];
+}
+
+export interface CurriculumPhase {
+  month: number;
+  slug: string;
+  title: string;
+  titleFa: string;
+  difficulty: number;
+  objectives: string[];
+  targets: Record<string, number>;
+  project: string | null;
+  weeks: CurriculumWeek[];
+}
+
+export interface CurriculumDay {
+  status: 'NO_START_DATE' | 'NOT_STARTED' | 'ACTIVE' | 'FINISHED';
+  localDate: string;
+  dayNo: number | null;
+  weekNo: number | null;
+  dayOfWeek: number | null;
+}
+
+export interface Curriculum {
+  version: string;
+  today: CurriculumDay;
+  phases: CurriculumPhase[];
+}
+
+export const fetchCurriculum = () => request<Curriculum>('GET', '/api/v1/curriculum');

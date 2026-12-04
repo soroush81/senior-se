@@ -1,0 +1,52 @@
+month: 9
+slug: reliability-performance-security
+title: Reliability, Performance & Security
+titleFa: Reliability، Performance و Security
+difficulty: 4
+objectives:
+  - روش performance engineering و تست بار
+  - observability و SLO
+  - امنیت application (OWASP، OAuth/OIDC، رمزنگاری، secrets)
+targets: {PERF: 3, SEC: 3}
+project: performance testing و بهبود reliability روی سیستم توزیع‌شده (SLO تعریف‌شده، گزارش قبل/بعد)
+weeks:
+  - week: 36
+    theme: Performance
+    sessions:
+      - {day: 1, kind: CORE, title: "Performance engineering", topics: [perf.engineering]}
+      - {day: 2, kind: CORE, title: "Profiling in production-like environments", topics: [cs.profiling, perf.engineering]}
+      - {day: 3, kind: CORE, title: "Load and stress testing (k6 or Gatling)", topics: [perf.load-testing]}
+      - {day: 4, kind: CORE, title: "Benchmarking", topics: [java.benchmarking, perf.engineering]}
+      - {day: 5, kind: CORE, title: "JVM tuning and memory leaks", topics: [perf.jvm-tuning]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #6 — Netflix (CDN, encoding pipeline, resiliency)", topics: [sd.case-netflix]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۶ و Weekly Assessment"}
+  - week: 37
+    theme: Observability
+    sessions:
+      - {day: 1, kind: CORE, title: "Metrics", topics: [perf.observability]}
+      - {day: 2, kind: CORE, title: "Logs", topics: [perf.observability]}
+      - {day: 3, kind: CORE, title: "Distributed tracing in practice", topics: [dist.tracing, perf.observability]}
+      - {day: 4, kind: CORE, title: "OpenTelemetry", topics: [perf.observability]}
+      - {day: 5, kind: CORE, title: "Prometheus and Grafana", topics: [perf.observability]}
+      - {day: 6, kind: LAB, title: "Lab: Observability design", topics: [perf.observability]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۷ و Weekly Assessment"}
+  - week: 38
+    theme: Reliability in Practice
+    sessions:
+      - {day: 1, kind: CORE, title: "SLI, SLO and SLA", topics: [perf.slo]}
+      - {day: 2, kind: CORE, title: "Error budgets", topics: [perf.slo]}
+      - {day: 3, kind: CORE, title: "Incident management", topics: [perf.incidents]}
+      - {day: 4, kind: CORE, title: "Blameless postmortems", topics: [perf.incidents]}
+      - {day: 5, kind: CORE, title: "Reliability patterns review", topics: [dist.circuit-breaker-bulkhead, sd.high-availability]}
+      - {day: 6, kind: LAB, title: "Lab: Incident simulation", topics: [perf.incidents]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۸ و Weekly Assessment"}
+  - week: 39
+    theme: Security
+    sessions:
+      - {day: 1, kind: CORE, title: "OWASP Top 10", topics: [sec.owasp]}
+      - {day: 2, kind: CORE, title: "OAuth 2.0 and OpenID Connect", topics: [sec.oauth-oidc]}
+      - {day: 3, kind: CORE, title: "JWT and common mistakes", topics: [sec.jwt]}
+      - {day: 4, kind: CORE, title: "Encryption at rest and in transit", topics: [sec.encryption]}
+      - {day: 5, kind: CORE, title: "Secrets management", topics: [sec.secrets]}
+      - {day: 6, kind: LAB, title: "Lab: Threat model for the monthly project", topics: [sec.owasp]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Quarterly simulation #3 (ماه ۹)"}

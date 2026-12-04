@@ -1,0 +1,52 @@
+month: 8
+slug: cloud-devops
+title: Cloud, DevOps & Infrastructure
+titleFa: Cloud، DevOps و زیرساخت
+difficulty: 3
+objectives:
+  - container و Kubernetes از درون
+  - delivery و استراتژی‌های deploy
+  - Cloud و Infrastructure as Code
+targets: {INFRA: 3}
+project: deploy سیستم ماه ۷ با Docker و Kubernetes (محلی با kind/k3d؛ cloud اختیاری و با هزینه‌ی اعلام‌شده)
+weeks:
+  - week: 32
+    theme: Linux & Containers
+    sessions:
+      - {day: 1, kind: CORE, title: "Linux essentials for backend engineers", topics: [infra.linux]}
+      - {day: 2, kind: CORE, title: "Linux processes, networking and troubleshooting", topics: [infra.linux]}
+      - {day: 3, kind: CORE, title: "Docker", topics: [infra.docker]}
+      - {day: 4, kind: CORE, title: "Container internals: namespaces and cgroups", topics: [infra.docker]}
+      - {day: 5, kind: CORE, title: "Image layers and building good images", topics: [infra.docker]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #11 — Distributed Job Scheduler", topics: [sd.case-job-scheduler]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۲ و Weekly Assessment"}
+  - week: 33
+    theme: Kubernetes
+    sessions:
+      - {day: 1, kind: CORE, title: "Pods and Deployments", topics: [infra.kubernetes]}
+      - {day: 2, kind: CORE, title: "Services and Ingress", topics: [infra.kubernetes]}
+      - {day: 3, kind: CORE, title: "ConfigMaps and Secrets", topics: [infra.kubernetes, sec.secrets]}
+      - {day: 4, kind: CORE, title: "Probes", topics: [infra.kubernetes]}
+      - {day: 5, kind: CORE, title: "Resource requests and limits", topics: [infra.kubernetes, perf.jvm-tuning]}
+      - {day: 6, kind: LAB, title: "Lab: Deployment architecture", topics: [infra.kubernetes]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۳ و Weekly Assessment"}
+  - week: 34
+    theme: Delivery
+    sessions:
+      - {day: 1, kind: CORE, title: "Helm", topics: [infra.helm]}
+      - {day: 2, kind: CORE, title: "CI/CD", topics: [infra.ci-cd]}
+      - {day: 3, kind: CORE, title: "GitHub Actions", topics: [infra.ci-cd]}
+      - {day: 4, kind: CORE, title: "Deployment strategies: rolling, blue-green, canary", topics: [infra.deployment-strategies]}
+      - {day: 5, kind: CORE, title: "Autoscaling (HPA)", topics: [infra.autoscaling]}
+      - {day: 6, kind: LAB, title: "Lab: Designing a delivery pipeline", topics: [infra.ci-cd, infra.deployment-strategies]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۴ و Weekly Assessment"}
+  - week: 35
+    theme: Cloud & Infrastructure as Code
+    sessions:
+      - {day: 1, kind: CORE, title: "Cloud fundamentals", topics: [infra.cloud-aws]}
+      - {day: 2, kind: CORE, title: "AWS architecture: VPC, compute, storage, managed databases", topics: [infra.cloud-aws]}
+      - {day: 3, kind: CORE, title: "Cloud networking", topics: [infra.cloud-aws]}
+      - {day: 4, kind: CORE, title: "Infrastructure as code", topics: [infra.iac-terraform]}
+      - {day: 5, kind: CORE, title: "Terraform", topics: [infra.iac-terraform]}
+      - {day: 6, kind: LAB, title: "Lab: Infrastructure design for the monthly project", topics: [infra.cloud-aws, infra.iac-terraform]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۸)"}

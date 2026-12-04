@@ -1,0 +1,20 @@
+# Curriculum manifest. Bump `version` whenever anything under syllabus/ or topics.yaml changes:
+# the importer refuses changed content under an already-imported version (ADR-0005, AC-3.2).
+version: 2026.12.1
+title: Engineering Growth Academy — 12-month Senior / Tech Lead track
+weeks: 52
+daysPerWeek: 7
+months:
+  - syllabus/m01.yaml
+  - syllabus/m02.yaml
+  - syllabus/m03.yaml
+  - syllabus/m04.yaml
+  - syllabus/m05.yaml
+  - syllabus/m06.yaml
+  - syllabus/m07.yaml
+  - syllabus/m08.yaml
+  - syllabus/m09.yaml
+  - syllabus/m10.yaml
+  - syllabus/m11.yaml
+  - syllabus/m12.yaml
+topics: topics.yaml

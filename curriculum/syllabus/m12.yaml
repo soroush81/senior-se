@@ -1,0 +1,61 @@
+month: 12
+slug: capstone
+title: Capstone & Final Evaluation
+titleFa: پروژه‌ی نهایی و ارزیابی پایانی
+difficulty: 5
+objectives:
+  - یک سیستم production-grade از سند تا deploy
+  - ارزیابی نهایی Senior / Tech Lead فقط بر اساس شواهد
+targets: {SD: 4, ARCH: 4, LEAD: 3}
+project: "Capstone: Java، Spring Boot، PostgreSQL، Redis، Kafka، Docker، Kubernetes، Observability، Security، CI/CD"
+weeks:
+  - week: 48
+    theme: "Capstone: Requirements & Design"
+    sessions:
+      - {day: 1, kind: PROJECT, title: "Capstone: requirements document", topics: [sd.requirements]}
+      - {day: 2, kind: PROJECT, title: "Capstone: architecture document", topics: [arch.characteristics, arch.tradeoffs]}
+      - {day: 3, kind: PROJECT, title: "Capstone: C4 diagrams", topics: [arch.clean-hexagonal]}
+      - {day: 4, kind: PROJECT, title: "Capstone: database design", topics: [sd.data-modeling, db.indexing]}
+      - {day: 5, kind: PROJECT, title: "Capstone: first ADRs", topics: [arch.adr]}
+      - {day: 6, kind: LAB, title: "Lab: Design review of the capstone", topics: [lead.architecture-review]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۸"}
+  - week: 49
+    theme: "Capstone: Core Implementation"
+    sessions:
+      - {day: 1, kind: PROJECT, title: "Capstone: core domain implementation", topics: [arch.ddd-tactical]}
+      - {day: 2, kind: PROJECT, title: "Capstone: persistence and transactions", topics: [spring.transactions]}
+      - {day: 3, kind: PROJECT, title: "Capstone: messaging and outbox", topics: [dist.outbox, dist.kafka]}
+      - {day: 4, kind: PROJECT, title: "Capstone: API documentation", topics: [sd.api-design]}
+      - {day: 5, kind: PROJECT, title: "Capstone: automated tests", topics: [spring.integration-testing]}
+      - {day: 6, kind: LAB, title: "Lab: Code review of the capstone", topics: [lead.code-review]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۴۹"}
+  - week: 50
+    theme: "Capstone: Operations"
+    sessions:
+      - {day: 1, kind: PROJECT, title: "Capstone: deployment architecture", topics: [infra.kubernetes]}
+      - {day: 2, kind: PROJECT, title: "Capstone: CI/CD", topics: [infra.ci-cd]}
+      - {day: 3, kind: PROJECT, title: "Capstone: monitoring and SLOs", topics: [perf.observability, perf.slo]}
+      - {day: 4, kind: PROJECT, title: "Capstone: load test", topics: [perf.load-testing]}
+      - {day: 5, kind: PROJECT, title: "Capstone: performance report", topics: [perf.engineering]}
+      - {day: 6, kind: LAB, title: "Lab: Capacity review of the capstone", topics: [sd.estimation]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۵۰"}
+  - week: 51
+    theme: "Capstone: Hardening"
+    sessions:
+      - {day: 1, kind: PROJECT, title: "Capstone: security review", topics: [sec.owasp]}
+      - {day: 2, kind: PROJECT, title: "Capstone: failure analysis and chaos experiments", topics: [sd.high-availability]}
+      - {day: 3, kind: PROJECT, title: "Capstone: fixing findings", topics: [arch.tech-debt]}
+      - {day: 4, kind: PROJECT, title: "Capstone: technical presentation", topics: [lead.communication]}
+      - {day: 5, kind: PROJECT, title: "Capstone: final documentation", topics: [lead.standards-docs]}
+      - {day: 6, kind: LAB, title: "Lab: Presentation rehearsal with questions", topics: [lead.communication]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۵۱"}
+  - week: 52
+    theme: Final Evaluation
+    sessions:
+      - {day: 1, kind: EXAM, title: "Final: system design interview", topics: [sd.interviewing]}
+      - {day: 2, kind: EXAM, title: "Final: architecture review", topics: [lead.architecture-review]}
+      - {day: 3, kind: EXAM, title: "Final: Java and Spring deep-dive"}
+      - {day: 4, kind: EXAM, title: "Final: leadership interview"}
+      - {day: 5, kind: EXAM, title: "Final: capstone defense"}
+      - {day: 6, kind: EXAM, title: "Final: evidence review"}
+      - {day: 7, kind: EXAM, title: "گزارش نهایی آمادگی (Senior / Tech Lead) بر اساس شواهد"}

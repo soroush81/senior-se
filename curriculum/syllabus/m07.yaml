@@ -1,0 +1,52 @@
+month: 7
+slug: messaging-eda
+title: Messaging, Event-Driven Systems & Microservices
+titleFa: Messaging، Event-Driven و Microservices
+difficulty: 4
+objectives:
+  - Kafka در عمق و انتخاب بین Kafka و RabbitMQ
+  - قراردادهای event و schema evolution
+  - ارتباط سرویس‌ها و consistency در عمل
+targets: {DIST: 3.5, ARCH: 3.5}
+project: Distributed order management با Spring Boot، PostgreSQL، Kafka و Redis
+weeks:
+  - week: 28
+    theme: Kafka
+    sessions:
+      - {day: 1, kind: CORE, title: "Kafka architecture", topics: [dist.kafka]}
+      - {day: 2, kind: CORE, title: "Topics and partitions", topics: [dist.kafka]}
+      - {day: 3, kind: CORE, title: "Consumer groups and offsets", topics: [dist.kafka]}
+      - {day: 4, kind: CORE, title: "Replication and ISR", topics: [dist.kafka, dist.replication]}
+      - {day: 5, kind: CORE, title: "Kafka delivery semantics", topics: [dist.kafka, dist.delivery-semantics]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #13 — Real-Time Chat System", topics: [sd.case-chat]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۸ و Weekly Assessment"}
+  - week: 29
+    theme: Choosing & Designing Event Systems
+    sessions:
+      - {day: 1, kind: CORE, title: "Kafka vs RabbitMQ", topics: [dist.kafka-vs-rabbitmq]}
+      - {day: 2, kind: CORE, title: "Event-driven architecture", topics: [arch.eda]}
+      - {day: 3, kind: CORE, title: "Event contracts", topics: [dist.schema-evolution]}
+      - {day: 4, kind: CORE, title: "Schema evolution with Avro and Protobuf", topics: [dist.schema-evolution]}
+      - {day: 5, kind: CORE, title: "Compatibility rules in practice", topics: [dist.schema-evolution]}
+      - {day: 6, kind: LAB, title: "Lab: Case Study #10 — E-commerce Platform", topics: [sd.case-ecommerce]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲۹ و Weekly Assessment"}
+  - week: 30
+    theme: Service Communication
+    sessions:
+      - {day: 1, kind: CORE, title: "REST in a service landscape", topics: [arch.service-communication]}
+      - {day: 2, kind: CORE, title: "gRPC", topics: [arch.service-communication]}
+      - {day: 3, kind: CORE, title: "API gateway", topics: [arch.service-communication]}
+      - {day: 4, kind: CORE, title: "Service mesh (and when you need one)", topics: [arch.service-communication]}
+      - {day: 5, kind: CORE, title: "Distributed tracing", topics: [dist.tracing]}
+      - {day: 6, kind: LAB, title: "Lab: Designing an event-driven architecture", topics: [arch.eda]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳۰ و Weekly Assessment"}
+  - week: 31
+    theme: Consistency in Practice
+    sessions:
+      - {day: 1, kind: CORE, title: "Saga with Kafka", topics: [dist.saga, dist.kafka]}
+      - {day: 2, kind: CORE, title: "Outbox with Kafka", topics: [dist.outbox, dist.kafka]}
+      - {day: 3, kind: CORE, title: "Change data capture (Debezium concept)", topics: [dist.cdc]}
+      - {day: 4, kind: CORE, title: "Idempotent consumers", topics: [dist.idempotency]}
+      - {day: 5, kind: CORE, title: "Dead letter queues", topics: [dist.cdc]}
+      - {day: 6, kind: LAB, title: "Lab: Failure handling for the monthly project", topics: [dist.idempotency, dist.cdc]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۷)"}

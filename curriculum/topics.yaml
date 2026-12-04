@@ -1,0 +1,184 @@
+# Topic catalog. Each topic belongs to one competency domain
+# (JAVA, SPRING, CS, DB, ARCH, DIST, SD, INFRA, PERF, SEC, LEAD).
+# level = the domain level (2..5) this topic mainly supports; requires = prerequisite topics (must form a DAG).
+topics:
+  # --- JAVA ---
+  - {slug: java.jvm-architecture, domain: JAVA, title: "JVM architecture and run-time data areas", level: 2}
+  - {slug: java.memory-layout, domain: JAVA, title: "Heap, stack, object layout and escape analysis", level: 3, requires: [java.jvm-architecture]}
+  - {slug: java.garbage-collection, domain: JAVA, title: "Garbage collection (G1, ZGC) and GC logs", level: 3, requires: [java.memory-layout]}
+  - {slug: java.class-loading, domain: JAVA, title: "Class loading, delegation and unloading", level: 3, requires: [java.jvm-architecture]}
+  - {slug: java.jit, domain: JAVA, title: "JIT compilation, tiered compilation and deoptimization", level: 4, requires: [java.jvm-architecture]}
+  - {slug: java.benchmarking, domain: JAVA, title: "Microbenchmarking with JMH", level: 3, requires: [java.jit]}
+  - {slug: java.memory-model, domain: JAVA, title: "Java Memory Model, happens-before and volatile", level: 3, requires: [cs.threads-scheduling]}
+  - {slug: java.locks, domain: JAVA, title: "Locks, synchronized, ReentrantLock, deadlock", level: 3, requires: [java.memory-model]}
+  - {slug: java.atomics-cas, domain: JAVA, title: "Atomic classes, CAS and contention", level: 3, requires: [java.memory-model]}
+  - {slug: java.executors, domain: JAVA, title: "Executors and thread pool sizing", level: 3, requires: [java.locks]}
+  - {slug: java.completable-future, domain: JAVA, title: "CompletableFuture composition and pitfalls", level: 3, requires: [java.executors]}
+  - {slug: java.virtual-threads, domain: JAVA, title: "Virtual threads, mounting and pinning", level: 4, requires: [java.executors]}
+  - {slug: java.concurrent-collections, domain: JAVA, title: "Concurrent collections internals", level: 4, requires: [java.atomics-cas]}
+  - {slug: java.oop-solid, domain: JAVA, title: "Advanced OOP and SOLID", level: 2}
+  - {slug: java.composition, domain: JAVA, title: "Composition vs inheritance", level: 2, requires: [java.oop-solid]}
+  - {slug: java.generics, domain: JAVA, title: "Generics, variance and type erasure", level: 3}
+  - {slug: java.collections-internals, domain: JAVA, title: "HashMap, ArrayList and TreeMap internals", level: 3}
+  - {slug: java.streams, domain: JAVA, title: "Streams API, collectors and parallel streams", level: 3}
+  - {slug: java.functional, domain: JAVA, title: "Functional programming in Java", level: 3, requires: [java.streams]}
+  - {slug: java.modern-language, domain: JAVA, title: "Records, sealed types and pattern matching", level: 3}
+  - {slug: java.exceptions, domain: JAVA, title: "Exception handling strategy", level: 2}
+  - {slug: java.reflection-annotations, domain: JAVA, title: "Reflection, annotations and annotation processing", level: 4}
+  - {slug: java.testing, domain: JAVA, title: "Unit testing with JUnit 5 and Mockito", level: 2}
+
+  # --- SPRING ---
+  - {slug: spring.ioc-di, domain: SPRING, title: "IoC container and dependency injection", level: 2}
+  - {slug: spring.bean-lifecycle, domain: SPRING, title: "Bean lifecycle and scopes", level: 3, requires: [spring.ioc-di]}
+  - {slug: spring.aop, domain: SPRING, title: "Proxy-based AOP and self-invocation", level: 3, requires: [spring.bean-lifecycle]}
+  - {slug: spring.auto-configuration, domain: SPRING, title: "Auto-configuration, conditions and starters", level: 4, requires: [spring.bean-lifecycle]}
+  - {slug: spring.data-jpa, domain: SPRING, title: "Spring Data JPA", level: 2}
+  - {slug: spring.hibernate-internals, domain: SPRING, title: "Hibernate persistence context, dirty checking, N+1", level: 4, requires: [spring.data-jpa]}
+  - {slug: spring.transactions, domain: SPRING, title: "Transaction management and @Transactional pitfalls", level: 3, requires: [spring.aop, db.isolation-levels]}
+  - {slug: spring.security, domain: SPRING, title: "Spring Security filter chain, authn and authz", level: 3, requires: [spring.ioc-di]}
+  - {slug: spring.integration-testing, domain: SPRING, title: "Integration tests, test slices and Testcontainers", level: 3, requires: [java.testing]}
+  - {slug: spring.contract-testing, domain: SPRING, title: "Contract testing", level: 4, requires: [spring.integration-testing]}
+
+  # --- CS ---
+  - {slug: cs.threads-scheduling, domain: CS, title: "Processes, threads, context switch and scheduling", level: 2}
+  - {slug: cs.os-memory-io, domain: CS, title: "Virtual memory, page cache, file I/O and syscalls", level: 3, requires: [cs.threads-scheduling]}
+  - {slug: cs.profiling, domain: CS, title: "Profiling with JFR and async-profiler", level: 3, requires: [java.jit]}
+  - {slug: cs.tcp-ip, domain: CS, title: "TCP/IP, handshake, flow and congestion control", level: 2}
+  - {slug: cs.http, domain: CS, title: "HTTP/1.1, HTTP/2, HTTP/3 and connection pooling", level: 3, requires: [cs.tcp-ip]}
+  - {slug: cs.dns, domain: CS, title: "DNS resolution, TTL and failure modes", level: 2}
+  - {slug: cs.tls, domain: CS, title: "TLS 1.3, certificates and mTLS", level: 3, requires: [cs.tcp-ip]}
+  - {slug: cs.load-balancing, domain: CS, title: "L4 vs L7 load balancing and health checks", level: 3, requires: [cs.http]}
+
+  # --- DB ---
+  - {slug: db.internals, domain: DB, title: "Relational internals and PostgreSQL architecture (WAL, buffers)", level: 3}
+  - {slug: db.indexing, domain: DB, title: "B-tree, hash and composite indexes", level: 3, requires: [db.internals]}
+  - {slug: db.query-plans, domain: DB, title: "Execution plans and EXPLAIN ANALYZE", level: 3, requires: [db.indexing]}
+  - {slug: db.normalization, domain: DB, title: "Normalization and denormalization", level: 2}
+  - {slug: db.acid, domain: DB, title: "ACID", level: 2}
+  - {slug: db.isolation-levels, domain: DB, title: "Isolation levels and anomalies", level: 3, requires: [db.acid]}
+  - {slug: db.mvcc, domain: DB, title: "MVCC in PostgreSQL", level: 4, requires: [db.isolation-levels, db.internals]}
+  - {slug: db.locking, domain: DB, title: "Locking, deadlocks, optimistic vs pessimistic", level: 3, requires: [db.isolation-levels]}
+  - {slug: db.connection-pooling, domain: DB, title: "Connection pooling and HikariCP sizing", level: 3}
+  - {slug: db.replication, domain: DB, title: "Database replication", level: 3}
+  - {slug: db.partitioning-sharding, domain: DB, title: "Partitioning and sharding", level: 4, requires: [db.indexing]}
+  - {slug: db.sql-vs-nosql, domain: DB, title: "SQL vs NoSQL trade-offs", level: 3}
+  - {slug: db.redis, domain: DB, title: "Redis data structures, persistence and eviction", level: 3}
+
+  # --- ARCH ---
+  - {slug: arch.characteristics, domain: ARCH, title: "Architectural characteristics and quality attributes", level: 2}
+  - {slug: arch.coupling-cohesion, domain: ARCH, title: "Coupling, cohesion and connascence", level: 3}
+  - {slug: arch.layered, domain: ARCH, title: "Layered architecture", level: 2}
+  - {slug: arch.tradeoffs, domain: ARCH, title: "Architecture trade-off analysis", level: 3, requires: [arch.characteristics]}
+  - {slug: arch.clean-hexagonal, domain: ARCH, title: "Clean, hexagonal and onion architecture", level: 3, requires: [arch.layered, arch.coupling-cohesion]}
+  - {slug: arch.modular-monolith, domain: ARCH, title: "Modular monolith", level: 3, requires: [arch.coupling-cohesion]}
+  - {slug: arch.microservices, domain: ARCH, title: "Microservices and their real costs", level: 3, requires: [arch.modular-monolith]}
+  - {slug: arch.ddd-strategic, domain: ARCH, title: "Strategic DDD, bounded contexts and context mapping", level: 3}
+  - {slug: arch.event-storming, domain: ARCH, title: "Event storming", level: 3, requires: [arch.ddd-strategic]}
+  - {slug: arch.ddd-tactical, domain: ARCH, title: "Aggregates, entities, value objects, domain events", level: 3, requires: [arch.ddd-strategic]}
+  - {slug: arch.cqrs, domain: ARCH, title: "CQRS", level: 4, requires: [arch.ddd-tactical]}
+  - {slug: arch.event-sourcing, domain: ARCH, title: "Event sourcing and when not to use it", level: 4, requires: [arch.cqrs]}
+  - {slug: arch.adr, domain: ARCH, title: "Architecture decision records", level: 2}
+  - {slug: arch.evolutionary, domain: ARCH, title: "Evolutionary architecture and fitness functions", level: 4, requires: [arch.characteristics]}
+  - {slug: arch.architecture-testing, domain: ARCH, title: "Architecture tests (ArchUnit, Modulith)", level: 3}
+  - {slug: arch.eda, domain: ARCH, title: "Event-driven architecture", level: 3}
+  - {slug: arch.service-communication, domain: ARCH, title: "REST, gRPC, API gateway and service mesh", level: 3}
+  - {slug: arch.tech-debt, domain: ARCH, title: "Technical debt and migration strategies", level: 4}
+  - {slug: arch.multi-tenancy, domain: ARCH, title: "Multi-tenant SaaS isolation models", level: 4}
+
+  # --- DIST ---
+  - {slug: dist.fundamentals, domain: DIST, title: "Fallacies, partitions and partial failures", level: 2}
+  - {slug: dist.cap-pacelc, domain: DIST, title: "CAP and PACELC", level: 3, requires: [dist.fundamentals]}
+  - {slug: dist.consistency-models, domain: DIST, title: "Consistency models", level: 3, requires: [dist.cap-pacelc]}
+  - {slug: dist.two-phase-commit, domain: DIST, title: "Distributed transactions and 2PC", level: 3, requires: [db.acid, dist.fundamentals]}
+  - {slug: dist.saga, domain: DIST, title: "Saga, choreography vs orchestration", level: 3, requires: [dist.two-phase-commit]}
+  - {slug: dist.outbox, domain: DIST, title: "Transactional outbox", level: 3, requires: [db.acid]}
+  - {slug: dist.idempotency, domain: DIST, title: "Idempotency", level: 3}
+  - {slug: dist.retries, domain: DIST, title: "Retries, backoff and jitter", level: 3, requires: [dist.idempotency]}
+  - {slug: dist.circuit-breaker-bulkhead, domain: DIST, title: "Circuit breaker, bulkhead and timeouts", level: 3, requires: [dist.retries]}
+  - {slug: dist.service-discovery, domain: DIST, title: "Service discovery", level: 3}
+  - {slug: dist.replication, domain: DIST, title: "Replication strategies", level: 3, requires: [dist.consistency-models]}
+  - {slug: dist.distributed-locking, domain: DIST, title: "Distributed locking and its dangers", level: 4, requires: [dist.fundamentals]}
+  - {slug: dist.consensus-raft, domain: DIST, title: "Leader election, consensus and Raft", level: 4, requires: [dist.replication]}
+  - {slug: dist.delivery-semantics, domain: DIST, title: "Message ordering and delivery semantics", level: 4, requires: [dist.idempotency]}
+  - {slug: dist.kafka, domain: DIST, title: "Kafka architecture, partitions, consumer groups, ISR", level: 3, requires: [dist.delivery-semantics]}
+  - {slug: dist.kafka-vs-rabbitmq, domain: DIST, title: "Kafka vs RabbitMQ", level: 3, requires: [dist.kafka]}
+  - {slug: dist.schema-evolution, domain: DIST, title: "Event contracts and schema evolution", level: 4}
+  - {slug: dist.tracing, domain: DIST, title: "Distributed tracing", level: 3}
+  - {slug: dist.cdc, domain: DIST, title: "Change data capture and DLQs", level: 4, requires: [dist.outbox]}
+  - {slug: dist.multi-region, domain: DIST, title: "Multi-region consistency, HA and DR", level: 5, requires: [dist.replication]}
+  - {slug: dist.stream-processing, domain: DIST, title: "Stream processing and backpressure", level: 4}
+
+  # --- SD ---
+  - {slug: sd.estimation, domain: SD, title: "Back-of-the-envelope estimation", level: 2}
+  - {slug: sd.requirements, domain: SD, title: "Functional and non-functional requirements", level: 2}
+  - {slug: sd.api-design, domain: SD, title: "API design and resource modeling", level: 2}
+  - {slug: sd.data-modeling, domain: SD, title: "Data modeling for system design", level: 3}
+  - {slug: sd.hld-lld, domain: SD, title: "High-level vs low-level design", level: 3}
+  - {slug: sd.scaling, domain: SD, title: "Horizontal vs vertical scaling", level: 3}
+  - {slug: sd.caching, domain: SD, title: "Caching strategies and stampedes", level: 3}
+  - {slug: sd.cdn, domain: SD, title: "CDN", level: 3}
+  - {slug: sd.queues-streaming, domain: SD, title: "Message queues and event streaming", level: 3}
+  - {slug: sd.rate-limiting, domain: SD, title: "Rate limiting", level: 3}
+  - {slug: sd.high-availability, domain: SD, title: "Fault tolerance and high availability", level: 3}
+  - {slug: sd.disaster-recovery, domain: SD, title: "Disaster recovery, RPO and RTO", level: 4}
+  - {slug: sd.cost, domain: SD, title: "Cost-aware architecture", level: 4}
+  - {slug: sd.search, domain: SD, title: "Search architecture", level: 4}
+  - {slug: sd.real-time, domain: SD, title: "Real-time systems", level: 4}
+  - {slug: sd.interviewing, domain: SD, title: "System design interview method", level: 3}
+  - {slug: sd.case-url-shortener, domain: SD, title: "Case study: URL shortener", level: 3}
+  - {slug: sd.case-whatsapp, domain: SD, title: "Case study: WhatsApp", level: 4}
+  - {slug: sd.case-instagram, domain: SD, title: "Case study: Instagram", level: 4}
+  - {slug: sd.case-twitter-timeline, domain: SD, title: "Case study: Twitter/X timeline", level: 4}
+  - {slug: sd.case-youtube, domain: SD, title: "Case study: YouTube", level: 4}
+  - {slug: sd.case-netflix, domain: SD, title: "Case study: Netflix", level: 4}
+  - {slug: sd.case-uber, domain: SD, title: "Case study: Uber", level: 4}
+  - {slug: sd.case-payments, domain: SD, title: "Case study: Payment processing", level: 4}
+  - {slug: sd.case-notifications, domain: SD, title: "Case study: Notification system", level: 3}
+  - {slug: sd.case-ecommerce, domain: SD, title: "Case study: E-commerce platform", level: 4}
+  - {slug: sd.case-job-scheduler, domain: SD, title: "Case study: Distributed job scheduler", level: 4}
+  - {slug: sd.case-rate-limiter, domain: SD, title: "Case study: API rate limiter", level: 3}
+  - {slug: sd.case-chat, domain: SD, title: "Case study: Real-time chat system", level: 4}
+  - {slug: sd.case-search-engine, domain: SD, title: "Case study: Search engine", level: 5}
+  - {slug: sd.case-file-storage, domain: SD, title: "Case study: Cloud file storage", level: 5}
+
+  # --- INFRA ---
+  - {slug: infra.linux, domain: INFRA, title: "Linux essentials for backend engineers", level: 2}
+  - {slug: infra.docker, domain: INFRA, title: "Docker and container internals", level: 3, requires: [infra.linux]}
+  - {slug: infra.kubernetes, domain: INFRA, title: "Kubernetes core objects, probes and resources", level: 3, requires: [infra.docker]}
+  - {slug: infra.helm, domain: INFRA, title: "Helm", level: 3, requires: [infra.kubernetes]}
+  - {slug: infra.ci-cd, domain: INFRA, title: "CI/CD and GitHub Actions", level: 3}
+  - {slug: infra.deployment-strategies, domain: INFRA, title: "Rolling, blue-green and canary deployments", level: 3, requires: [infra.kubernetes]}
+  - {slug: infra.autoscaling, domain: INFRA, title: "Autoscaling (HPA)", level: 4, requires: [infra.kubernetes]}
+  - {slug: infra.cloud-aws, domain: INFRA, title: "Cloud fundamentals and AWS architecture", level: 3}
+  - {slug: infra.iac-terraform, domain: INFRA, title: "Infrastructure as code with Terraform", level: 3}
+
+  # --- PERF ---
+  - {slug: perf.engineering, domain: PERF, title: "Performance engineering method", level: 3}
+  - {slug: perf.load-testing, domain: PERF, title: "Load and stress testing", level: 3}
+  - {slug: perf.jvm-tuning, domain: PERF, title: "JVM tuning and memory leaks", level: 4, requires: [java.garbage-collection]}
+  - {slug: perf.observability, domain: PERF, title: "Metrics, logs, traces and OpenTelemetry", level: 3}
+  - {slug: perf.slo, domain: PERF, title: "SLI, SLO, SLA and error budgets", level: 3}
+  - {slug: perf.incidents, domain: PERF, title: "Incident management and blameless postmortems", level: 3}
+
+  # --- SEC ---
+  - {slug: sec.owasp, domain: SEC, title: "OWASP Top 10", level: 2}
+  - {slug: sec.oauth-oidc, domain: SEC, title: "OAuth 2.0 and OpenID Connect", level: 3}
+  - {slug: sec.jwt, domain: SEC, title: "JWT and common mistakes", level: 3, requires: [sec.oauth-oidc]}
+  - {slug: sec.encryption, domain: SEC, title: "Encryption at rest and in transit", level: 3, requires: [cs.tls]}
+  - {slug: sec.secrets, domain: SEC, title: "Secrets management", level: 3}
+  - {slug: sec.password-storage, domain: SEC, title: "Password storage and session security", level: 3}
+
+  # --- LEAD ---
+  - {slug: lead.decision-making, domain: LEAD, title: "Technical decision making", level: 3}
+  - {slug: lead.architecture-review, domain: LEAD, title: "Architecture reviews", level: 4}
+  - {slug: lead.rfc-writing, domain: LEAD, title: "RFC and ADR writing", level: 3}
+  - {slug: lead.code-review, domain: LEAD, title: "Code reviews", level: 3}
+  - {slug: lead.mentoring, domain: LEAD, title: "Mentoring", level: 3}
+  - {slug: lead.standards-docs, domain: LEAD, title: "Engineering standards and documentation", level: 3}
+  - {slug: lead.communication, domain: LEAD, title: "Engineering and stakeholder communication", level: 3}
+  - {slug: lead.estimation-risk, domain: LEAD, title: "Project estimation and risk management", level: 4}
+  - {slug: lead.tech-debt-prioritization, domain: LEAD, title: "Technical debt prioritization", level: 4}
+  - {slug: lead.collaboration, domain: LEAD, title: "Cross-team collaboration", level: 4}
+  - {slug: lead.conflict, domain: LEAD, title: "Conflict resolution", level: 4}
+  - {slug: lead.incident-leadership, domain: LEAD, title: "Incident leadership", level: 4}
+  - {slug: lead.strategy-culture, domain: LEAD, title: "Team technical strategy and engineering culture", level: 5}

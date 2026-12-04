@@ -3,6 +3,7 @@ package com.ega.identity;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.ega.MutableClock;
+import com.ega.TestBrowser;
 import com.ega.TestcontainersConfig;
 import java.net.http.HttpResponse;
 import java.time.Clock;

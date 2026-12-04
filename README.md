@@ -4,7 +4,8 @@ A personal, AI-assisted engineering academy that takes a mid-level Java/Spring B
 Senior level (and toward Tech Lead) in 12 months at 1 hour/day. Web app (primary) + Telegram bot
 (secondary), one backend and one learner record.
 
-**Status:** M0 (foundation) and M1 (login, sessions, CSRF, rate limit, audit log, settings) done. Week 1 lessons are in
+**Status:** M0 (foundation), M1 (login, sessions, CSRF, rate limit, audit log, settings) and M2 (12-month
+syllabus as code, versioned import, roadmap page) done. Week 1 lessons are in
 [curriculum/lessons/m01/w01](curriculum/lessons/m01/w01). Design: [docs/00_DESIGN_REVIEW.md](docs/00_DESIGN_REVIEW.md).
 
 | Area | Document |

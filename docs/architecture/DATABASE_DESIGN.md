@@ -89,7 +89,7 @@ erDiagram
 ### competency
 | Table | Key columns |
 |---|---|
-| `competency_domains` | id, code ('JAVA','SPRING','CS','DB','ARCH','DIST','SD','INFRA','PERF','SEC','LEAD'), title |
+| `competency_domains` | id, code ('JAVA','SPRING','CS','DB','ARCH','DIST','SD','INFRA','PERF','SEC','LEAD'), title — *M2: created in the `curriculum` schema (code is the PK) because topics reference it; the competency module reads it there.* |
 | `evidence` | id, user_id, topic_id, source_type ('QUIZ','EXERCISE','LAB','PROJECT','REVIEW','EXAM','SELF','CODE_REVIEW'), source_id, score 0–1, difficulty 1–5, confidence 0–1, weight, occurred_at — append-only |
 | `topic_mastery` | user_id, topic_id, mastery 0–1, attempts, failures_recent, last_evidence_at, PK(user_id, topic_id) |
 | `competency_scores` | id, user_id, domain_id, level numeric(2,1) 0–5, gate_status jsonb, computed_at, evidence_count — history kept (one row per recomputation per day) |

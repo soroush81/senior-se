@@ -1,0 +1,52 @@
+month: 1
+slug: cs-foundations
+title: Advanced Computer Science Foundations
+titleFa: مبانی پیشرفته‌ی علوم کامپیوتر
+difficulty: 3
+objectives:
+  - فهم عمیق اجرای کد Java روی JVM و سیستم‌عامل
+  - مدل حافظه و Concurrency
+  - شبکه از TCP تا HTTPS
+targets: {CS: 2.5, JAVA: 2.5}
+project: برنامه‌ی Concurrent در Java با سه نسخه (platform threads، CompletableFuture، virtual threads)؛ مقایسه با JMH و JFR
+weeks:
+  - week: 1
+    theme: JVM Internals
+    sessions:
+      - {day: 1, kind: CORE, title: "JVM Architecture: ClassLoader subsystem, Runtime Data Areas, Execution Engine", topics: [java.jvm-architecture], lesson: m01/w01/d01-jvm-architecture, contentStatus: VALIDATED}
+      - {day: 2, kind: CORE, title: "Heap vs Stack, Object layout, Escape Analysis", topics: [java.memory-layout], lesson: m01/w01/d02-heap-stack-object-layout, contentStatus: VALIDATED}
+      - {day: 3, kind: CORE, title: "Garbage Collection: generational hypothesis, G1, ZGC, GC logs", topics: [java.garbage-collection], lesson: m01/w01/d03-garbage-collection, contentStatus: VALIDATED}
+      - {day: 4, kind: CORE, title: "Class Loading: delegation model, custom ClassLoader, unloading", topics: [java.class-loading], lesson: m01/w01/d04-class-loading, contentStatus: VALIDATED}
+      - {day: 5, kind: CORE, title: "JIT Compilation: C1/C2, tiered compilation, deoptimization, JMH", topics: [java.jit, java.benchmarking], lesson: m01/w01/d05-jit-compilation, contentStatus: VALIDATED}
+      - {day: 6, kind: LAB, title: "Lab: Back-of-the-envelope estimation (QPS, storage, bandwidth)", topics: [sd.estimation], lesson: m01/w01/d06-lab-estimation, contentStatus: VALIDATED}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment", lesson: m01/w01/d07-weekly-review, contentStatus: VALIDATED}
+  - week: 2
+    theme: Java Memory Model & Concurrency I
+    sessions:
+      - {day: 1, kind: CORE, title: "Processes vs Threads, context switch, CPU scheduling", topics: [cs.threads-scheduling]}
+      - {day: 2, kind: CORE, title: "Java Memory Model: happens-before, visibility, volatile", topics: [java.memory-model]}
+      - {day: 3, kind: CORE, title: "Locks & synchronization: synchronized, ReentrantLock, ReadWriteLock, deadlock", topics: [java.locks]}
+      - {day: 4, kind: CORE, title: "Atomic classes, CAS, contention", topics: [java.atomics-cas]}
+      - {day: 5, kind: CORE, title: "Executors & thread pools: sizing, queues, rejection policies", topics: [java.executors]}
+      - {day: 6, kind: LAB, title: "Lab: Capacity estimation for a simple API", topics: [sd.estimation]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۲ و Weekly Assessment"}
+  - week: 3
+    theme: Concurrency II & Operating Systems
+    sessions:
+      - {day: 1, kind: CORE, title: "CompletableFuture: composition, error handling, thread-pool pitfalls", topics: [java.completable-future]}
+      - {day: 2, kind: CORE, title: "Virtual threads: mounting, pinning, when they help", topics: [java.virtual-threads]}
+      - {day: 3, kind: CORE, title: "ConcurrentHashMap and concurrent collections internals", topics: [java.concurrent-collections]}
+      - {day: 4, kind: CORE, title: "OS: virtual memory, page cache, file I/O, syscalls", topics: [cs.os-memory-io]}
+      - {day: 5, kind: CORE, title: "Profiling: JFR, JDK Mission Control, async-profiler flame graphs", topics: [cs.profiling]}
+      - {day: 6, kind: LAB, title: "Lab: REST resource modeling", topics: [sd.api-design]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۳ و Weekly Assessment"}
+  - week: 4
+    theme: Networking
+    sessions:
+      - {day: 1, kind: CORE, title: "TCP/IP: handshake, flow and congestion control, TIME_WAIT, Nagle", topics: [cs.tcp-ip]}
+      - {day: 2, kind: CORE, title: "HTTP/1.1, HTTP/2, HTTP/3 (QUIC), keep-alive, connection pooling", topics: [cs.http]}
+      - {day: 3, kind: CORE, title: "DNS: resolution, TTL, caching, failure modes", topics: [cs.dns]}
+      - {day: 4, kind: CORE, title: "TLS 1.3 handshake, certificates, mTLS", topics: [cs.tls]}
+      - {day: 5, kind: CORE, title: "Load balancing fundamentals: L4 vs L7, algorithms, health checks", topics: [cs.load-balancing]}
+      - {day: 6, kind: LAB, title: "Lab: Load balancer design for a stateless service", topics: [cs.load-balancing, sd.hld-lld]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۱)"}

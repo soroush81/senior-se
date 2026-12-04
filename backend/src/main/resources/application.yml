@@ -55,3 +55,6 @@ ega:
     login-max-failures: 5
     login-failure-window: 15m
     session-absolute-timeout: 14d
+  curriculum:
+    dir: ${EGA_CURRICULUM_DIR:../curriculum}
+    import-on-startup: true

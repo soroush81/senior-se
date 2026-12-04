@@ -16,8 +16,8 @@ automated test suite is green in CI. "Verified" = automated test and/or a record
 - [ ] AC-2.3 RTL renders correctly; code/terms LTR; light/dark themes; usable at 375 px width.
 
 ## 3. Roadmap
-- [ ] AC-3.1 12 phases, 52 weeks, every session listed with status; month 1–2 sessions have full lesson content (VALIDATED+), later months show syllabus-level content until generated.
-- [ ] AC-3.2 Curriculum import is idempotent (running twice changes nothing) and versioned.
+- [ ] AC-3.1 12 phases, 52 weeks, every session listed with status; month 1–2 sessions have full lesson content (VALIDATED+), later months show syllabus-level content until generated. *(M2: structure and statuses done and tested (`CurriculumIT`, Roadmap page); full content so far only for week 1 — months 1–2 are written ahead of the calendar in M3.)*
+- [x] AC-3.2 Curriculum import is idempotent (running twice changes nothing) and versioned. *(M2: `CurriculumIT` — UNCHANGED on re-import with identical row counts, refusal of changed content without a version bump, new version activation and switch back; verified again on container restart.)*
 
 ## 4. Daily lessons
 - [ ] AC-4.1 "Today" is computed in the user's timezone (test: user in UTC+3:30 vs UTC−5 at the same instant).

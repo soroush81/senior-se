@@ -8,6 +8,7 @@ import { ForcedPasswordChange } from './auth/ForcedPasswordChange';
 import { LoginPage } from './auth/LoginPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { HomePage } from './pages/HomePage';
+import { RoadmapPage } from './pages/RoadmapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { sections } from './sections';
 
@@ -104,8 +105,9 @@ function Shell({ me }: { me: Me }) {
         <Routes>
           <Route path="/" element={<HomePage me={me} />} />
           <Route path="/settings" element={<SettingsPage me={me} />} />
+          <Route path="/roadmap" element={<RoadmapPage />} />
           {sections
-            .filter((s) => s.path !== '/' && s.path !== '/settings')
+            .filter((s) => !['/', '/settings', '/roadmap'].includes(s.path))
             .map((s) => (
               <Route key={s.path} path={s.path} element={<ComingSoonPage section={s} />} />
             ))}

@@ -52,6 +52,7 @@ class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/v1/auth/**", "/api/v1/system/info").permitAll()
                 .requestMatchers("/actuator/health", "/actuator/health/**", "/actuator/info").permitAll()
+                .requestMatchers("/api/v1/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**", "/actuator/**").authenticated()
                 .anyRequest().permitAll()) // SPA static files and client-side routes
             .securityContext(ctx -> ctx.securityContextRepository(contextRepository))

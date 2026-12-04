@@ -21,6 +21,9 @@ FROM eclipse-temurin:25-jre
 RUN useradd --system --uid 10001 ega
 WORKDIR /app
 COPY --from=backend /src/backend/target/*.jar app.jar
+# Syllabus + lessons (curriculum-as-code, ADR-0005); imported idempotently at startup.
+COPY curriculum/ /app/curriculum/
+ENV EGA_CURRICULUM_DIR=/app/curriculum
 USER ega
 EXPOSE 8080
 ENV JAVA_OPTS="-XX:MaxRAMPercentage=60"

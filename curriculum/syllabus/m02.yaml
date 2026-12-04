@@ -1,0 +1,61 @@
+month: 2
+slug: java-spring
+title: Advanced Java & Spring Boot Engineering
+titleFa: Java و Spring Boot پیشرفته
+difficulty: 3
+objectives:
+  - کد production-quality در Java و Spring
+  - فهم درونی Spring به‌جای «جادو»
+targets: {JAVA: 3, SPRING: 3}
+project: Spring Boot application با authentication/authorization، validation، logging و تست (unit + Testcontainers)
+weeks:
+  - week: 5
+    theme: Advanced Java
+    sessions:
+      - {day: 1, kind: CORE, title: "Advanced OOP and SOLID (violations and fixes)", topics: [java.oop-solid]}
+      - {day: 2, kind: CORE, title: "Composition vs inheritance", topics: [java.composition]}
+      - {day: 3, kind: CORE, title: "Generics: variance, wildcards, type erasure", topics: [java.generics]}
+      - {day: 4, kind: CORE, title: "Collections internals: HashMap, ArrayList", topics: [java.collections-internals]}
+      - {day: 5, kind: CORE, title: "Collections internals: TreeMap and choosing a collection", topics: [java.collections-internals]}
+      - {day: 6, kind: LAB, title: "Lab: Data modeling exercise", topics: [sd.data-modeling]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۵ و Weekly Assessment"}
+  - week: 6
+    theme: Functional & Meta-programming
+    sessions:
+      - {day: 1, kind: CORE, title: "Streams API: lazy evaluation, collectors, parallel stream pitfalls", topics: [java.streams]}
+      - {day: 2, kind: CORE, title: "Functional programming in Java", topics: [java.functional]}
+      - {day: 3, kind: CORE, title: "Records, sealed types, pattern matching", topics: [java.modern-language]}
+      - {day: 4, kind: CORE, title: "Exception handling strategy", topics: [java.exceptions]}
+      - {day: 5, kind: CORE, title: "Reflection, annotations, annotation processors", topics: [java.reflection-annotations]}
+      - {day: 6, kind: LAB, title: "Lab: API design for a simple payment service", topics: [sd.api-design]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۶ و Weekly Assessment"}
+  - week: 7
+    theme: Spring Core
+    sessions:
+      - {day: 1, kind: CORE, title: "IoC container and dependency injection", topics: [spring.ioc-di]}
+      - {day: 2, kind: CORE, title: "Bean lifecycle and scopes", topics: [spring.bean-lifecycle]}
+      - {day: 3, kind: CORE, title: "Spring AOP: proxies and the self-invocation pitfall", topics: [spring.aop]}
+      - {day: 4, kind: CORE, title: "Auto-configuration and conditions", topics: [spring.auto-configuration]}
+      - {day: 5, kind: CORE, title: "Writing your own starter", topics: [spring.auto-configuration]}
+      - {day: 6, kind: LAB, title: "Lab: Layered vs feature packaging", topics: [arch.layered, arch.coupling-cohesion]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۷ و Weekly Assessment"}
+  - week: 8
+    theme: Persistence & Security
+    sessions:
+      - {day: 1, kind: CORE, title: "Spring Data JPA", topics: [spring.data-jpa]}
+      - {day: 2, kind: CORE, title: "Hibernate internals: persistence context, dirty checking, N+1, fetching", topics: [spring.hibernate-internals]}
+      - {day: 3, kind: CORE, title: "Transaction management: propagation, isolation, @Transactional pitfalls", topics: [spring.transactions]}
+      - {day: 4, kind: CORE, title: "Spring Security: filter chain, authentication, authorization", topics: [spring.security]}
+      - {day: 5, kind: CORE, title: "Spring Security: CSRF, sessions, password storage", topics: [spring.security, sec.password-storage]}
+      - {day: 6, kind: LAB, title: "Lab: Estimation + API for a simple notification service", topics: [sd.estimation, sd.api-design]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۸ و Weekly Assessment"}
+  - week: 9
+    theme: Testing
+    sessions:
+      - {day: 1, kind: CORE, title: "Unit testing with JUnit 5 and Mockito (and when not to mock)", topics: [java.testing]}
+      - {day: 2, kind: CORE, title: "Integration testing strategy", topics: [spring.integration-testing]}
+      - {day: 3, kind: CORE, title: "Testcontainers", topics: [spring.integration-testing]}
+      - {day: 4, kind: CORE, title: "Spring test slices", topics: [spring.integration-testing]}
+      - {day: 5, kind: CORE, title: "Contract testing introduction", topics: [spring.contract-testing]}
+      - {day: 6, kind: LAB, title: "Lab: Test strategy for the monthly project", topics: [spring.integration-testing]}
+      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۲)"}
