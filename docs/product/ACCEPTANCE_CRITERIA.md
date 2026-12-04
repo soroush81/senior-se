@@ -21,8 +21,8 @@ automated test suite is green in CI. "Verified" = automated test and/or a record
 
 ## 4. Daily lessons
 - [ ] AC-4.1 "Today" is computed in the user's timezone (test: user in UTC+3:30 vs UTC−5 at the same instant).
-- [ ] AC-4.2 Lesson page renders all 13 lesson parts; Mermaid diagrams and code highlighting work.
-- [ ] AC-4.3 Lesson shows its quality status and references with URLs.
+- [x] AC-4.2 Lesson page renders all 13 lesson parts; Mermaid diagrams and code highlighting work. *(M3: the 13 parts are enforced on import (`LessonValidator`, tests in `CurriculumValidatorTest`); `LessonPage.test.tsx`; checked in a phone-sized browser against the packaged app: mermaid SVG, highlighted Java, details/summary, code links.)*
+- [x] AC-4.3 Lesson shows its quality status and references with URLs. *(M3: status badge + status note on every non-REVIEWED lesson, references list; `CurriculumIT.lessonApiServesContentReferencesAndCode`, `LessonPage.test.tsx`.)*
 
 ## 5. Completion tracking
 - [ ] AC-5.1 Session can't be COMPLETED without quiz attempt + journal entry.
