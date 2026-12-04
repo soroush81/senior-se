@@ -85,5 +85,6 @@ describe('RoadmapPage', () => {
     const day6 = await screen.findByTestId('session-6');
     expect(within(day6).getByText('آزمایشگاه')).toBeInTheDocument();
     expect(within(day6).getByText('محتوا آماده')).toBeInTheDocument();
+    expect(within(day6).getByRole('link', { name: 'Session 6' })).toHaveAttribute('href', '/lessons/6');
   });
 });

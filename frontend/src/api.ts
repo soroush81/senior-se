@@ -160,3 +160,35 @@ export interface Curriculum {
 }
 
 export const fetchCurriculum = () => request<Curriculum>('GET', '/api/v1/curriculum');
+
+export interface LessonReference {
+  title: string;
+  url: string;
+}
+
+export interface Lesson {
+  ref: string;
+  title: string;
+  status: Exclude<ContentStatus, 'SYLLABUS'>;
+  statusNote: string | null;
+  difficulty: number;
+  minutes: number;
+  bodyMd: string;
+  references: LessonReference[];
+  /** Lesson code files by their path in the lesson (e.g. `code/GcDemo.java`). */
+  code: Record<string, string>;
+}
+
+export interface LessonDay {
+  dayNo: number;
+  weekNo: number;
+  dayOfWeek: number;
+  kind: SessionKind;
+  sessionTitle: string;
+  topics: string[];
+  lesson: Lesson | null;
+  previousDay: number | null;
+  nextDay: number | null;
+}
+
+export const fetchLesson = (dayNo: number) => request<LessonDay>('GET', `/api/v1/lessons/${dayNo}`);

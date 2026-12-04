@@ -1,16 +1,20 @@
 import { ActionIcon, AppShell, Burger, Button, Center, Group, Loader, NavLink, ScrollArea, Text, Title, useMantineColorScheme } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { NavLink as RouterNavLink, Route, Routes } from 'react-router';
 import { fetchMe, logout, type Me } from './api';
 import { ForcedPasswordChange } from './auth/ForcedPasswordChange';
 import { LoginPage } from './auth/LoginPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { HomePage } from './pages/HomePage';
+import { LessonsPage } from './pages/LessonsPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { sections } from './sections';
+
+// Lesson rendering pulls in markdown, highlighting and (on demand) mermaid: load it only when opened.
+const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })));
 
 /** Decides between login, forced password change and the app itself. */
 export function App() {
@@ -106,8 +110,13 @@ function Shell({ me }: { me: Me }) {
           <Route path="/" element={<HomePage me={me} />} />
           <Route path="/settings" element={<SettingsPage me={me} />} />
           <Route path="/roadmap" element={<RoadmapPage />} />
+          <Route path="/lessons" element={<LessonsPage />} />
+          <Route
+            path="/lessons/:dayNo"
+            element={<Suspense fallback={<Loader aria-label="در حال بارگذاری" />}><LessonPage /></Suspense>}
+          />
           {sections
-            .filter((s) => !['/', '/settings', '/roadmap'].includes(s.path))
+            .filter((s) => !['/', '/settings', '/roadmap', '/lessons'].includes(s.path))
             .map((s) => (
               <Route key={s.path} path={s.path} element={<ComingSoonPage section={s} />} />
             ))}

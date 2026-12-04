@@ -1,17 +1,9 @@
 import { Accordion, Alert, Anchor, Badge, Group, List, Loader, Paper, Stack, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import { fetchCurriculum, type Curriculum, type CurriculumSession, type SessionKind } from '../api';
+import { fetchCurriculum, type Curriculum, type CurriculumSession } from '../api';
+import { fa, kindLabel } from '../lessons/labels';
 
-const kindLabel: Record<SessionKind, { label: string; color: string }> = {
-  CORE: { label: 'درس', color: 'indigo' },
-  LAB: { label: 'آزمایشگاه', color: 'teal' },
-  REVIEW: { label: 'مرور', color: 'gray' },
-  EXAM: { label: 'آزمون', color: 'red' },
-  PROJECT: { label: 'پروژه', color: 'grape' },
-};
-
-const fa = new Intl.NumberFormat('fa-IR');
 
 function TodayBanner({ curriculum }: { curriculum: Curriculum }) {
   const { today } = curriculum;
@@ -49,7 +41,13 @@ function SessionRow({ session, isToday }: { session: CurriculumSession; isToday:
       <Group gap="xs" wrap="nowrap" align="flex-start">
         <Text size="xs" c="dimmed" w={42} style={{ flexShrink: 0 }}>روز {fa.format(session.dayOfWeek)}</Text>
         <Stack gap={4} style={{ flex: 1, minWidth: 0 }}>
-          <Text size="sm" dir="auto" style={{ overflowWrap: 'anywhere' }}>{session.title}</Text>
+          {session.contentStatus !== 'SYLLABUS' ? (
+            <Anchor component={Link} to={`/lessons/${session.dayNo}`} size="sm" dir="auto" style={{ overflowWrap: 'anywhere' }}>
+              {session.title}
+            </Anchor>
+          ) : (
+            <Text size="sm" dir="auto" style={{ overflowWrap: 'anywhere' }}>{session.title}</Text>
+          )}
           <Group gap={6}>
             <Badge size="xs" variant="light" color={kind.color}>{kind.label}</Badge>
             {session.contentStatus !== 'SYLLABUS' && (
