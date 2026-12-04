@@ -18,6 +18,8 @@ done. Lessons written so far are in [curriculum/lessons/m01/w01](curriculum/less
 
 ## Run it
 
+**Free server, step by step:** [docs/DEPLOY.md](docs/DEPLOY.md) (Oracle Cloud Always Free + `deploy/install.sh`, HTTPS included).
+
 **Server (Docker Compose, PostgreSQL + app):**
 
 ```bash

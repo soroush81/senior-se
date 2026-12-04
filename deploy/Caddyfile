@@ -1,0 +1,6 @@
+# HTTPS reverse proxy. Caddy gets and renews a Let's Encrypt certificate for EGA_DOMAIN automatically
+# (ports 80 and 443 must be reachable from the internet).
+{$EGA_DOMAIN} {
+	encode zstd gzip
+	reverse_proxy app:8080
+}
