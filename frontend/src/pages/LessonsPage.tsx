@@ -1,12 +1,12 @@
 import { Alert, Anchor, Badge, Button, Group, Loader, Stack, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import { fetchCurriculum } from '../api';
+import { curriculumQuery, type Me } from '../api';
 import { fa, kindLabel } from '../lessons/labels';
 
 /** Today's lesson plus every session whose content is ready. */
-export function LessonsPage() {
-  const curriculum = useQuery({ queryKey: ['curriculum'], queryFn: fetchCurriculum, staleTime: 5 * 60_000 });
+export function LessonsPage({ me }: { me: Me }) {
+  const curriculum = useQuery(curriculumQuery(me.preferences));
 
   if (curriculum.isPending) return <Loader aria-label="در حال بارگذاری" />;
   if (curriculum.isError) {

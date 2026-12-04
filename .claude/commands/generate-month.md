@@ -22,6 +22,6 @@ Steps, per week:
 1. Take the sessions from `curriculum/syllabus/mNN.yaml`; add `lesson: mNN/wNN/dNN-slug` to each.
 2. Read the sources, write the lesson files under `curriculum/lessons/mNN/wNN/`.
 3. Bump `version` in `curriculum/curriculum.yaml`.
-4. Run `cd backend && mvn -B verify` (validator, code compile, import test). Fix every problem.
+4. Run `cd frontend && npm run curriculum:check && npm test`. Fix every problem.
 5. Optionally render previews: `python3 tools/render_lesson.py curriculum/lessons/mNN/wNN/*.md`.
 6. Commit per week and push to the working branch; tell the owner what was VALIDATED and what stayed DRAFT, and why.

@@ -1,5 +1,8 @@
 # Technical Dependencies, External Services and Costs
 
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Nothing below is assumed to work until it has been configured and tested. Prices: Anthropic first-party
 list prices as of the design date (Nov 2026 snapshot) — **verify on the pricing page before approving spend**.
 

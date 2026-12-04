@@ -4,7 +4,6 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { lazy, Suspense, useEffect } from 'react';
 import { NavLink as RouterNavLink, Route, Routes } from 'react-router';
 import { fetchMe, logout, type Me } from './api';
-import { ForcedPasswordChange } from './auth/ForcedPasswordChange';
 import { LoginPage } from './auth/LoginPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { HomePage } from './pages/HomePage';
@@ -12,14 +11,23 @@ import { LessonsPage } from './pages/LessonsPage';
 import { RoadmapPage } from './pages/RoadmapPage';
 import { SettingsPage } from './pages/SettingsPage';
 import { sections } from './sections';
+import { supabaseConfigured } from './supabase';
 
 // Lesson rendering pulls in markdown, highlighting and (on demand) mermaid: load it only when opened.
 const LessonPage = lazy(() => import('./pages/LessonPage').then((m) => ({ default: m.LessonPage })));
 
-/** Decides between login, forced password change and the app itself. */
+/** Decides between login and the app itself. */
 export function App() {
   const queryClient = useQueryClient();
-  const me = useQuery({ queryKey: ['me'], queryFn: fetchMe, retry: false });
+  const me = useQuery({ queryKey: ['me'], queryFn: fetchMe, retry: false, enabled: supabaseConfigured });
+
+  if (!supabaseConfigured) {
+    return (
+      <Center mih="100vh" p="md">
+        <Text>اتصال به Supabase تنظیم نشده است (VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY در Vercel).</Text>
+      </Center>
+    );
+  }
   const refreshMe = () => queryClient.invalidateQueries({ queryKey: ['me'] });
 
   if (me.isPending) {
@@ -32,15 +40,12 @@ export function App() {
   if (me.isError) {
     return (
       <Center mih="100vh" p="md">
-        <Text>اتصال به سرور برقرار نشد. ({me.error.message})</Text>
+        <Text>اتصال به Supabase برقرار نشد. ({me.error.message})</Text>
       </Center>
     );
   }
   if (me.data === null) {
     return <LoginPage onLoggedIn={refreshMe} />;
-  }
-  if (me.data.mustChangePassword) {
-    return <ForcedPasswordChange onChanged={refreshMe} />;
   }
   return <Shell me={me.data} />;
 }
@@ -109,8 +114,8 @@ function Shell({ me }: { me: Me }) {
         <Routes>
           <Route path="/" element={<HomePage me={me} />} />
           <Route path="/settings" element={<SettingsPage me={me} />} />
-          <Route path="/roadmap" element={<RoadmapPage />} />
-          <Route path="/lessons" element={<LessonsPage />} />
+          <Route path="/roadmap" element={<RoadmapPage me={me} />} />
+          <Route path="/lessons" element={<LessonsPage me={me} />} />
           <Route
             path="/lessons/:dayNo"
             element={<Suspense fallback={<Loader aria-label="در حال بارگذاری" />}><LessonPage /></Suspense>}

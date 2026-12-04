@@ -6,7 +6,6 @@ import rehypeHighlight from 'rehype-highlight';
 import rehypeRaw from 'rehype-raw';
 import rehypeSanitize from 'rehype-sanitize';
 import remarkGfm from 'remark-gfm';
-import { codeAnchorId } from './labels';
 import { Mermaid } from './Mermaid';
 import bash from 'highlight.js/lib/languages/bash';
 import java from 'highlight.js/lib/languages/java';
@@ -19,10 +18,6 @@ import yaml from 'highlight.js/lib/languages/yaml';
 /** Only the languages lessons use (keeps the lesson bundle small). */
 const languages = { bash, java, json, properties, sql, xml, yaml };
 
-function scrollToCode(path: string) {
-  document.getElementById(codeAnchorId(path))?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 function textOf(children: ReactNode): string {
   if (typeof children === 'string') return children;
   if (Array.isArray(children)) return children.map(textOf).join('');
@@ -31,19 +26,6 @@ function textOf(children: ReactNode): string {
 
 const components: Components = {
   a: ({ href, children }) => {
-    if (href?.startsWith('code/')) {
-      return (
-        <Anchor
-          href={`#${codeAnchorId(href)}`}
-          onClick={(e) => {
-            e.preventDefault();
-            scrollToCode(href);
-          }}
-        >
-          {children}
-        </Anchor>
-      );
-    }
     return (
       <Anchor href={href} target="_blank" rel="noopener noreferrer" dir="ltr" style={{ overflowWrap: 'anywhere' }}>
         {children}

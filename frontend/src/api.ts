@@ -1,11 +1,11 @@
-export interface SystemInfo {
-  name: string;
-  version: string;
-  serverTimeUtc: string;
-  defaultTimezone: string;
-  localTimeInDefaultZone: string;
-  aiProvider: string;
-}
+// Data access for the web app (ADR-0011): user data in Supabase (protected by Row Level Security),
+// curriculum and lessons as static JSON built from curriculum/ at deploy time.
+import type { CurriculumData, LessonDay } from './content';
+import { supabase } from './supabase';
+import { curriculumDay, type CurriculumDay } from './today';
+
+export type { ContentStatus, CurriculumPhase, CurriculumSession, CurriculumWeek, Lesson, LessonDay, LessonReference, SessionKind } from './content';
+export type { CurriculumDay } from './today';
 
 export interface Preferences {
   timezone: string;
@@ -20,17 +20,15 @@ export interface Me {
   id: string;
   email: string;
   displayName: string;
-  role: 'ADMIN' | 'LEARNER';
-  mustChangePassword: boolean;
   preferences: Preferences;
 }
 
 export type MeUpdate = Partial<Omit<Preferences, 'curriculumStartDate'>> & {
   displayName?: string;
-  curriculumStartDate?: string;
+  curriculumStartDate?: string | null;
 };
 
-/** Error with the HTTP status and the RFC 9457 problem `detail`, if any. */
+/** Error with an HTTP-like status (401 bad login, 404 not found, 429 rate limited) and a message to show. */
 export class ApiError extends Error {
   readonly status: number;
 
@@ -40,155 +38,117 @@ export class ApiError extends Error {
   }
 }
 
-function readCookie(name: string): string | undefined {
-  return document.cookie
-    .split('; ')
-    .find((c) => c.startsWith(`${name}=`))
-    ?.slice(name.length + 1);
+interface PreferencesRow {
+  user_id: string;
+  display_name: string;
+  timezone: string;
+  locale: string;
+  calendar: 'jalali' | 'gregorian';
+  theme: 'auto' | 'light' | 'dark';
+  curriculum_start_date: string | null;
+  daily_minutes: number;
 }
 
-/** Makes sure the XSRF-TOKEN cookie exists (Spring Security sets it on this call). */
-async function ensureCsrf(): Promise<string> {
-  let token = readCookie('XSRF-TOKEN');
-  if (!token) {
-    await fetch('/api/v1/auth/csrf', { credentials: 'same-origin' });
-    token = readCookie('XSRF-TOKEN');
-  }
-  return token ? decodeURIComponent(token) : '';
-}
-
-async function request<T>(method: string, path: string, body?: unknown): Promise<T> {
-  const headers: Record<string, string> = { Accept: 'application/json' };
-  if (method !== 'GET') {
-    headers['X-XSRF-TOKEN'] = await ensureCsrf();
-  }
-  if (body !== undefined) {
-    headers['Content-Type'] = 'application/json';
-  }
-  const response = await fetch(path, {
-    method,
-    headers,
-    credentials: 'same-origin',
-    body: body === undefined ? undefined : JSON.stringify(body),
-  });
-  if (!response.ok) {
-    let detail = `HTTP ${response.status}`;
-    try {
-      const problem = (await response.json()) as { detail?: string; title?: string };
-      detail = problem.detail ?? problem.title ?? detail;
-    } catch {
-      // no JSON body
-    }
-    throw new ApiError(response.status, detail);
-  }
-  if (response.status === 204) {
-    return undefined as T;
-  }
-  return (await response.json()) as T;
-}
-
-export const fetchSystemInfo = () => request<SystemInfo>('GET', '/api/v1/system/info');
-
-/** Returns null when not logged in. */
-export async function fetchMe(): Promise<Me | null> {
+const browserTimeZone = () => {
   try {
-    return await request<Me>('GET', '/api/v1/me');
-  } catch (e) {
-    if (e instanceof ApiError && e.status === 401) {
-      return null;
-    }
-    throw e;
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || 'Europe/Amsterdam';
+  } catch {
+    return 'Europe/Amsterdam';
   }
+};
+
+/** The signed-in user with their preferences (created on first sign-in), or null when signed out. */
+export async function fetchMe(): Promise<Me | null> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) return null;
+  const { data, error } = await supabase.from('preferences').select('*').eq('user_id', session.user.id).maybeSingle();
+  if (error) throw new ApiError(500, error.message);
+  let row = data as PreferencesRow | null;
+  if (!row) {
+    const created = await supabase.from('preferences')
+      .insert({ user_id: session.user.id, timezone: browserTimeZone() }).select('*').single();
+    if (created.error) throw new ApiError(500, created.error.message);
+    row = created.data as PreferencesRow;
+  }
+  const email = session.user.email ?? '';
+  return {
+    id: session.user.id,
+    email,
+    displayName: row.display_name || email.split('@')[0],
+    preferences: {
+      timezone: row.timezone,
+      locale: row.locale,
+      calendar: row.calendar,
+      theme: row.theme,
+      curriculumStartDate: row.curriculum_start_date,
+      dailyMinutes: row.daily_minutes,
+    },
+  };
 }
 
 export async function login(email: string, password: string): Promise<void> {
-  await request<void>('POST', '/api/v1/auth/login', { email, password });
+  const { error } = await supabase.auth.signInWithPassword({ email, password });
+  if (error) {
+    const status = error.status === 429 ? 429 : error.status === 400 ? 401 : error.status ?? 0;
+    throw new ApiError(status, error.message);
+  }
 }
 
-export const logout = () => request<void>('POST', '/api/v1/auth/logout');
-
-export const updateMe = (update: MeUpdate) => request<Me>('PATCH', '/api/v1/me', update);
-
-export const changePassword = (currentPassword: string, newPassword: string) =>
-  request<void>('POST', '/api/v1/me/password', { currentPassword, newPassword });
-
-export type SessionKind = 'CORE' | 'LAB' | 'REVIEW' | 'EXAM' | 'PROJECT';
-export type ContentStatus = 'SYLLABUS' | 'DRAFT' | 'VALIDATED' | 'REVIEWED';
-
-export interface CurriculumSession {
-  dayNo: number;
-  dayOfWeek: number;
-  kind: SessionKind;
-  title: string;
-  estMinutes: number;
-  difficulty: number;
-  lessonRef: string | null;
-  contentStatus: ContentStatus;
-  topics: string[];
+export async function logout(): Promise<void> {
+  await supabase.auth.signOut();
 }
 
-export interface CurriculumWeek {
-  week: number;
-  theme: string;
-  sessions: CurriculumSession[];
+export async function updateMe(update: MeUpdate): Promise<Me> {
+  const { data: { session } } = await supabase.auth.getSession();
+  if (!session) throw new ApiError(401, 'دوباره وارد شو.');
+  const row: Partial<PreferencesRow> & { updated_at: string } = { updated_at: new Date().toISOString() };
+  if (update.displayName !== undefined) row.display_name = update.displayName.trim();
+  if (update.timezone !== undefined) row.timezone = update.timezone;
+  if (update.locale !== undefined) row.locale = update.locale;
+  if (update.calendar !== undefined) row.calendar = update.calendar;
+  if (update.theme !== undefined) row.theme = update.theme;
+  if (update.curriculumStartDate !== undefined) row.curriculum_start_date = update.curriculumStartDate || null;
+  if (update.dailyMinutes !== undefined) row.daily_minutes = update.dailyMinutes;
+  const { error } = await supabase.from('preferences').update(row).eq('user_id', session.user.id);
+  if (error) throw new ApiError(400, error.message);
+  const me = await fetchMe();
+  if (!me) throw new ApiError(401, 'دوباره وارد شو.');
+  return me;
 }
 
-export interface CurriculumPhase {
-  month: number;
-  slug: string;
-  title: string;
-  titleFa: string;
-  difficulty: number;
-  objectives: string[];
-  targets: Record<string, number>;
-  project: string | null;
-  weeks: CurriculumWeek[];
+/** Checks the current password by signing in with it, then sets the new one. */
+export async function changePassword(currentPassword: string, newPassword: string): Promise<void> {
+  const { data: { session } } = await supabase.auth.getSession();
+  const email = session?.user.email;
+  if (!email) throw new ApiError(401, 'دوباره وارد شو.');
+  const check = await supabase.auth.signInWithPassword({ email, password: currentPassword });
+  if (check.error) throw new ApiError(400, 'رمز فعلی درست نیست.');
+  const { error } = await supabase.auth.updateUser({ password: newPassword });
+  if (error) throw new ApiError(400, error.message);
 }
 
-export interface CurriculumDay {
-  status: 'NO_START_DATE' | 'NOT_STARTED' | 'ACTIVE' | 'FINISHED';
-  localDate: string;
-  dayNo: number | null;
-  weekNo: number | null;
-  dayOfWeek: number | null;
+async function getJson<T>(path: string): Promise<T> {
+  const response = await fetch(path, { headers: { Accept: 'application/json' } });
+  const type = response.headers.get('Content-Type') ?? '';
+  if (response.status === 404 || (response.ok && !type.includes('json'))) throw new ApiError(404, 'پیدا نشد.');
+  if (!response.ok) throw new ApiError(response.status, `HTTP ${response.status}`);
+  return (await response.json()) as T;
 }
 
-export interface Curriculum {
-  version: string;
+export interface Curriculum extends CurriculumData {
   today: CurriculumDay;
-  phases: CurriculumPhase[];
 }
 
-export const fetchCurriculum = () => request<Curriculum>('GET', '/api/v1/curriculum');
-
-export interface LessonReference {
-  title: string;
-  url: string;
+/** The roadmap plus where "today" is, computed in the learner's time zone. */
+export async function fetchCurriculum(prefs: Preferences, now: Date = new Date()): Promise<Curriculum> {
+  const data = await getJson<CurriculumData>('/data/curriculum.json');
+  return { ...data, today: curriculumDay(now, prefs.timezone, prefs.curriculumStartDate) };
 }
 
-export interface Lesson {
-  ref: string;
-  title: string;
-  status: Exclude<ContentStatus, 'SYLLABUS'>;
-  statusNote: string | null;
-  difficulty: number;
-  minutes: number;
-  bodyMd: string;
-  references: LessonReference[];
-  /** Lesson code files by their path in the lesson (e.g. `code/GcDemo.java`). */
-  code: Record<string, string>;
-}
+export const curriculumQuery = (prefs: Preferences) => ({
+  queryKey: ['curriculum', prefs.timezone, prefs.curriculumStartDate],
+  queryFn: () => fetchCurriculum(prefs),
+  staleTime: 5 * 60_000,
+});
 
-export interface LessonDay {
-  dayNo: number;
-  weekNo: number;
-  dayOfWeek: number;
-  kind: SessionKind;
-  sessionTitle: string;
-  topics: string[];
-  lesson: Lesson | null;
-  previousDay: number | null;
-  nextDay: number | null;
-}
-
-export const fetchLesson = (dayNo: number) => request<LessonDay>('GET', `/api/v1/lessons/${dayNo}`);
+export const fetchLesson = (dayNo: number) => getJson<LessonDay>(`/data/lessons/${dayNo}.json`);

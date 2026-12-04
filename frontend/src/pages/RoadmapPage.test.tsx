@@ -3,8 +3,19 @@ import { DirectionProvider, MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MemoryRouter } from 'react-router';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { Curriculum, CurriculumPhase } from '../api';
-import { RoadmapPage } from './RoadmapPage';
+import type { Curriculum, CurriculumPhase, Me } from '../api';
+
+let current: Curriculum;
+vi.mock('../api', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../api')>()),
+  curriculumQuery: () => ({ queryKey: ['curriculum'], queryFn: async () => current }),
+}));
+const { RoadmapPage } = await import('./RoadmapPage');
+
+const me = {
+  id: 'u1', email: 'owner@example.test', displayName: 'Owner',
+  preferences: { timezone: 'Europe/Amsterdam', locale: 'fa', calendar: 'jalali', theme: 'auto', curriculumStartDate: null, dailyMinutes: 60 },
+} satisfies Me;
 
 function phase(month: number, firstWeek: number, weeks: number): CurriculumPhase {
   return {
@@ -42,17 +53,14 @@ function curriculum(today: Curriculum['today']): Curriculum {
 }
 
 function renderWith(data: Curriculum) {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async () => new Response(JSON.stringify(data), { status: 200, headers: { 'Content-Type': 'application/json' } })),
-  );
+  current = data;
   const client = new QueryClient({ defaultOptions: { queries: { retry: false } } });
   render(
     <DirectionProvider initialDirection="rtl">
       <MantineProvider>
         <QueryClientProvider client={client}>
           <MemoryRouter>
-            <RoadmapPage />
+            <RoadmapPage me={me} />
           </MemoryRouter>
         </QueryClientProvider>
       </MantineProvider>

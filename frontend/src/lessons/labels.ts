@@ -17,5 +17,3 @@ export const statusLabel: Record<Exclude<ContentStatus, 'SYLLABUS'>, { label: st
 
 export const fa = new Intl.NumberFormat('fa-IR');
 
-/** DOM id of the in-page code section for a lesson code file such as `code/GcDemo.java`. */
-export const codeAnchorId = (path: string) => `lesson-${path.replace(/[^A-Za-z0-9]+/g, '-')}`;

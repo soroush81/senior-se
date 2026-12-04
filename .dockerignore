@@ -1,7 +1,0 @@
-**/node_modules
-**/dist
-**/target
-.git
-.env
-deploy/.env
-*.log

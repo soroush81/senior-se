@@ -1,5 +1,8 @@
 # Database Design (PostgreSQL 17, Flyway)
 
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Conventions: `bigint generated always as identity` PKs (internal), `uuid` public ids where exposed in URLs;
 `timestamptz` UTC; `created_at`/`updated_at` on every table; `version int` for optimistic locking on
 mutable aggregates; enums as `text` + `CHECK` (easier migrations than PG enums); JSONB only for

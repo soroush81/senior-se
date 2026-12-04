@@ -2,14 +2,8 @@ import { Alert, Anchor, Badge, Button, Divider, Group, List, Loader, Paper, Stac
 import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router';
 import { ApiError, fetchLesson, type Lesson, type LessonDay } from '../api';
-import { codeAnchorId, fa, kindLabel, statusLabel } from '../lessons/labels';
+import { fa, kindLabel, statusLabel } from '../lessons/labels';
 import { LessonMarkdown } from '../lessons/LessonMarkdown';
-
-const fence = (path: string, source: string) => {
-  const lang = path.slice(path.lastIndexOf('.') + 1);
-  const ticks = source.includes('```') ? '````' : '```';
-  return `${ticks}${lang}\n${source.replace(/\n$/, '')}\n${ticks}`;
-};
 
 function LessonHeader({ day, lesson }: { day: LessonDay; lesson: Lesson | null }) {
   const kind = kindLabel[day.kind];
@@ -87,17 +81,6 @@ export function LessonPage() {
             {/* The header above already shows the lesson title (the body's leading '# ' line). */}
             <LessonMarkdown markdown={lesson.bodyMd.replace(/^# .*\r?\n/, '')} />
           </Paper>
-          {Object.keys(lesson.code).length > 0 && (
-            <Stack gap="sm">
-              <Title order={3}>کد این درس</Title>
-              {Object.entries(lesson.code).map(([path, source]) => (
-                <Paper key={path} id={codeAnchorId(path)} p="xs" withBorder style={{ scrollMarginTop: 72 }}>
-                  <Text size="sm" fw={600} dir="ltr" ta="left">{path}</Text>
-                  <LessonMarkdown markdown={fence(path, source)} />
-                </Paper>
-              ))}
-            </Stack>
-          )}
           <Stack gap={4}>
             <Title order={3}>منابع</Title>
             {lesson.references.length === 0 ? (

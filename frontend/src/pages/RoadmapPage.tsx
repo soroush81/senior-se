@@ -1,7 +1,7 @@
 import { Accordion, Alert, Anchor, Badge, Group, List, Loader, Paper, Stack, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
 import { Link } from 'react-router';
-import { fetchCurriculum, type Curriculum, type CurriculumSession } from '../api';
+import { curriculumQuery, type Curriculum, type CurriculumSession, type Me } from '../api';
 import { fa, kindLabel } from '../lessons/labels';
 
 
@@ -61,8 +61,8 @@ function SessionRow({ session, isToday }: { session: CurriculumSession; isToday:
   );
 }
 
-export function RoadmapPage() {
-  const curriculum = useQuery({ queryKey: ['curriculum'], queryFn: fetchCurriculum, staleTime: 5 * 60_000 });
+export function RoadmapPage({ me }: { me: Me }) {
+  const curriculum = useQuery(curriculumQuery(me.preferences));
 
   if (curriculum.isPending) {
     return <Loader aria-label="در حال بارگذاری" />;

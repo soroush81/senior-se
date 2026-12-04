@@ -1,5 +1,5 @@
 # ADR-0010: Lessons are Markdown files with YAML front matter (not lesson JSON)
-Status: Accepted (M3, 2026-12-04). Refines ADR-0005 and the M3 row of the implementation plan.
+Status: Accepted (M3, 2026-12-04). Refines ADR-0005 and the M3 row of the implementation plan. Amended by ADR-0011: no code files; validated at build time by `frontend/curriculum/validate.ts`, served as static JSON.
 
 ## Context
 The plan described a "lesson JSON schema". Lessons are long Persian prose with English terms, tables, code and

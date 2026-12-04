@@ -16,7 +16,7 @@ vi.mock('mermaid', () => ({
 const body = [
   '# Day 3 — GC',
   '',
-  'متن درس با [کد](code/GcDemo.java) و [منبع](https://openjdk.org/jeps/439).',
+  'متن درس با [منبع](https://openjdk.org/jeps/439).',
   '',
   '<details><summary>پاسخ</summary>جواب مخفی</details>',
   '',
@@ -48,7 +48,6 @@ const day: LessonDay = {
     minutes: 60,
     bodyMd: body,
     references: [{ title: 'JEP 439: Generational ZGC', url: 'https://openjdk.org/jeps/439' }],
-    code: { 'code/GcDemo.java': 'public class GcDemo {}\n' },
   },
   previousDay: 2,
   nextDay: 4,
@@ -84,7 +83,7 @@ describe('LessonPage', () => {
     delete (window as { hacked?: boolean }).hacked;
   });
 
-  it('shows the lesson with its quality status, references, code and diagram', async () => {
+  it('shows the lesson with its quality status, references and diagram', async () => {
     renderAt('/lessons/3', { status: 200, body: day });
 
     expect(await screen.findByRole('heading', { level: 2, name: 'Day 3 — Garbage Collection' })).toBeInTheDocument();
@@ -94,9 +93,6 @@ describe('LessonPage', () => {
     expect(screen.getByRole('link', { name: 'JEP 439: Generational ZGC' })).toHaveAttribute('href', 'https://openjdk.org/jeps/439');
     expect(screen.getByRole('link', { name: 'منبع' })).toHaveAttribute('rel', 'noopener noreferrer');
 
-    const codeLink = screen.getByRole('link', { name: 'کد' });
-    expect(codeLink).toHaveAttribute('href', '#lesson-code-GcDemo-java');
-    expect(document.getElementById('lesson-code-GcDemo-java')).toHaveTextContent('public class GcDemo');
 
     expect(screen.getByText('پاسخ').tagName).toBe('SUMMARY');
     expect(screen.getByRole('table')).toBeInTheDocument();

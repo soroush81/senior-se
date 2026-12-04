@@ -1,5 +1,8 @@
 # API Specification (v1, REST + SSE)
 
+> **Note (2026-12-04, ADR-0011):** the running system is now a static app on Vercel + Supabase. Parts of this
+> document that describe the Spring Boot server describe the earlier design, kept for reference.
+
 Base path `/api/v1`. JSON. Auth: session cookie + `X-XSRF-TOKEN` header on state-changing requests.
 Errors: RFC 9457 Problem Details. The authoritative spec is generated OpenAPI 3.1 (`/v3/api-docs`, auth
 required) from springdoc; this file is the design contract.
