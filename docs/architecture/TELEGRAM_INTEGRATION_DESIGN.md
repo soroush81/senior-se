@@ -86,7 +86,7 @@ Text sent with `parse_mode=HTML` and all dynamic values HTML-escaped.
 | `/progress` | ✓ | streak, week completion, 11 levels (compact) |
 | `/settings` | ✓ | inline keyboard: times, quiet hours, toggles; timezone change → link to web |
 | `/help` | ✓ | list |
-| `/mentor <q>` | ✓ | same mentor, conversation `channel_origin=TELEGRAM`; answers ≤ ~3,500 chars, else summary + "continue on web" link |
+| `/mentor <q>` | ✓ | queues the question in the shared mentor thread (`channel_origin=TELEGRAM`); the answer arrives as a Telegram message once a Claude Code session processes the inbox (ADR-0009); ≤ ~3,500 chars, else summary + "continue on web" link |
 | `/review` | M8 | due flashcards, inline buttons Again/Hard/Good/Easy |
 | `/quiz` | v1 | 3 MCQs from due topics |
 | `/roadmap` | v1 | current month/week outline + link |

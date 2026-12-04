@@ -30,9 +30,9 @@ automated test suite is green in CI. "Verified" = automated test and/or a record
 - [ ] AC-5.3 Completion survives logout/restart; mentor and Telegram see the same state.
 
 ## 6. Quizzes
-- [ ] AC-6.1 MCQ graded deterministically; open question graded by LLM with rubric + confidence; result explains why.
+- [ ] AC-6.1 MCQ graded deterministically and instantly; open question stored as PENDING_GRADING and graded later through the Agent Bridge with rubric + confidence.
 - [ ] AC-6.2 Each graded item writes an evidence record linked to competency topic(s).
-- [ ] AC-6.3 If the LLM is unavailable, the open question is queued for grading later; session can still complete.
+- [ ] AC-6.3 Session can complete with open answers still pending; competency updates when grading arrives.
 
 ## 7. Competency tracking
 - [ ] AC-7.1 Reading a lesson alone never raises a domain above level 1.
@@ -40,11 +40,12 @@ automated test suite is green in CI. "Verified" = automated test and/or a record
 - [ ] AC-7.3 Clicking a score shows the evidence list that produced it.
 
 ## 8. AI Mentor
-- [ ] AC-8.1 Streaming chat in the web app; history persisted and resumable.
-- [ ] AC-8.2 Context includes current lesson, competency snapshot, recent mistakes (verified via logged context manifest, not the prompt text).
-- [ ] AC-8.3 Answer-review mode returns the 8 rubric sections as structured output.
-- [ ] AC-8.4 Token usage and cost stored per call; hard budget cap blocks further calls with a clear message.
-- [ ] AC-8.5 No API key → mentor shows "not configured"; rest of app works.
+- [ ] AC-8.1 Mentor questions (web and Telegram) are queued; history persisted; answers appear in the web app and on Telegram.
+- [ ] AC-8.2 `GET /agent/inbox` returns pending items + learner context snapshot; requires an `agent`-scoped token; never returns a locked reference solution.
+- [ ] AC-8.3 `POST /agent/results` validates the 8-part review schema; invalid → 422; scores clamped; gates still apply.
+- [ ] AC-8.4 `/mentor-inbox` command processes a real inbox end-to-end in a Claude Code session (recorded manual check).
+- [ ] AC-8.5 The app makes no outbound LLM calls with `provider=none` (test asserts no HTTP to LLM hosts).
+- [ ] AC-8.6 "Ask in Claude" copies a context pack without secrets or personal data.
 
 ## 9. Basic recommendations
 - [ ] AC-9.1 Dashboard shows ≤ 3 recommendations with a reason each (e.g., "Isolation Levels: 2 failed attempts").

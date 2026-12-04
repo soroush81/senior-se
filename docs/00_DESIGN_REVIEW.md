@@ -1,6 +1,6 @@
 # Engineering Growth Academy — Design Review (for approval)
 
-Status: **PROPOSED — waiting for owner approval. No implementation code has been written.**
+Status: **Owner answers received 2026-12-04 (see §6). ADR-0009 changes the AI approach: $0 runtime LLM cost.**
 Date: 2026-12-04
 
 This is the entry point for review. Each section links to the detailed document.
@@ -85,8 +85,30 @@ Only questions not answered by the master prompt:
 | [0006](adr/0006-telegram-as-adapter.md) | Telegram as an isolated adapter module; polling and webhook modes |
 | [0007](adr/0007-session-auth.md) | Server-side session auth (HttpOnly cookie + CSRF), not JWT in browser storage |
 | [0008](adr/0008-evidence-based-competency.md) | Evidence-based competency model with gates + FSRS spaced repetition |
+| [0009](adr/0009-zero-runtime-llm-cost.md) | **No runtime LLM calls; AI work in Claude Code sessions via the Agent Bridge API** (owner decision) |
 
 ## 5. What happens after approval
 
 Milestone M0 (project foundation) → M1…M7 = MVP. Each milestone ends with tests green, docs updated, a short
 report, and a push. Nothing is reported as done unless it ran and was verified. See IMPLEMENTATION_PLAN.
+
+## 6. Owner answers (2026-12-04)
+Quoted: "small server, only me user, I have this monthly claude I don't want to pay anything else as budget.
+starting tomorroe one month ahead yes 5+1+1 is okay"
+
+| Question | Answer | Effect |
+|---|---|---|
+| Deployment | Small server | VPS at milestone M14 (Telegram webhook, 24/7 notices). Cost and provider still open, see §7 |
+| Users | Only the owner | Single-tenant; public sign-up disabled |
+| LLM budget | $0 beyond the existing Claude subscription | **ADR-0009**: no API key; AI work runs in Claude Code sessions; mentor is asynchronous |
+| Start | 2026-12-05 (tomorrow) | The app won't exist yet, so Week 1 lessons are delivered as files/pages first |
+| Generation | One month ahead | `/generate-month` each month |
+| Week | 5 + 1 + 1 | As in the roadmap |
+
+## 7. Still open
+1. **Timezone** (IANA name, e.g. `Asia/Tehran`). The system must not assume one.
+2. **Server:** do you already have one? If not: a paid VPS (about $4–6/month) or a free tier (e.g. Oracle Cloud
+   Always Free; free capacity is not always available). Telegram polling also works from any always-on machine.
+3. **Source access:** this Claude environment blocks official documentation hosts (docs.oracle.com, openjdk.org,
+   …). Lessons must cite sources that were actually read, so these hosts need to be allowed in the environment's
+   network settings before lesson content is written.

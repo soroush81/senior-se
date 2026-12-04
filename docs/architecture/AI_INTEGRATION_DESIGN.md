@@ -1,5 +1,10 @@
 # AI Integration Design
 
+> **Operating mode (ADR-0009, owner decision): `provider=none`.** The running app makes no LLM calls.
+> Grading, mentor answers, lab feedback, radar summaries, reports and lesson generation are done in Claude Code
+> sessions through the Agent Bridge API and repo commands. The sections below describe the same schemas, rules and
+> safeguards; the "model" columns apply only if an API key is ever configured.
+
 > Claude Code is the **development agent** only. The running application calls an LLM API with its own
 > API key (`ANTHROPIC_API_KEY`), billed to that account. Nothing here is free.
 
