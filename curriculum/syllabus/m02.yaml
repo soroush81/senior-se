@@ -1,61 +1,62 @@
 month: 2
-slug: java-spring
-title: Advanced Java & Spring Boot Engineering
-titleFa: Java و Spring Boot پیشرفته
+slug: data
+title: "Data and Databases"
+titleFa: "داده و پایگاه‌داده"
 difficulty: 3
 objectives:
-  - کد production-quality در Java و Spring
-  - فهم درونی Spring به‌جای «جادو»
-targets: {JAVA: 3, SPRING: 3}
-project: Spring Boot application با authentication/authorization، validation، logging و تست (unit + Testcontainers)
+  - "مدل‌سازی داده و index برای الگوی دسترسی"
+  - "transaction و isolation در عمل"
+  - "replication، sharding و انتخاب نوع ذخیره‌ساز"
+targets: {DB: 3, SD: 3}
+project: "سند طراحی لایه‌ی داده‌ی یک فروشگاه اینترنتی: schema، index، replication، sharding"
 weeks:
   - week: 5
-    theme: Advanced Java
+    theme: "Relational Data Modeling"
     sessions:
-      - {day: 1, kind: CORE, title: "Advanced OOP and SOLID (violations and fixes)", topics: [java.oop-solid]}
-      - {day: 2, kind: CORE, title: "Composition vs inheritance", topics: [java.composition]}
-      - {day: 3, kind: CORE, title: "Generics: variance, wildcards, type erasure", topics: [java.generics]}
-      - {day: 4, kind: CORE, title: "Collections internals: HashMap, ArrayList", topics: [java.collections-internals]}
-      - {day: 5, kind: CORE, title: "Collections internals: TreeMap and choosing a collection", topics: [java.collections-internals]}
-      - {day: 6, kind: LAB, title: "Lab: Data modeling exercise", topics: [sd.data-modeling]}
+      - {day: 1, kind: CORE, title: "Data modeling from access patterns", topics: [sd.data-modeling]}
+      - {day: 2, kind: CORE, title: "Normalization and deliberate denormalization", topics: [db.normalization]}
+      - {day: 3, kind: CORE, title: "Indexes: B-tree, composite and covering indexes", topics: [db.indexing]}
+      - {day: 4, kind: CORE, title: "Reading query plans: why a query is slow", topics: [db.query-plans]}
+      - {day: 5, kind: CORE, title: "Storage engines: B-trees vs LSM-trees and the write-ahead log", topics: [db.storage-engines]}
+      - {day: 6, kind: LAB, title: "Lab: schema and indexes for a product catalog", topics: [sd.data-modeling, db.indexing]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۵ و Weekly Assessment"}
   - week: 6
-    theme: Functional & Meta-programming
+    theme: "Transactions"
     sessions:
-      - {day: 1, kind: CORE, title: "Streams API: lazy evaluation, collectors, parallel stream pitfalls", topics: [java.streams]}
-      - {day: 2, kind: CORE, title: "Functional programming in Java", topics: [java.functional]}
-      - {day: 3, kind: CORE, title: "Records, sealed types, pattern matching", topics: [java.modern-language]}
-      - {day: 4, kind: CORE, title: "Exception handling strategy", topics: [java.exceptions]}
-      - {day: 5, kind: CORE, title: "Reflection, annotations, annotation processors", topics: [java.reflection-annotations]}
-      - {day: 6, kind: LAB, title: "Lab: API design for a simple payment service", topics: [sd.api-design]}
+      - {day: 1, kind: CORE, title: "ACID: what each letter really promises", topics: [db.acid]}
+      - {day: 2, kind: CORE, title: "Isolation levels and anomalies", topics: [db.isolation-levels]}
+      - {day: 3, kind: CORE, title: "MVCC: how readers and writers avoid blocking", topics: [db.mvcc]}
+      - {day: 4, kind: CORE, title: "Locking: optimistic vs pessimistic, deadlocks", topics: [db.locking]}
+      - {day: 5, kind: CORE, title: "The database as a bottleneck: connections and pooling", topics: [db.connection-pooling]}
+      - {day: 6, kind: LAB, title: "Lab: prevent double booking in a ticketing system", topics: [db.locking, db.isolation-levels]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۶ و Weekly Assessment"}
   - week: 7
-    theme: Spring Core
+    theme: "Scaling Databases"
     sessions:
-      - {day: 1, kind: CORE, title: "IoC container and dependency injection", topics: [spring.ioc-di]}
-      - {day: 2, kind: CORE, title: "Bean lifecycle and scopes", topics: [spring.bean-lifecycle]}
-      - {day: 3, kind: CORE, title: "Spring AOP: proxies and the self-invocation pitfall", topics: [spring.aop]}
-      - {day: 4, kind: CORE, title: "Auto-configuration and conditions", topics: [spring.auto-configuration]}
-      - {day: 5, kind: CORE, title: "Writing your own starter", topics: [spring.auto-configuration]}
-      - {day: 6, kind: LAB, title: "Lab: Layered vs feature packaging", topics: [arch.layered, arch.coupling-cohesion]}
+      - {day: 1, kind: CORE, title: "Replication: leader-follower, synchronous vs asynchronous", topics: [db.replication]}
+      - {day: 2, kind: CORE, title: "Read replicas and replication lag", topics: [db.read-replicas]}
+      - {day: 3, kind: CORE, title: "Partitioning and sharding strategies", topics: [db.partitioning-sharding]}
+      - {day: 4, kind: CORE, title: "Consistent hashing", topics: [dist.consistent-hashing]}
+      - {day: 5, kind: CORE, title: "Hot keys, hot partitions and resharding", topics: [db.hot-partitions]}
+      - {day: 6, kind: LAB, title: "Lab: shard a users and posts dataset", topics: [db.partitioning-sharding, dist.consistent-hashing]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۷ و Weekly Assessment"}
   - week: 8
-    theme: Persistence & Security
+    theme: "Beyond Relational"
     sessions:
-      - {day: 1, kind: CORE, title: "Spring Data JPA", topics: [spring.data-jpa]}
-      - {day: 2, kind: CORE, title: "Hibernate internals: persistence context, dirty checking, N+1, fetching", topics: [spring.hibernate-internals]}
-      - {day: 3, kind: CORE, title: "Transaction management: propagation, isolation, @Transactional pitfalls", topics: [spring.transactions]}
-      - {day: 4, kind: CORE, title: "Spring Security: filter chain, authentication, authorization", topics: [spring.security]}
-      - {day: 5, kind: CORE, title: "Spring Security: CSRF, sessions, password storage", topics: [spring.security, sec.password-storage]}
-      - {day: 6, kind: LAB, title: "Lab: Estimation + API for a simple notification service", topics: [sd.estimation, sd.api-design]}
+      - {day: 1, kind: CORE, title: "SQL vs NoSQL: choosing by workload, not by fashion", topics: [db.sql-vs-nosql]}
+      - {day: 2, kind: CORE, title: "Key-value and document stores", topics: [db.kv-document]}
+      - {day: 3, kind: CORE, title: "Wide-column stores", topics: [db.wide-column]}
+      - {day: 4, kind: CORE, title: "Redis: data structures, persistence and eviction", topics: [db.redis]}
+      - {day: 5, kind: CORE, title: "Time-series, graph and search engines as databases", topics: [db.specialized]}
+      - {day: 6, kind: LAB, title: "Lab: pick the storage for four different workloads", topics: [db.sql-vs-nosql]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۸ و Weekly Assessment"}
   - week: 9
-    theme: Testing
+    theme: "Files, Search and Analytics"
     sessions:
-      - {day: 1, kind: CORE, title: "Unit testing with JUnit 5 and Mockito (and when not to mock)", topics: [java.testing]}
-      - {day: 2, kind: CORE, title: "Integration testing strategy", topics: [spring.integration-testing]}
-      - {day: 3, kind: CORE, title: "Testcontainers", topics: [spring.integration-testing]}
-      - {day: 4, kind: CORE, title: "Spring test slices", topics: [spring.integration-testing]}
-      - {day: 5, kind: CORE, title: "Contract testing introduction", topics: [spring.contract-testing]}
-      - {day: 6, kind: LAB, title: "Lab: Test strategy for the monthly project", topics: [spring.integration-testing]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۲)"}
+      - {day: 1, kind: CORE, title: "Object storage for files, images and video", topics: [sd.object-storage]}
+      - {day: 2, kind: CORE, title: "Search: inverted indexes and a search architecture", topics: [sd.search]}
+      - {day: 3, kind: CORE, title: "OLTP vs OLAP: warehouses and lakes", topics: [db.oltp-olap]}
+      - {day: 4, kind: CORE, title: "Case study: cloud file storage", topics: [sd.case-file-storage]}
+      - {day: 5, kind: CORE, title: "Case study: the Instagram data layer", topics: [sd.case-instagram]}
+      - {day: 6, kind: LAB, title: "Lab: storage design for a photo-sharing app", topics: [sd.object-storage, sd.data-modeling]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۲)"}

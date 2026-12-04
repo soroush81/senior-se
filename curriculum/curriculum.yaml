@@ -1,7 +1,7 @@
 # Curriculum manifest. Bump `version` whenever anything under syllabus/, topics.yaml, sources.yaml or a linked
 # lesson (and its code) changes:
 # the importer refuses changed content under an already-imported version (ADR-0005, AC-3.2).
-version: 2026.12.2
+version: 2026.12.3
 title: Engineering Growth Academy — 12-month Senior / Tech Lead track
 weeks: 52
 daysPerWeek: 7

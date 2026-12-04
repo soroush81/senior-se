@@ -14,7 +14,7 @@ statusNote: "..."          # required unless DRAFT: what was checked and what wa
 difficulty: 3              # 1..5
 minutes: 60                # 15..240
 topics: [java.garbage-collection]   # exactly the session's topics
-code: [code/GcDemo.java]   # every code file the body links to, .java only
+code: []                   # lessons have no code (system-design track); if ever used: .java files, compiled in a test
 references:                # https, host listed in curriculum/sources.yaml
   - {title: "JEP 439: Generational ZGC", url: https://openjdk.org/jeps/439}
 ---
@@ -26,7 +26,7 @@ references:                # https, host listed in curriculum/sources.yaml
   `## ۰.` (review) and `## ۱۴.` (journal) are allowed. At least 2 references unless DRAFT, and every reference
   appears in part ۱۲ (sources).
 - Every URL in the body is a declared reference, and every reference is used in the body.
-- Code is linked as `[GcDemo.java](code/GcDemo.java)`; the web app shows the file in the lesson's code section.
+- Part ۶ is a design walkthrough (no code). Code links `](code/X.java)` are still supported but not used.
 - Diagrams: ```` ```mermaid ```` blocks; the first word must be a mermaid diagram type (`flowchart`, `sequenceDiagram`, …).
 - Raw HTML: only what GitHub allows (e.g. `<details><summary>` for hidden answers); anything else is stripped.
 

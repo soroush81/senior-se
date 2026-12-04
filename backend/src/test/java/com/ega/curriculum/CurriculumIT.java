@@ -61,10 +61,10 @@ class CurriculumIT {
         assertThat(count("SELECT count(*) FROM curriculum.session_plans s JOIN curriculum.curriculum_versions v "
                 + "ON v.id = s.version_id WHERE v.active")).isEqualTo(364);
         assertThat(count("SELECT count(*) FROM curriculum.session_plans s JOIN curriculum.curriculum_versions v "
-                + "ON v.id = s.version_id WHERE v.active AND s.content_status = 'VALIDATED'")).isGreaterThanOrEqualTo(7);
+                + "ON v.id = s.version_id WHERE v.active AND s.content_status = 'VALIDATED'")).isGreaterThanOrEqualTo(2);
         assertThat(count("SELECT count(*) FROM curriculum.topics")).isGreaterThan(150);
         assertThat(count("SELECT count(*) FROM curriculum.lessons l JOIN curriculum.curriculum_versions v "
-                + "ON v.id = l.version_id WHERE v.active")).isGreaterThanOrEqualTo(7);
+                + "ON v.id = l.version_id WHERE v.active")).isGreaterThanOrEqualTo(2);
     }
 
     @Test
@@ -77,7 +77,7 @@ class CurriculumIT {
 
     @Test
     void changedContentUnderTheSameVersionIsRefused() throws IOException {
-        Path copy = copyWith(s -> s.replace("\"Kafka architecture\"", "\"Kafka architecture (edited)\""), false);
+        Path copy = copyWith(s -> s.replace("\"Case study: YouTube\"", "\"Case study: YouTube (edited)\""), false);
         assertThatThrownBy(() -> importer.importFrom(copy)).isInstanceOf(CurriculumException.class)
                 .hasMessageContaining("bump 'version'");
     }
@@ -85,7 +85,7 @@ class CurriculumIT {
     @Test
     void newVersionIsImportedAndActivatedThenOldOneCanComeBack() throws IOException {
         String repoVersion = activeVersion();
-        Path copy = copyWith(s -> s.replace("\"Kafka architecture\"", "\"Kafka architecture (v2)\""), true);
+        Path copy = copyWith(s -> s.replace("\"Case study: YouTube\"", "\"Case study: YouTube (v2)\""), true);
         var imported = importer.importFrom(copy);
         assertThat(imported.outcome()).isEqualTo(CurriculumImporter.Outcome.IMPORTED);
         assertThat(activeVersion()).isEqualTo(imported.version()).isNotEqualTo(repoVersion);
@@ -107,8 +107,8 @@ class CurriculumIT {
         assertThat(body.get("phases")).hasSize(12);
         JsonNode week1 = body.get("phases").get(0).get("weeks").get(0);
         assertThat(week1.get("sessions")).hasSize(7);
-        assertThat(week1.get("sessions").get(0).get("lessonRef").asString()).isEqualTo("m01/w01/d01-jvm-architecture");
-        assertThat(week1.get("sessions").get(0).get("topics").get(0).asString()).isEqualTo("java.jvm-architecture");
+        assertThat(week1.get("sessions").get(0).get("lessonRef").asString()).isEqualTo("m01/w01/d01-what-is-system-design");
+        assertThat(week1.get("sessions").get(0).get("topics").get(0).asString()).isEqualTo("sd.process");
         assertThat(body.get("today").get("status").asString()).isIn("ACTIVE", "NOT_STARTED", "FINISHED");
     }
 
@@ -122,7 +122,7 @@ class CurriculumIT {
         assertThat(lesson.get("statusNote").asString()).isNotBlank();
         assertThat(lesson.get("bodyMd").asString()).contains("## ۱۳.");
         assertThat(lesson.get("references").get(0).get("url").asString()).startsWith("https://");
-        assertThat(lesson.get("code").get("code/Escape.java").asString()).contains("class Escape");
+        assertThat(lesson.get("code").size()).isZero();
         assertThat(day2.get("previousDay").asInt()).isEqualTo(1);
 
         JsonNode later = json.readTree(b.get("/api/v1/lessons/300").body());

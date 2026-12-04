@@ -1,52 +1,51 @@
 month: 11
-slug: tech-lead
-title: Senior Engineer & Tech Lead Skills
-titleFa: مهارت‌های Senior و Tech Lead
-difficulty: 4
+slug: capstone-design
+title: "Capstone Design"
+titleFa: "پروژه‌ی طراحی نهایی"
+difficulty: 5
 objectives:
-  - تصمیم‌گیری فنی، RFC و ADR
-  - code review، mentoring و استانداردها
-  - رهبری delivery، ریسک و ارتباطات
-targets: {LEAD: 3}
-project: Technical proposal کامل برای redesign یک سیستم بزرگ و دفاع از تصمیم‌ها در جلسه‌ی شبیه‌سازی‌شده با Mentor
+  - "طراحی کامل یک سیستم بزرگ از requirements تا cost"
+  - "دفاع از تصمیم‌ها با trade-off و عدد"
+targets: {SD: 4.5, ARCH: 4, LEAD: 3.5}
+project: "Capstone: سند طراحی کامل یک سیستم بزرگ به انتخاب خودت، با RFC، ADRها و برنامه‌ی rollout"
 weeks:
   - week: 44
-    theme: Technical Decisions
+    theme: "Capstone: Scope and Requirements"
     sessions:
-      - {day: 1, kind: CORE, title: "Technical decision making", topics: [lead.decision-making]}
-      - {day: 2, kind: CORE, title: "Architecture reviews", topics: [lead.architecture-review]}
-      - {day: 3, kind: CORE, title: "Writing ADRs", topics: [lead.rfc-writing, arch.adr]}
-      - {day: 4, kind: CORE, title: "Writing RFCs", topics: [lead.rfc-writing]}
-      - {day: 5, kind: CORE, title: "Running a decision process with a team", topics: [lead.decision-making, lead.communication]}
-      - {day: 6, kind: LAB, title: "Lab: Architecture review simulation", topics: [lead.architecture-review]}
+      - {day: 1, kind: CORE, title: "Choosing the capstone system and its scope", topics: [sd.design-doc]}
+      - {day: 2, kind: CORE, title: "Requirements and SLOs", topics: [sd.requirements, perf.slo]}
+      - {day: 3, kind: CORE, title: "Estimation and capacity", topics: [sd.estimation, perf.capacity-planning]}
+      - {day: 4, kind: CORE, title: "API design", topics: [sd.api-design]}
+      - {day: 5, kind: CORE, title: "Data model and storage choices", topics: [sd.data-modeling, db.sql-vs-nosql]}
+      - {day: 6, kind: LAB, title: "Lab: peer-style review of scope and requirements", topics: [sd.requirements]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۴ و Weekly Assessment"}
   - week: 45
-    theme: People & Quality
+    theme: "Capstone: High-Level Design"
     sessions:
-      - {day: 1, kind: CORE, title: "Code reviews", topics: [lead.code-review]}
-      - {day: 2, kind: CORE, title: "Mentoring", topics: [lead.mentoring]}
-      - {day: 3, kind: CORE, title: "Engineering standards", topics: [lead.standards-docs]}
-      - {day: 4, kind: CORE, title: "Technical documentation", topics: [lead.standards-docs]}
-      - {day: 5, kind: CORE, title: "Engineering communication", topics: [lead.communication]}
-      - {day: 6, kind: LAB, title: "Lab: Reviewing a real pull request", topics: [lead.code-review]}
+      - {day: 1, kind: CORE, title: "High-level architecture", topics: [sd.hld-lld]}
+      - {day: 2, kind: CORE, title: "Service boundaries and communication", topics: [arch.decomposition, arch.service-communication]}
+      - {day: 3, kind: CORE, title: "Caching and async flows", topics: [sd.cache-patterns, sd.queues-streaming]}
+      - {day: 4, kind: CORE, title: "Consistency and transactions", topics: [dist.consistency-models, dist.saga]}
+      - {day: 5, kind: CORE, title: "ADRs for the key decisions", topics: [arch.adr]}
+      - {day: 6, kind: LAB, title: "Lab: architecture review of the high-level design", topics: [lead.architecture-review]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۵ و Weekly Assessment"}
   - week: 46
-    theme: Delivery Leadership
+    theme: "Capstone: Scale and Reliability"
     sessions:
-      - {day: 1, kind: CORE, title: "Project estimation", topics: [lead.estimation-risk]}
-      - {day: 2, kind: CORE, title: "Risk management", topics: [lead.estimation-risk]}
-      - {day: 3, kind: CORE, title: "Technical debt prioritization", topics: [lead.tech-debt-prioritization]}
-      - {day: 4, kind: CORE, title: "Cross-team collaboration", topics: [lead.collaboration]}
-      - {day: 5, kind: CORE, title: "Stakeholder communication", topics: [lead.communication]}
-      - {day: 6, kind: LAB, title: "Lab: Estimation and risk register", topics: [lead.estimation-risk]}
+      - {day: 1, kind: CORE, title: "Scaling the bottlenecks", topics: [sd.scaling]}
+      - {day: 2, kind: CORE, title: "Failure modes and resilience", topics: [dist.circuit-breaker-bulkhead, sd.high-availability]}
+      - {day: 3, kind: CORE, title: "Observability plan", topics: [perf.observability]}
+      - {day: 4, kind: CORE, title: "Disaster recovery and multi-region", topics: [sd.disaster-recovery, dist.multi-region]}
+      - {day: 5, kind: CORE, title: "Security and threat model", topics: [sec.threat-modeling]}
+      - {day: 6, kind: LAB, title: "Lab: failure-injection walkthrough on paper", topics: [perf.chaos]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۶ و Weekly Assessment"}
   - week: 47
-    theme: Leading Under Pressure
+    theme: "Capstone: Cost, Rollout and Defense"
     sessions:
-      - {day: 1, kind: CORE, title: "Conflict resolution", topics: [lead.conflict]}
-      - {day: 2, kind: CORE, title: "Incident leadership", topics: [lead.incident-leadership]}
-      - {day: 3, kind: CORE, title: "Team technical strategy", topics: [lead.strategy-culture]}
-      - {day: 4, kind: CORE, title: "Engineering culture", topics: [lead.strategy-culture]}
-      - {day: 5, kind: CORE, title: "Preparing a technical proposal", topics: [lead.rfc-writing, lead.communication]}
-      - {day: 6, kind: LAB, title: "Lab: Defending the monthly proposal", topics: [lead.communication, lead.decision-making]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Tech Lead interview simulation (ماه ۱۱)"}
+      - {day: 1, kind: CORE, title: "Cost model", topics: [sd.cost]}
+      - {day: 2, kind: CORE, title: "Rollout and migration plan", topics: [infra.deployment-strategies, lead.estimation-risk]}
+      - {day: 3, kind: CORE, title: "Writing the final design document", topics: [sd.design-doc]}
+      - {day: 4, kind: CORE, title: "Preparing the defense", topics: [lead.communication]}
+      - {day: 5, kind: PROJECT, title: "Capstone defense", topics: [lead.architecture-review]}
+      - {day: 6, kind: LAB, title: "Lab: defense rehearsal with hard questions", topics: [lead.communication]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱۱)"}

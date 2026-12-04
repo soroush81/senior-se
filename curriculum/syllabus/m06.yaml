@@ -1,62 +1,62 @@
 month: 6
-slug: system-design
-title: Advanced System Design
-titleFa: System Design پیشرفته
+slug: reliability
+title: "Reliability, Performance and Operations"
+titleFa: "Reliability، Performance و عملیات"
 difficulty: 4
 objectives:
-  - روش کامل System Design از requirements تا trade-off
-  - building blockهای مقیاس‌پذیری
-  - Case Studyهای کامل با Mentor در نقش interviewer
-targets: {SD: 3}
-project: Case Studyهای ماه به‌عنوان پروژه (سند طراحی کامل برای هر کدام)
+  - "observability و SLO"
+  - "HA، DR و multi-region"
+  - "performance، capacity و incident"
+targets: {PERF: 3.5, SD: 3.5, INFRA: 3}
+project: "طرح reliability یک سرویس: SLO، alert، DR، capacity plan و runbook"
 weeks:
   - week: 23
-    theme: System Design Method
+    theme: "Observability"
     sessions:
-      - {day: 1, kind: CORE, title: "Functional and non-functional requirements", topics: [sd.requirements]}
-      - {day: 2, kind: CORE, title: "Capacity, traffic, storage and bandwidth estimation", topics: [sd.estimation]}
-      - {day: 3, kind: CORE, title: "API design", topics: [sd.api-design]}
-      - {day: 4, kind: CORE, title: "Data modeling", topics: [sd.data-modeling]}
-      - {day: 5, kind: CORE, title: "HLD vs LLD", topics: [sd.hld-lld]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #9 — Notification System", topics: [sd.case-notifications]}
+      - {day: 1, kind: CORE, title: "Metrics, logs and traces", topics: [perf.observability]}
+      - {day: 2, kind: CORE, title: "Distributed tracing", topics: [dist.tracing]}
+      - {day: 3, kind: CORE, title: "Designing SLOs", topics: [perf.slo]}
+      - {day: 4, kind: CORE, title: "Alerting on symptoms, not causes", topics: [perf.alerting]}
+      - {day: 5, kind: CORE, title: "Capacity signals and dashboards", topics: [perf.capacity-planning]}
+      - {day: 6, kind: LAB, title: "Lab: SLOs and alerts for a checkout service", topics: [perf.slo, perf.alerting]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۲۳ و Weekly Assessment"}
   - week: 24
-    theme: Scaling Building Blocks
+    theme: "High Availability and Disaster Recovery"
     sessions:
-      - {day: 1, kind: CORE, title: "Horizontal vs vertical scaling", topics: [sd.scaling]}
-      - {day: 2, kind: CORE, title: "Load balancers in system design", topics: [cs.load-balancing, sd.scaling]}
-      - {day: 3, kind: CORE, title: "Caching strategies: cache-aside, write-through, stampede", topics: [sd.caching]}
-      - {day: 4, kind: CORE, title: "CDN", topics: [sd.cdn]}
-      - {day: 5, kind: CORE, title: "Database scaling: replication and sharding", topics: [db.replication, db.partitioning-sharding]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #4 — Twitter/X Timeline (fan-out on write vs read)", topics: [sd.case-twitter-timeline]}
+      - {day: 1, kind: CORE, title: "Fault tolerance and high availability", topics: [sd.high-availability]}
+      - {day: 2, kind: CORE, title: "Redundancy and failover patterns", topics: [sd.failover]}
+      - {day: 3, kind: CORE, title: "Disaster recovery: RPO and RTO", topics: [sd.disaster-recovery]}
+      - {day: 4, kind: CORE, title: "Multi-region: active-passive vs active-active", topics: [dist.multi-region]}
+      - {day: 5, kind: CORE, title: "Backups and restore testing", topics: [sd.backups]}
+      - {day: 6, kind: LAB, title: "Lab: DR plan for a payments database", topics: [sd.disaster-recovery, sd.backups]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۲۴ و Weekly Assessment"}
   - week: 25
-    theme: Async Processing & Protection
+    theme: "Performance and Capacity"
     sessions:
-      - {day: 1, kind: CORE, title: "Message queues", topics: [sd.queues-streaming]}
-      - {day: 2, kind: CORE, title: "Event streaming", topics: [sd.queues-streaming]}
-      - {day: 3, kind: CORE, title: "Rate limiting", topics: [sd.rate-limiting]}
-      - {day: 4, kind: CORE, title: "Fault tolerance and high availability", topics: [sd.high-availability]}
-      - {day: 5, kind: CORE, title: "Case Study #2 — WhatsApp", topics: [sd.case-whatsapp]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #3 — Instagram", topics: [sd.case-instagram]}
+      - {day: 1, kind: CORE, title: "A performance method: USE and RED", topics: [perf.engineering]}
+      - {day: 2, kind: CORE, title: "Load and stress testing", topics: [perf.load-testing]}
+      - {day: 3, kind: CORE, title: "Queueing basics and Little's law", topics: [perf.queueing]}
+      - {day: 4, kind: CORE, title: "Capacity planning", topics: [perf.capacity-planning]}
+      - {day: 5, kind: CORE, title: "Reducing latency: where the time goes", topics: [sd.latency-throughput]}
+      - {day: 6, kind: LAB, title: "Lab: capacity plan for a sale event", topics: [perf.capacity-planning, perf.queueing]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۲۵ و Weekly Assessment"}
   - week: 26
-    theme: Operating at Scale
+    theme: "Infrastructure for Designers"
     sessions:
-      - {day: 1, kind: CORE, title: "Disaster recovery: RPO and RTO", topics: [sd.disaster-recovery]}
-      - {day: 2, kind: CORE, title: "Observability in system design", topics: [perf.observability]}
-      - {day: 3, kind: CORE, title: "Security in system design", topics: [sec.owasp, sec.encryption]}
-      - {day: 4, kind: CORE, title: "Cost optimization", topics: [sd.cost]}
-      - {day: 5, kind: CORE, title: "Architectural trade-offs in system design", topics: [arch.tradeoffs]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #5 — YouTube", topics: [sd.case-youtube]}
+      - {day: 1, kind: CORE, title: "Containers: what they isolate and what they don't", topics: [infra.docker]}
+      - {day: 2, kind: CORE, title: "Kubernetes core objects for system designers", topics: [infra.kubernetes]}
+      - {day: 3, kind: CORE, title: "Deployment strategies: rolling, blue-green, canary", topics: [infra.deployment-strategies]}
+      - {day: 4, kind: CORE, title: "Autoscaling", topics: [infra.autoscaling]}
+      - {day: 5, kind: CORE, title: "Cloud building blocks", topics: [infra.cloud-aws]}
+      - {day: 6, kind: LAB, title: "Lab: deployment and scaling plan for a stateless API", topics: [infra.deployment-strategies, infra.autoscaling]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۲۶ و Weekly Assessment"}
   - week: 27
-    theme: Integration
+    theme: "Incidents and Cost"
     sessions:
-      - {day: 1, kind: CORE, title: "Case Study #7 — Uber: requirements and estimation", topics: [sd.case-uber]}
-      - {day: 2, kind: CORE, title: "Case Study #7 — Uber: geo-indexing and matching", topics: [sd.case-uber]}
-      - {day: 3, kind: CORE, title: "Case Study #8 — Payment Processing: idempotency and ledger", topics: [sd.case-payments, dist.idempotency]}
-      - {day: 4, kind: CORE, title: "Case Study #8 — Payment Processing: reconciliation and failures", topics: [sd.case-payments]}
-      - {day: 5, kind: CORE, title: "System design interview method", topics: [sd.interviewing]}
-      - {day: 6, kind: LAB, title: "Lab: Full mock system design interview", topics: [sd.interviewing]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Quarterly Senior simulation #2 (ماه ۶)"}
+      - {day: 1, kind: CORE, title: "Incident management", topics: [perf.incidents]}
+      - {day: 2, kind: CORE, title: "Blameless postmortems", topics: [perf.incidents]}
+      - {day: 3, kind: CORE, title: "Chaos engineering", topics: [perf.chaos]}
+      - {day: 4, kind: CORE, title: "Cost-aware architecture", topics: [sd.cost]}
+      - {day: 5, kind: CORE, title: "Infrastructure as code", topics: [infra.iac-terraform]}
+      - {day: 6, kind: LAB, title: "Lab: write a postmortem for a realistic outage", topics: [perf.incidents]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۶)"}

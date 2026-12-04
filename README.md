@@ -6,7 +6,7 @@ Senior level (and toward Tech Lead) in 12 months at 1 hour/day. Web app (primary
 
 **Status:** M0 (foundation), M1 (login, sessions, CSRF, rate limit, audit log, settings) and M2 (12-month
 syllabus as code, versioned import, roadmap page) and M3 infrastructure (validated lessons, lesson page in the app)
-done. Week 1 lessons are in [curriculum/lessons/m01/w01](curriculum/lessons/m01/w01); format:
+done. Lessons written so far are in [curriculum/lessons/m01/w01](curriculum/lessons/m01/w01); format:
 [docs/curriculum/LESSON_FORMAT.md](docs/curriculum/LESSON_FORMAT.md). Design: [docs/00_DESIGN_REVIEW.md](docs/00_DESIGN_REVIEW.md).
 
 | Area | Document |

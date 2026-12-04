@@ -1,52 +1,52 @@
 month: 3
-slug: databases
-title: Database Engineering
-titleFa: مهندسی پایگاه داده
+slug: cache-async
+title: "Caching, Messaging and Async Systems"
+titleFa: "Caching، Messaging و سیستم‌های Async"
 difficulty: 3
 objectives:
-  - فهم درونی PostgreSQL و index
-  - تحلیل و بهینه‌سازی query
-  - Transaction، isolation و مقیاس‌پذیری داده
-targets: {DB: 3}
-project: طراحی و بهینه‌سازی یک application پرترافیک (دیتاست بزرگ، load test، index tuning، گزارش قبل/بعد)
+  - "الگوهای cache و invalidation"
+  - "queue و stream و delivery semantics"
+  - "rate limiting و job scheduling"
+targets: {SD: 3, DIST: 3}
+project: "سند طراحی یک notification system چندکاناله با queue، retry و rate limit"
 weeks:
   - week: 10
-    theme: Internals & Indexing
+    theme: "Caching in Depth"
     sessions:
-      - {day: 1, kind: CORE, title: "Relational database internals", topics: [db.internals]}
-      - {day: 2, kind: CORE, title: "PostgreSQL architecture: processes, shared buffers, WAL", topics: [db.internals]}
-      - {day: 3, kind: CORE, title: "B-tree indexes", topics: [db.indexing]}
-      - {day: 4, kind: CORE, title: "Hash indexes and index types", topics: [db.indexing]}
-      - {day: 5, kind: CORE, title: "Composite indexes and column order", topics: [db.indexing]}
-      - {day: 6, kind: LAB, title: "Lab: Data modeling for an online shop", topics: [sd.data-modeling, db.normalization]}
+      - {day: 1, kind: CORE, title: "Cache patterns: cache-aside, read-through, write-through, write-behind", topics: [sd.cache-patterns]}
+      - {day: 2, kind: CORE, title: "Invalidation, TTLs and stale data", topics: [sd.cache-invalidation]}
+      - {day: 3, kind: CORE, title: "Cache stampedes and the thundering herd", topics: [sd.caching]}
+      - {day: 4, kind: CORE, title: "Distributed caches: Redis eviction and clustering", topics: [db.redis]}
+      - {day: 5, kind: CORE, title: "Multi-level caching and HTTP cache control at the CDN", topics: [sd.cdn]}
+      - {day: 6, kind: LAB, title: "Lab: caching for a product page under heavy read load", topics: [sd.cache-patterns, sd.cache-invalidation]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۰ و Weekly Assessment"}
   - week: 11
-    theme: Query Performance
+    theme: "Queues"
     sessions:
-      - {day: 1, kind: CORE, title: "Query execution plans", topics: [db.query-plans]}
-      - {day: 2, kind: CORE, title: "EXPLAIN ANALYZE in practice", topics: [db.query-plans]}
-      - {day: 3, kind: CORE, title: "Query optimization", topics: [db.query-plans, db.indexing]}
-      - {day: 4, kind: CORE, title: "Normalization", topics: [db.normalization]}
-      - {day: 5, kind: CORE, title: "Denormalization: when and why", topics: [db.normalization]}
-      - {day: 6, kind: LAB, title: "Lab: Schema optimization under load", topics: [db.query-plans]}
+      - {day: 1, kind: CORE, title: "Why async: decoupling, smoothing load, retries", topics: [sd.queues-streaming]}
+      - {day: 2, kind: CORE, title: "Queues vs publish/subscribe", topics: [sd.messaging-models]}
+      - {day: 3, kind: CORE, title: "Delivery semantics: at-most-once, at-least-once, exactly-once", topics: [dist.delivery-semantics]}
+      - {day: 4, kind: CORE, title: "Idempotent consumers and deduplication", topics: [dist.idempotency]}
+      - {day: 5, kind: CORE, title: "Backpressure, poison messages and dead-letter queues", topics: [dist.backpressure-dlq]}
+      - {day: 6, kind: LAB, title: "Lab: async order processing with failures", topics: [sd.queues-streaming, dist.backpressure-dlq]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۱ و Weekly Assessment"}
   - week: 12
-    theme: Transactions & Concurrency
+    theme: "Event Streaming"
     sessions:
-      - {day: 1, kind: CORE, title: "ACID", topics: [db.acid]}
-      - {day: 2, kind: CORE, title: "Isolation levels and anomalies", topics: [db.isolation-levels]}
-      - {day: 3, kind: CORE, title: "MVCC in PostgreSQL", topics: [db.mvcc]}
-      - {day: 4, kind: CORE, title: "Locking and deadlocks", topics: [db.locking]}
-      - {day: 5, kind: CORE, title: "Optimistic vs pessimistic locking", topics: [db.locking]}
-      - {day: 6, kind: LAB, title: "Lab: Seat reservation without double booking", topics: [db.locking, db.isolation-levels]}
+      - {day: 1, kind: CORE, title: "Kafka architecture: brokers, topics, replication", topics: [dist.kafka]}
+      - {day: 2, kind: CORE, title: "Partitions, ordering and consumer groups", topics: [dist.kafka-partitions]}
+      - {day: 3, kind: CORE, title: "Kafka vs RabbitMQ: log vs broker", topics: [dist.kafka-vs-rabbitmq]}
+      - {day: 4, kind: CORE, title: "Event contracts and schema evolution", topics: [dist.schema-evolution]}
+      - {day: 5, kind: CORE, title: "Stream processing: windows, state and late events", topics: [dist.stream-processing]}
+      - {day: 6, kind: LAB, title: "Lab: an activity-feed event pipeline", topics: [dist.kafka-partitions, dist.stream-processing]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۲ و Weekly Assessment"}
   - week: 13
-    theme: Scaling Data
+    theme: "Rate Limiting and Scheduling"
     sessions:
-      - {day: 1, kind: CORE, title: "Connection pooling and HikariCP sizing", topics: [db.connection-pooling]}
-      - {day: 2, kind: CORE, title: "Replication", topics: [db.replication]}
-      - {day: 3, kind: CORE, title: "Partitioning and sharding", topics: [db.partitioning-sharding]}
-      - {day: 4, kind: CORE, title: "SQL vs NoSQL", topics: [db.sql-vs-nosql]}
-      - {day: 5, kind: CORE, title: "Redis internals: data structures, persistence, eviction", topics: [db.redis]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #1 — URL Shortener", topics: [sd.case-url-shortener]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review + Quarterly simulation #1 (ماه ۳)"}
+      - {day: 1, kind: CORE, title: "Rate-limiting algorithms: token bucket, leaky bucket, windows", topics: [sd.rate-limiting]}
+      - {day: 2, kind: CORE, title: "Case study: distributed rate limiter", topics: [sd.case-rate-limiter]}
+      - {day: 3, kind: CORE, title: "Case study: distributed job scheduler", topics: [sd.case-job-scheduler]}
+      - {day: 4, kind: CORE, title: "Case study: notification system", topics: [sd.case-notifications]}
+      - {day: 5, kind: CORE, title: "Case study: news feed (fan-out on write vs read)", topics: [sd.case-twitter-timeline]}
+      - {day: 6, kind: LAB, title: "Lab: design review of your notification system", topics: [sd.case-notifications]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۳)"}

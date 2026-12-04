@@ -1,62 +1,62 @@
 month: 4
-slug: architecture
-title: Software Architecture
-titleFa: معماری نرم‌افزار
+slug: distributed
+title: "Distributed Systems Fundamentals"
+titleFa: "مبانی سیستم‌های توزیع‌شده"
 difficulty: 4
 objectives:
-  - تحلیل trade-off و characteristics معماری
-  - Clean/Hexagonal، Modular Monolith و Microservices با هزینه‌هایشان
-  - DDD استراتژیک و تاکتیکی، CQRS و Event Sourcing، ADR
-targets: {ARCH: 3}
-project: طراحی e-commerce ماژولار با DDD و Hexagonal (Context Map، C4، ۳ ADR، یک bounded context با تست معماری)
+  - "partial failure، زمان و ترتیب"
+  - "consistency، replication و consensus"
+  - "transaction توزیع‌شده و resilience"
+targets: {DIST: 3.5, SD: 3}
+project: "سند طراحی checkout یک فروشگاه با saga، outbox و resilience"
 weeks:
   - week: 14
-    theme: Architecture Fundamentals
+    theme: "Failure, Time and Consistency"
     sessions:
-      - {day: 1, kind: CORE, title: "Architecture fundamentals", topics: [arch.characteristics]}
-      - {day: 2, kind: CORE, title: "Architectural characteristics and quality attributes", topics: [arch.characteristics]}
-      - {day: 3, kind: CORE, title: "Coupling, cohesion and connascence", topics: [arch.coupling-cohesion]}
-      - {day: 4, kind: CORE, title: "Layered architecture", topics: [arch.layered]}
-      - {day: 5, kind: CORE, title: "Architecture trade-offs", topics: [arch.tradeoffs]}
-      - {day: 6, kind: LAB, title: "Lab: Choosing characteristics for a real system", topics: [arch.characteristics, arch.tradeoffs]}
+      - {day: 1, kind: CORE, title: "Fallacies of distributed computing and partial failure", topics: [dist.fundamentals]}
+      - {day: 2, kind: CORE, title: "Time, clocks and ordering", topics: [dist.time-clocks]}
+      - {day: 3, kind: CORE, title: "CAP and PACELC", topics: [dist.cap-pacelc]}
+      - {day: 4, kind: CORE, title: "Consistency models: from linearizable to eventual", topics: [dist.consistency-models]}
+      - {day: 5, kind: CORE, title: "Conflicts: last-write-wins, version vectors, CRDTs", topics: [dist.conflict-resolution]}
+      - {day: 6, kind: LAB, title: "Lab: pick a consistency model for five features", topics: [dist.consistency-models]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۴ و Weekly Assessment"}
   - week: 15
-    theme: Architecture Structure
+    theme: "Replication and Consensus"
     sessions:
-      - {day: 1, kind: CORE, title: "Clean architecture", topics: [arch.clean-hexagonal]}
-      - {day: 2, kind: CORE, title: "Hexagonal and onion architecture compared", topics: [arch.clean-hexagonal]}
-      - {day: 3, kind: CORE, title: "Modular monolith", topics: [arch.modular-monolith]}
-      - {day: 4, kind: CORE, title: "Microservices", topics: [arch.microservices]}
-      - {day: 5, kind: CORE, title: "The real costs of microservices", topics: [arch.microservices, arch.tradeoffs]}
-      - {day: 6, kind: LAB, title: "Lab: Modular monolith vs microservices for a startup", topics: [arch.modular-monolith, arch.microservices]}
+      - {day: 1, kind: CORE, title: "Replication strategies: single-leader, multi-leader, leaderless", topics: [dist.replication]}
+      - {day: 2, kind: CORE, title: "Quorums and leaderless replication", topics: [dist.quorums]}
+      - {day: 3, kind: CORE, title: "Leader election, leases and fencing tokens", topics: [dist.leader-election]}
+      - {day: 4, kind: CORE, title: "Consensus with Raft", topics: [dist.consensus-raft]}
+      - {day: 5, kind: CORE, title: "Coordination services: ZooKeeper and etcd", topics: [dist.coordination]}
+      - {day: 6, kind: LAB, title: "Lab: what happens during a network partition", topics: [dist.consensus-raft, dist.leader-election]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۵ و Weekly Assessment"}
   - week: 16
-    theme: Strategic DDD
+    theme: "Distributed Transactions"
     sessions:
-      - {day: 1, kind: CORE, title: "Domain-Driven Design and ubiquitous language", topics: [arch.ddd-strategic]}
-      - {day: 2, kind: CORE, title: "Bounded contexts", topics: [arch.ddd-strategic]}
-      - {day: 3, kind: CORE, title: "Context mapping", topics: [arch.ddd-strategic]}
-      - {day: 4, kind: CORE, title: "Event storming", topics: [arch.event-storming]}
-      - {day: 5, kind: CORE, title: "From event storming to bounded contexts", topics: [arch.event-storming, arch.ddd-strategic]}
-      - {day: 6, kind: LAB, title: "Lab: Designing bounded contexts", topics: [arch.ddd-strategic]}
+      - {day: 1, kind: CORE, title: "Two-phase commit and its limits", topics: [dist.two-phase-commit]}
+      - {day: 2, kind: CORE, title: "Sagas: choreography vs orchestration", topics: [dist.saga]}
+      - {day: 3, kind: CORE, title: "Transactional outbox", topics: [dist.outbox]}
+      - {day: 4, kind: CORE, title: "Change data capture", topics: [dist.cdc]}
+      - {day: 5, kind: CORE, title: "Distributed locks and why they are dangerous", topics: [dist.distributed-locking]}
+      - {day: 6, kind: LAB, title: "Lab: checkout across order, payment and stock services", topics: [dist.saga, dist.outbox]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۶ و Weekly Assessment"}
   - week: 17
-    theme: Tactical DDD
+    theme: "Resilience"
     sessions:
-      - {day: 1, kind: CORE, title: "Aggregates as consistency boundaries", topics: [arch.ddd-tactical]}
-      - {day: 2, kind: CORE, title: "Entities and value objects", topics: [arch.ddd-tactical]}
-      - {day: 3, kind: CORE, title: "Domain events", topics: [arch.ddd-tactical]}
-      - {day: 4, kind: CORE, title: "Repository pattern", topics: [arch.ddd-tactical]}
-      - {day: 5, kind: CORE, title: "Tactical DDD in Spring", topics: [arch.ddd-tactical, spring.data-jpa]}
-      - {day: 6, kind: LAB, title: "Lab: Refactoring a monolith", topics: [arch.ddd-tactical, arch.modular-monolith]}
+      - {day: 1, kind: CORE, title: "Timeouts, retries, backoff and jitter", topics: [dist.retries]}
+      - {day: 2, kind: CORE, title: "Circuit breakers and bulkheads", topics: [dist.circuit-breaker-bulkhead]}
+      - {day: 3, kind: CORE, title: "Load shedding and graceful degradation", topics: [dist.load-shedding]}
+      - {day: 4, kind: CORE, title: "Service discovery", topics: [dist.service-discovery]}
+      - {day: 5, kind: CORE, title: "Health checks and failure detection", topics: [dist.failure-detection]}
+      - {day: 6, kind: LAB, title: "Lab: make a slow dependency survivable", topics: [dist.retries, dist.circuit-breaker-bulkhead]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱۷ و Weekly Assessment"}
   - week: 18
-    theme: Advanced Architecture & Governance
+    theme: "Case Studies: Messaging and Money"
     sessions:
-      - {day: 1, kind: CORE, title: "CQRS", topics: [arch.cqrs]}
-      - {day: 2, kind: CORE, title: "Event sourcing (and reasons not to use it)", topics: [arch.event-sourcing]}
-      - {day: 3, kind: CORE, title: "Architecture decision records", topics: [arch.adr]}
-      - {day: 4, kind: CORE, title: "Evolutionary architecture and fitness functions", topics: [arch.evolutionary]}
-      - {day: 5, kind: CORE, title: "Architecture testing with ArchUnit", topics: [arch.architecture-testing]}
-      - {day: 6, kind: LAB, title: "Lab: ADRs for the monthly project", topics: [arch.adr]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۴)"}
+      - {day: 1, kind: CORE, title: "Case study: real-time chat", topics: [sd.case-chat]}
+      - {day: 2, kind: CORE, title: "Case study: WhatsApp-scale messaging", topics: [sd.case-whatsapp]}
+      - {day: 3, kind: CORE, title: "Case study: online presence", topics: [sd.case-presence]}
+      - {day: 4, kind: CORE, title: "Case study: payment processing", topics: [sd.case-payments]}
+      - {day: 5, kind: CORE, title: "Case study: ledger and double-entry bookkeeping", topics: [sd.case-ledger]}
+      - {day: 6, kind: LAB, title: "Lab: design a chat system end to end", topics: [sd.case-chat]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۴)"}

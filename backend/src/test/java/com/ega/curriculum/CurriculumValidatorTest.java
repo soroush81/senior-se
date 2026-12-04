@@ -23,7 +23,7 @@ class CurriculumValidatorTest {
     void repositorySyllabusIsValid() {
         LoadedCurriculum c = CurriculumLoader.load(REPO_CURRICULUM);
         assertThat(CurriculumValidator.validate(c)).isEmpty();
-        assertThat(c.lessons()).hasSizeGreaterThanOrEqualTo(7);
+        assertThat(c.lessons()).hasSizeGreaterThanOrEqualTo(2);
         assertThat(c.months()).hasSize(12);
         assertThat(c.months().stream().mapToInt(m -> m.weeks().size()).sum()).isEqualTo(52);
         assertThat(c.months().stream().flatMap(m -> m.weeks().stream()).mapToInt(w -> w.sessions().size()).sum())
@@ -34,14 +34,14 @@ class CurriculumValidatorTest {
     void checksumIsStableAndContentSensitive() throws IOException {
         Path copy = copyWith("syllabus/m05.yaml", null);
         assertThat(CurriculumLoader.load(copy).checksum()).isEqualTo(CurriculumLoader.load(REPO_CURRICULUM).checksum());
-        Path changed = copyWith("syllabus/m05.yaml", s -> s.replace("Retry strategies", "Retry strategies!"));
+        Path changed = copyWith("syllabus/m05.yaml", s -> s.replace("Architecture decision records", "Architecture decision records!"));
         assertThat(CurriculumLoader.load(changed).checksum())
                 .isNotEqualTo(CurriculumLoader.load(REPO_CURRICULUM).checksum());
     }
 
     @Test
     void unknownTopicIsReported() throws IOException {
-        assertThat(problems("syllabus/m03.yaml", s -> s.replace("topics: [db.acid]", "topics: [db.nope]")))
+        assertThat(problems("syllabus/m02.yaml", s -> s.replace("topics: [db.acid]", "topics: [db.nope]")))
                 .anyMatch(p -> p.contains("unknown topic db.nope"));
     }
 
@@ -56,8 +56,8 @@ class CurriculumValidatorTest {
     @Test
     void wrongKindOnDaySixIsReported() throws IOException {
         assertThat(problems("syllabus/m02.yaml", s -> s.replace(
-                "{day: 6, kind: LAB, title: \"Lab: Data modeling exercise\"",
-                "{day: 6, kind: REVIEW, title: \"Lab: Data modeling exercise\"")))
+                "{day: 6, kind: LAB, title: \"Lab: schema and indexes for a product catalog\"",
+                "{day: 6, kind: REVIEW, title: \"Lab: schema and indexes for a product catalog\"")))
                 .anyMatch(p -> p.contains("week 5 day 6: kind REVIEW not allowed"));
     }
 
@@ -69,12 +69,12 @@ class CurriculumValidatorTest {
 
     @Test
     void missingLessonFileIsReported() throws IOException {
-        assertThat(problems("syllabus/m01.yaml", s -> s.replace("lesson: m01/w01/d04-class-loading",
-                "lesson: m01/w01/d04-does-not-exist")))
-                .anyMatch(p -> p.contains("lesson file not found: m01/w01/d04-does-not-exist.md"));
+        assertThat(problems("syllabus/m01.yaml", s -> s.replace("lesson: m01/w01/d02-requirements",
+                "lesson: m01/w01/d02-does-not-exist")))
+                .anyMatch(p -> p.contains("lesson file not found: m01/w01/d02-does-not-exist.md"));
     }
 
-    static final String D02 = "lessons/m01/w01/d02-heap-stack-object-layout.md";
+    static final String D02 = "lessons/m01/w01/d02-requirements.md";
 
     @Test
     void urlThatIsNotADeclaredReferenceIsReported() throws IOException {
@@ -84,8 +84,8 @@ class CurriculumValidatorTest {
 
     @Test
     void referenceOnAHostOutsideTheAllowlistIsReported() throws IOException {
-        assertThat(problems(D02, s -> s.replace("https://openjdk.org/projects/code-tools/jol/",
-                "https://example.com/jol")))
+        assertThat(problems(D02, s -> s.replace("https://sre.google/sre-book/embracing-risk/",
+                "https://example.com/embracing-risk/")))
                 .anyMatch(p -> p.contains("reference host not in sources.yaml: example.com"));
     }
 
@@ -97,13 +97,13 @@ class CurriculumValidatorTest {
 
     @Test
     void unlistedCodeLinkIsReported() throws IOException {
-        assertThat(problems(D02, s -> s.replace("code: [code/Escape.java]", "code: []")))
-                .anyMatch(p -> p.contains("linked code file is not listed in front matter: code/Escape.java"));
+        assertThat(problems(D02, s -> s.replace("## ۹. تمرین", "See [the diagram](code/Design.java).\n\n## ۹. تمرین")))
+                .anyMatch(p -> p.contains("linked code file is not listed in front matter: code/Design.java"));
     }
 
     @Test
     void lessonTopicsMustMatchTheSession() throws IOException {
-        assertThat(problems(D02, s -> s.replace("topics: [java.memory-layout]", "topics: [java.jit]")))
+        assertThat(problems(D02, s -> s.replace("topics: [sd.requirements]", "topics: [sd.process]")))
                 .anyMatch(p -> p.contains("differ from the session's"));
     }
 
@@ -115,7 +115,7 @@ class CurriculumValidatorTest {
 
     @Test
     void lessonEditChangesTheChecksum() throws IOException {
-        Path changed = copyWith(D02, s -> s.replace("Escape Analysis", "Escape analysis"));
+        Path changed = copyWith(D02, s -> s.replace("سؤال‌های روشن‌کننده", "سؤال‌های روشن کننده"));
         assertThat(CurriculumLoader.load(changed).checksum())
                 .isNotEqualTo(CurriculumLoader.load(REPO_CURRICULUM).checksum());
     }

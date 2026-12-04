@@ -1,52 +1,52 @@
 month: 1
-slug: cs-foundations
-title: Advanced Computer Science Foundations
-titleFa: مبانی پیشرفته‌ی علوم کامپیوتر
-difficulty: 3
+slug: sd-foundations
+title: "System Design Foundations"
+titleFa: "مبانی System Design"
+difficulty: 2
 objectives:
-  - فهم عمیق اجرای کد Java روی JVM و سیستم‌عامل
-  - مدل حافظه و Concurrency
-  - شبکه از TCP تا HTTPS
-targets: {CS: 2.5, JAVA: 2.5}
-project: برنامه‌ی Concurrent در Java با سه نسخه (platform threads، CompletableFuture، virtual threads)؛ مقایسه با JMH و JFR
+  - "فکر کردن به سیستم با trade-off، نه با ابزار"
+  - "requirements و تخمین عددی قبل از طراحی"
+  - "شبکه و API از دید طراح سیستم"
+targets: {SD: 2.5, CS: 2.5}
+project: "سند طراحی (design doc) یک URL shortener: requirements، تخمین، API، داده، scaling"
 weeks:
   - week: 1
-    theme: JVM Internals
+    theme: "Thinking in Systems"
     sessions:
-      - {day: 1, kind: CORE, title: "JVM Architecture: ClassLoader subsystem, Runtime Data Areas, Execution Engine", topics: [java.jvm-architecture], lesson: m01/w01/d01-jvm-architecture}
-      - {day: 2, kind: CORE, title: "Heap vs Stack, Object layout, Escape Analysis", topics: [java.memory-layout], lesson: m01/w01/d02-heap-stack-object-layout}
-      - {day: 3, kind: CORE, title: "Garbage Collection: generational hypothesis, G1, ZGC, GC logs", topics: [java.garbage-collection], lesson: m01/w01/d03-garbage-collection}
-      - {day: 4, kind: CORE, title: "Class Loading: delegation model, custom ClassLoader, unloading", topics: [java.class-loading], lesson: m01/w01/d04-class-loading}
-      - {day: 5, kind: CORE, title: "JIT Compilation: C1/C2, tiered compilation, deoptimization, JMH", topics: [java.jit, java.benchmarking], lesson: m01/w01/d05-jit-compilation}
-      - {day: 6, kind: LAB, title: "Lab: Back-of-the-envelope estimation (QPS, storage, bandwidth)", topics: [sd.estimation], lesson: m01/w01/d06-lab-estimation}
-      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment", lesson: m01/w01/d07-weekly-review}
+      - {day: 1, kind: CORE, title: "What system design is: components, trade-offs and a repeatable process", topics: [sd.process], lesson: m01/w01/d01-what-is-system-design}
+      - {day: 2, kind: CORE, title: "Requirements: functional vs non-functional, constraints and clarifying questions", topics: [sd.requirements], lesson: m01/w01/d02-requirements}
+      - {day: 3, kind: CORE, title: "Latency and throughput: percentiles, p99 and tail latency", topics: [sd.latency-throughput]}
+      - {day: 4, kind: CORE, title: "Availability in numbers: nines, SLIs, SLOs and error budgets", topics: [perf.slo]}
+      - {day: 5, kind: CORE, title: "Back-of-the-envelope estimation: QPS, storage and bandwidth", topics: [sd.estimation]}
+      - {day: 6, kind: LAB, title: "Lab: requirements and estimates for a photo-sharing app", topics: [sd.requirements, sd.estimation]}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment"}
   - week: 2
-    theme: Java Memory Model & Concurrency I
+    theme: "Networking for System Designers"
     sessions:
-      - {day: 1, kind: CORE, title: "Processes vs Threads, context switch, CPU scheduling", topics: [cs.threads-scheduling]}
-      - {day: 2, kind: CORE, title: "Java Memory Model: happens-before, visibility, volatile", topics: [java.memory-model]}
-      - {day: 3, kind: CORE, title: "Locks & synchronization: synchronized, ReentrantLock, ReadWriteLock, deadlock", topics: [java.locks]}
-      - {day: 4, kind: CORE, title: "Atomic classes, CAS, contention", topics: [java.atomics-cas]}
-      - {day: 5, kind: CORE, title: "Executors & thread pools: sizing, queues, rejection policies", topics: [java.executors]}
-      - {day: 6, kind: LAB, title: "Lab: Capacity estimation for a simple API", topics: [sd.estimation]}
+      - {day: 1, kind: CORE, title: "The life of a web request: DNS, TCP, TLS, HTTP, servers", topics: [cs.request-lifecycle]}
+      - {day: 2, kind: CORE, title: "TCP and UDP for designers: connections, handshake cost, head-of-line blocking", topics: [cs.tcp-ip]}
+      - {day: 3, kind: CORE, title: "HTTP/1.1, HTTP/2, HTTP/3: keep-alive and connection reuse", topics: [cs.http]}
+      - {day: 4, kind: CORE, title: "DNS: resolution, TTL, DNS-based load balancing and failover", topics: [cs.dns]}
+      - {day: 5, kind: CORE, title: "TLS and HTTPS: handshake cost and where TLS terminates", topics: [cs.tls]}
+      - {day: 6, kind: LAB, title: "Lab: latency budget of one request, end to end", topics: [sd.latency-throughput, cs.request-lifecycle]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۲ و Weekly Assessment"}
   - week: 3
-    theme: Concurrency II & Operating Systems
+    theme: "APIs"
     sessions:
-      - {day: 1, kind: CORE, title: "CompletableFuture: composition, error handling, thread-pool pitfalls", topics: [java.completable-future]}
-      - {day: 2, kind: CORE, title: "Virtual threads: mounting, pinning, when they help", topics: [java.virtual-threads]}
-      - {day: 3, kind: CORE, title: "ConcurrentHashMap and concurrent collections internals", topics: [java.concurrent-collections]}
-      - {day: 4, kind: CORE, title: "OS: virtual memory, page cache, file I/O, syscalls", topics: [cs.os-memory-io]}
-      - {day: 5, kind: CORE, title: "Profiling: JFR, JDK Mission Control, async-profiler flame graphs", topics: [cs.profiling]}
-      - {day: 6, kind: LAB, title: "Lab: REST resource modeling", topics: [sd.api-design]}
+      - {day: 1, kind: CORE, title: "API styles: REST, RPC/gRPC, GraphQL and when to use each", topics: [sd.api-styles]}
+      - {day: 2, kind: CORE, title: "REST resource modeling, status codes and versioning", topics: [sd.api-design]}
+      - {day: 3, kind: CORE, title: "Pagination, filtering and idempotency keys", topics: [dist.idempotency]}
+      - {day: 4, kind: CORE, title: "Real-time APIs: polling, long polling, SSE, WebSockets", topics: [sd.real-time]}
+      - {day: 5, kind: CORE, title: "API gateway, BFF and authentication at the edge", topics: [arch.api-gateway]}
+      - {day: 6, kind: LAB, title: "Lab: the API of a URL shortener", topics: [sd.api-design]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۳ و Weekly Assessment"}
   - week: 4
-    theme: Networking
+    theme: "Scaling Basics"
     sessions:
-      - {day: 1, kind: CORE, title: "TCP/IP: handshake, flow and congestion control, TIME_WAIT, Nagle", topics: [cs.tcp-ip]}
-      - {day: 2, kind: CORE, title: "HTTP/1.1, HTTP/2, HTTP/3 (QUIC), keep-alive, connection pooling", topics: [cs.http]}
-      - {day: 3, kind: CORE, title: "DNS: resolution, TTL, caching, failure modes", topics: [cs.dns]}
-      - {day: 4, kind: CORE, title: "TLS 1.3 handshake, certificates, mTLS", topics: [cs.tls]}
-      - {day: 5, kind: CORE, title: "Load balancing fundamentals: L4 vs L7, algorithms, health checks", topics: [cs.load-balancing]}
-      - {day: 6, kind: LAB, title: "Lab: Load balancer design for a stateless service", topics: [cs.load-balancing, sd.hld-lld]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۱)"}
+      - {day: 1, kind: CORE, title: "Vertical vs horizontal scaling and stateless services", topics: [sd.scaling]}
+      - {day: 2, kind: CORE, title: "Load balancing: L4 vs L7, algorithms, health checks", topics: [cs.load-balancing]}
+      - {day: 3, kind: CORE, title: "Caching: where to cache and what a hit ratio buys you", topics: [sd.caching]}
+      - {day: 4, kind: CORE, title: "CDNs and static content", topics: [sd.cdn]}
+      - {day: 5, kind: CORE, title: "Case study: URL shortener, end to end", topics: [sd.case-url-shortener]}
+      - {day: 6, kind: LAB, title: "Lab: scale the URL shortener 100x", topics: [sd.scaling, sd.case-url-shortener]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱)"}

@@ -114,13 +114,6 @@
             <scope>test</scope>
         </dependency>
         <dependency>
-            <!-- Only so the lesson JMH examples compile in LessonCodeCompilesTest; never run. -->
-            <groupId>org.openjdk.jmh</groupId>
-            <artifactId>jmh-core</artifactId>
-            <version>1.37</version>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>org.springframework.modulith</groupId>
             <artifactId>spring-modulith-starter-test</artifactId>
             <scope>test</scope>

@@ -1,52 +1,52 @@
 month: 10
-slug: sd-architecture-mastery
-title: Advanced System Design & Architecture Mastery
-titleFa: تسلط بر System Design و معماری
-difficulty: 5
+slug: tech-lead-architecture
+title: "Tech Lead: Leading Technical Decisions"
+titleFa: "Tech Lead: رهبری تصمیم‌های فنی"
+difficulty: 4
 objectives:
-  - سیستم‌های چند-region و توزیع جهانی
-  - SaaS چندمستأجری و پردازش داده در مقیاس
-  - تکامل معماری و مدیریت technical debt
-targets: {SD: 4, ARCH: 4}
-project: طراحی SaaS چندمستأجری بزرگ (سند معماری، C4، ADRها، cost model)
+  - "تصمیم فنی، RFC و architecture review"
+  - "ریسک، بدهی فنی و migration"
+  - "ارتباط و همکاری بین تیم‌ها"
+targets: {LEAD: 3.5, ARCH: 4}
+project: "یک RFC کامل برای یک تغییر معماری، با بخش ریسک و rollout"
 weeks:
   - week: 40
-    theme: Global Scale
+    theme: "Technical Decisions"
     sessions:
-      - {day: 1, kind: CORE, title: "Multi-region architecture", topics: [dist.multi-region]}
-      - {day: 2, kind: CORE, title: "Global distributed systems", topics: [dist.multi-region]}
-      - {day: 3, kind: CORE, title: "Data consistency across regions", topics: [dist.multi-region, dist.consistency-models]}
-      - {day: 4, kind: CORE, title: "High availability across regions", topics: [sd.high-availability, dist.multi-region]}
-      - {day: 5, kind: CORE, title: "Disaster recovery at global scale", topics: [sd.disaster-recovery]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #14 — Search Engine", topics: [sd.case-search-engine]}
+      - {day: 1, kind: CORE, title: "Technical decision making", topics: [lead.decision-making]}
+      - {day: 2, kind: CORE, title: "Writing RFCs and design docs", topics: [lead.rfc-writing]}
+      - {day: 3, kind: CORE, title: "Running architecture reviews", topics: [lead.architecture-review]}
+      - {day: 4, kind: CORE, title: "Engineering standards and documentation", topics: [lead.standards-docs]}
+      - {day: 5, kind: CORE, title: "Build vs buy", topics: [lead.build-vs-buy]}
+      - {day: 6, kind: LAB, title: "Lab: write an RFC", topics: [lead.rfc-writing]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۰ و Weekly Assessment"}
   - week: 41
-    theme: SaaS & Data at Scale
+    theme: "Risk, Debt and Migration"
     sessions:
-      - {day: 1, kind: CORE, title: "Multi-tenant systems: isolation models", topics: [arch.multi-tenancy]}
-      - {day: 2, kind: CORE, title: "Multi-tenancy: data, noisy neighbours, cost", topics: [arch.multi-tenancy, sd.cost]}
-      - {day: 3, kind: CORE, title: "Large-scale data processing", topics: [dist.stream-processing]}
-      - {day: 4, kind: CORE, title: "Stream processing", topics: [dist.stream-processing]}
-      - {day: 5, kind: CORE, title: "Backpressure", topics: [dist.stream-processing]}
-      - {day: 6, kind: LAB, title: "Lab: Case Study #15 — Cloud File Storage", topics: [sd.case-file-storage]}
+      - {day: 1, kind: CORE, title: "Project estimation and risk", topics: [lead.estimation-risk]}
+      - {day: 2, kind: CORE, title: "Prioritizing technical debt", topics: [lead.tech-debt-prioritization]}
+      - {day: 3, kind: CORE, title: "Planning a large migration", topics: [arch.tech-debt]}
+      - {day: 4, kind: CORE, title: "Rollouts: feature flags, canaries and rollback plans", topics: [infra.deployment-strategies]}
+      - {day: 5, kind: CORE, title: "Cost reviews", topics: [sd.cost]}
+      - {day: 6, kind: LAB, title: "Lab: migration plan with risks and milestones", topics: [lead.estimation-risk, arch.tech-debt]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۱ و Weekly Assessment"}
   - week: 42
-    theme: Specialized Architectures
+    theme: "People and Communication"
     sessions:
-      - {day: 1, kind: CORE, title: "Distributed caching", topics: [sd.caching, db.redis]}
-      - {day: 2, kind: CORE, title: "Search architecture", topics: [sd.search]}
-      - {day: 3, kind: CORE, title: "Real-time systems", topics: [sd.real-time]}
-      - {day: 4, kind: CORE, title: "Cost-aware architecture", topics: [sd.cost]}
-      - {day: 5, kind: CORE, title: "Trade-off review across specialized architectures", topics: [arch.tradeoffs]}
-      - {day: 6, kind: LAB, title: "Lab: Senior+ mock system design interview", topics: [sd.interviewing]}
+      - {day: 1, kind: CORE, title: "Communicating with engineers and stakeholders", topics: [lead.communication]}
+      - {day: 2, kind: CORE, title: "Cross-team collaboration", topics: [lead.collaboration]}
+      - {day: 3, kind: CORE, title: "Resolving technical conflict", topics: [lead.conflict]}
+      - {day: 4, kind: CORE, title: "Mentoring", topics: [lead.mentoring]}
+      - {day: 5, kind: CORE, title: "Design review as teaching", topics: [lead.code-review]}
+      - {day: 6, kind: LAB, title: "Lab: present a design to a skeptical audience", topics: [lead.communication]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۴۲ و Weekly Assessment"}
   - week: 43
-    theme: Architecture Evolution
+    theme: "Running Systems as a Lead"
     sessions:
-      - {day: 1, kind: CORE, title: "Architecture evolution", topics: [arch.evolutionary]}
-      - {day: 2, kind: CORE, title: "Technical debt management", topics: [arch.tech-debt]}
-      - {day: 3, kind: CORE, title: "Migration strategies: strangler fig", topics: [arch.tech-debt]}
-      - {day: 4, kind: CORE, title: "Data migrations without downtime", topics: [arch.tech-debt, db.internals]}
-      - {day: 5, kind: CORE, title: "Fitness functions for evolving systems", topics: [arch.evolutionary, arch.architecture-testing]}
-      - {day: 6, kind: LAB, title: "Lab: Migration plan for a legacy system", topics: [arch.tech-debt]}
-      - {day: 7, kind: EXAM, title: "Monthly Exam + Project Review (ماه ۱۰)"}
+      - {day: 1, kind: CORE, title: "Incident leadership", topics: [lead.incident-leadership]}
+      - {day: 2, kind: CORE, title: "Postmortem culture", topics: [perf.incidents]}
+      - {day: 3, kind: CORE, title: "Team technical strategy", topics: [lead.strategy-culture]}
+      - {day: 4, kind: CORE, title: "Engineering culture", topics: [lead.strategy-culture]}
+      - {day: 5, kind: CORE, title: "Reliability as a team practice", topics: [perf.slo]}
+      - {day: 6, kind: LAB, title: "Lab: run a simulated incident", topics: [lead.incident-leadership]}
+      - {day: 7, kind: EXAM, title: "Monthly exam + design doc review (ماه ۱۰)"}

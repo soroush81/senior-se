@@ -23,18 +23,16 @@ class LessonCodeCompilesTest {
         try (Stream<Path> walk = Files.walk(LESSONS)) {
             files = walk.filter(p -> p.toString().endsWith(".java")).sorted().toList();
         }
-        assertThat(files).isNotEmpty();
+        // The curriculum is system-design centred (no code track); any Java a lesson does ship must still compile.
         return files.stream().map(f -> DynamicTest.dynamicTest(LESSONS.relativize(f).toString(), () -> compile(f)));
     }
 
     private static void compile(Path file) throws Exception {
         Path out = Files.createTempDirectory("lesson-code");
-        String jmh = Path.of(org.openjdk.jmh.annotations.Benchmark.class.getProtectionDomain()
-                .getCodeSource().getLocation().toURI()).toString();
         StringWriter diagnostics = new StringWriter();
         boolean ok = ToolProvider.getSystemJavaCompiler()
                 .getTask(diagnostics, null, null,
-                        List.of("-proc:none", "-Xlint:none", "-classpath", jmh, "-d", out.toString()),
+                        List.of("-proc:none", "-Xlint:none", "-d", out.toString()),
                         null,
                         ToolProvider.getSystemJavaCompiler().getStandardFileManager(null, null, null)
                                 .getJavaFileObjects(file))

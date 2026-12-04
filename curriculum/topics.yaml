@@ -1,48 +1,13 @@
 # Topic catalog. Each topic belongs to one competency domain
-# (JAVA, SPRING, CS, DB, ARCH, DIST, SD, INFRA, PERF, SEC, LEAD).
+# (CS, DB, ARCH, DIST, SD, INFRA, PERF, SEC, LEAD). The year is system-design centred (owner decision
+# 2026-12-04): no Java/Spring coding track.
 # level = the domain level (2..5) this topic mainly supports; requires = prerequisite topics (must form a DAG).
 topics:
-  # --- JAVA ---
-  - {slug: java.jvm-architecture, domain: JAVA, title: "JVM architecture and run-time data areas", level: 2}
-  - {slug: java.memory-layout, domain: JAVA, title: "Heap, stack, object layout and escape analysis", level: 3, requires: [java.jvm-architecture]}
-  - {slug: java.garbage-collection, domain: JAVA, title: "Garbage collection (G1, ZGC) and GC logs", level: 3, requires: [java.memory-layout]}
-  - {slug: java.class-loading, domain: JAVA, title: "Class loading, delegation and unloading", level: 3, requires: [java.jvm-architecture]}
-  - {slug: java.jit, domain: JAVA, title: "JIT compilation, tiered compilation and deoptimization", level: 4, requires: [java.jvm-architecture]}
-  - {slug: java.benchmarking, domain: JAVA, title: "Microbenchmarking with JMH", level: 3, requires: [java.jit]}
-  - {slug: java.memory-model, domain: JAVA, title: "Java Memory Model, happens-before and volatile", level: 3, requires: [cs.threads-scheduling]}
-  - {slug: java.locks, domain: JAVA, title: "Locks, synchronized, ReentrantLock, deadlock", level: 3, requires: [java.memory-model]}
-  - {slug: java.atomics-cas, domain: JAVA, title: "Atomic classes, CAS and contention", level: 3, requires: [java.memory-model]}
-  - {slug: java.executors, domain: JAVA, title: "Executors and thread pool sizing", level: 3, requires: [java.locks]}
-  - {slug: java.completable-future, domain: JAVA, title: "CompletableFuture composition and pitfalls", level: 3, requires: [java.executors]}
-  - {slug: java.virtual-threads, domain: JAVA, title: "Virtual threads, mounting and pinning", level: 4, requires: [java.executors]}
-  - {slug: java.concurrent-collections, domain: JAVA, title: "Concurrent collections internals", level: 4, requires: [java.atomics-cas]}
-  - {slug: java.oop-solid, domain: JAVA, title: "Advanced OOP and SOLID", level: 2}
-  - {slug: java.composition, domain: JAVA, title: "Composition vs inheritance", level: 2, requires: [java.oop-solid]}
-  - {slug: java.generics, domain: JAVA, title: "Generics, variance and type erasure", level: 3}
-  - {slug: java.collections-internals, domain: JAVA, title: "HashMap, ArrayList and TreeMap internals", level: 3}
-  - {slug: java.streams, domain: JAVA, title: "Streams API, collectors and parallel streams", level: 3}
-  - {slug: java.functional, domain: JAVA, title: "Functional programming in Java", level: 3, requires: [java.streams]}
-  - {slug: java.modern-language, domain: JAVA, title: "Records, sealed types and pattern matching", level: 3}
-  - {slug: java.exceptions, domain: JAVA, title: "Exception handling strategy", level: 2}
-  - {slug: java.reflection-annotations, domain: JAVA, title: "Reflection, annotations and annotation processing", level: 4}
-  - {slug: java.testing, domain: JAVA, title: "Unit testing with JUnit 5 and Mockito", level: 2}
 
-  # --- SPRING ---
-  - {slug: spring.ioc-di, domain: SPRING, title: "IoC container and dependency injection", level: 2}
-  - {slug: spring.bean-lifecycle, domain: SPRING, title: "Bean lifecycle and scopes", level: 3, requires: [spring.ioc-di]}
-  - {slug: spring.aop, domain: SPRING, title: "Proxy-based AOP and self-invocation", level: 3, requires: [spring.bean-lifecycle]}
-  - {slug: spring.auto-configuration, domain: SPRING, title: "Auto-configuration, conditions and starters", level: 4, requires: [spring.bean-lifecycle]}
-  - {slug: spring.data-jpa, domain: SPRING, title: "Spring Data JPA", level: 2}
-  - {slug: spring.hibernate-internals, domain: SPRING, title: "Hibernate persistence context, dirty checking, N+1", level: 4, requires: [spring.data-jpa]}
-  - {slug: spring.transactions, domain: SPRING, title: "Transaction management and @Transactional pitfalls", level: 3, requires: [spring.aop, db.isolation-levels]}
-  - {slug: spring.security, domain: SPRING, title: "Spring Security filter chain, authn and authz", level: 3, requires: [spring.ioc-di]}
-  - {slug: spring.integration-testing, domain: SPRING, title: "Integration tests, test slices and Testcontainers", level: 3, requires: [java.testing]}
-  - {slug: spring.contract-testing, domain: SPRING, title: "Contract testing", level: 4, requires: [spring.integration-testing]}
 
   # --- CS ---
   - {slug: cs.threads-scheduling, domain: CS, title: "Processes, threads, context switch and scheduling", level: 2}
   - {slug: cs.os-memory-io, domain: CS, title: "Virtual memory, page cache, file I/O and syscalls", level: 3, requires: [cs.threads-scheduling]}
-  - {slug: cs.profiling, domain: CS, title: "Profiling with JFR and async-profiler", level: 3, requires: [java.jit]}
   - {slug: cs.tcp-ip, domain: CS, title: "TCP/IP, handshake, flow and congestion control", level: 2}
   - {slug: cs.http, domain: CS, title: "HTTP/1.1, HTTP/2, HTTP/3 and connection pooling", level: 3, requires: [cs.tcp-ip]}
   - {slug: cs.dns, domain: CS, title: "DNS resolution, TTL and failure modes", level: 2}
@@ -155,7 +120,6 @@ topics:
   # --- PERF ---
   - {slug: perf.engineering, domain: PERF, title: "Performance engineering method", level: 3}
   - {slug: perf.load-testing, domain: PERF, title: "Load and stress testing", level: 3}
-  - {slug: perf.jvm-tuning, domain: PERF, title: "JVM tuning and memory leaks", level: 4, requires: [java.garbage-collection]}
   - {slug: perf.observability, domain: PERF, title: "Metrics, logs, traces and OpenTelemetry", level: 3}
   - {slug: perf.slo, domain: PERF, title: "SLI, SLO, SLA and error budgets", level: 3}
   - {slug: perf.incidents, domain: PERF, title: "Incident management and blameless postmortems", level: 3}
@@ -182,3 +146,65 @@ topics:
   - {slug: lead.conflict, domain: LEAD, title: "Conflict resolution", level: 4}
   - {slug: lead.incident-leadership, domain: LEAD, title: "Incident leadership", level: 4}
   - {slug: lead.strategy-culture, domain: LEAD, title: "Team technical strategy and engineering culture", level: 5}
+
+  # --- added for the system-design-centred plan ---
+  - {slug: sd.process, domain: SD, title: "The system design process and thinking in trade-offs", level: 2}
+  - {slug: sd.latency-throughput, domain: SD, title: "Latency, throughput, percentiles and tail latency", level: 2}
+  - {slug: cs.request-lifecycle, domain: CS, title: "The life of a web request, end to end", level: 2}
+  - {slug: sd.api-styles, domain: SD, title: "API styles: REST, RPC/gRPC, GraphQL", level: 2}
+  - {slug: arch.api-gateway, domain: ARCH, title: "API gateway and backend-for-frontend", level: 3, requires: [sd.api-design]}
+  - {slug: db.storage-engines, domain: DB, title: "Storage engines: B-trees vs LSM-trees, WAL", level: 3, requires: [db.internals]}
+  - {slug: db.read-replicas, domain: DB, title: "Read replicas and replication lag", level: 3, requires: [db.replication]}
+  - {slug: dist.consistent-hashing, domain: DIST, title: "Consistent hashing", level: 3}
+  - {slug: db.hot-partitions, domain: DB, title: "Hot keys, hot partitions and resharding", level: 4, requires: [db.partitioning-sharding]}
+  - {slug: db.kv-document, domain: DB, title: "Key-value and document stores", level: 3, requires: [db.sql-vs-nosql]}
+  - {slug: db.wide-column, domain: DB, title: "Wide-column stores", level: 4, requires: [db.sql-vs-nosql]}
+  - {slug: db.specialized, domain: DB, title: "Time-series, graph and other specialized databases", level: 3, requires: [db.sql-vs-nosql]}
+  - {slug: sd.object-storage, domain: SD, title: "Object (blob) storage", level: 3}
+  - {slug: db.oltp-olap, domain: DB, title: "OLTP vs OLAP, data warehouses and lakes", level: 3}
+  - {slug: sd.cache-patterns, domain: SD, title: "Cache-aside, read-through, write-through, write-behind", level: 3, requires: [sd.caching]}
+  - {slug: sd.cache-invalidation, domain: SD, title: "Cache invalidation, TTLs and consistency", level: 3, requires: [sd.cache-patterns]}
+  - {slug: sd.messaging-models, domain: SD, title: "Point-to-point queues vs publish/subscribe", level: 3, requires: [sd.queues-streaming]}
+  - {slug: dist.backpressure-dlq, domain: DIST, title: "Backpressure, poison messages and dead-letter queues", level: 3, requires: [sd.queues-streaming]}
+  - {slug: dist.kafka-partitions, domain: DIST, title: "Partitions, ordering and consumer groups", level: 3, requires: [dist.kafka]}
+  - {slug: dist.time-clocks, domain: DIST, title: "Time, clocks and ordering of events", level: 3, requires: [dist.fundamentals]}
+  - {slug: dist.conflict-resolution, domain: DIST, title: "Conflict resolution, last-write-wins and CRDTs", level: 4, requires: [dist.consistency-models]}
+  - {slug: dist.quorums, domain: DIST, title: "Quorums and leaderless replication", level: 4, requires: [dist.replication]}
+  - {slug: dist.leader-election, domain: DIST, title: "Leader election, leases and fencing", level: 4, requires: [dist.replication]}
+  - {slug: dist.coordination, domain: DIST, title: "Coordination services (ZooKeeper, etcd)", level: 4, requires: [dist.consensus-raft]}
+  - {slug: dist.load-shedding, domain: DIST, title: "Load shedding and graceful degradation", level: 3, requires: [dist.circuit-breaker-bulkhead]}
+  - {slug: dist.failure-detection, domain: DIST, title: "Health checks and failure detection", level: 3, requires: [dist.fundamentals]}
+  - {slug: sd.case-presence, domain: SD, title: "Case study: online presence", level: 4}
+  - {slug: sd.case-ledger, domain: SD, title: "Case study: ledger and double-entry bookkeeping", level: 4}
+  - {slug: arch.decomposition, domain: ARCH, title: "Service boundaries and decomposition", level: 3, requires: [arch.coupling-cohesion]}
+  - {slug: arch.data-ownership, domain: ARCH, title: "Data ownership and sharing between services", level: 4, requires: [arch.microservices]}
+  - {slug: perf.alerting, domain: PERF, title: "Alerting on symptoms", level: 3, requires: [perf.slo]}
+  - {slug: perf.capacity-planning, domain: PERF, title: "Capacity planning", level: 3, requires: [sd.estimation]}
+  - {slug: sd.failover, domain: SD, title: "Redundancy and failover patterns", level: 3, requires: [sd.high-availability]}
+  - {slug: sd.backups, domain: SD, title: "Backups and restore testing", level: 3}
+  - {slug: perf.queueing, domain: PERF, title: "Queueing basics and Little's law", level: 3}
+  - {slug: perf.chaos, domain: PERF, title: "Chaos engineering", level: 4, requires: [sd.high-availability]}
+  - {slug: sec.threat-modeling, domain: SEC, title: "Threat modeling", level: 3}
+  - {slug: sd.case-typeahead, domain: SD, title: "Case study: search autocomplete", level: 4}
+  - {slug: sd.case-web-crawler, domain: SD, title: "Case study: web crawler", level: 4}
+  - {slug: sd.case-video-pipeline, domain: SD, title: "Case study: video upload and transcoding pipeline", level: 4}
+  - {slug: sd.case-live-streaming, domain: SD, title: "Case study: live streaming", level: 5}
+  - {slug: sd.geospatial, domain: SD, title: "Geospatial indexing (geohash, quadtree)", level: 4}
+  - {slug: sd.case-flash-sale, domain: SD, title: "Case study: flash sale and inventory", level: 4}
+  - {slug: sd.case-collab-editing, domain: SD, title: "Case study: collaborative editing", level: 5, requires: [dist.conflict-resolution]}
+  - {slug: sd.case-metrics-system, domain: SD, title: "Case study: metrics and monitoring system", level: 4}
+  - {slug: sd.case-kv-store, domain: SD, title: "Case study: distributed key-value store", level: 5, requires: [dist.quorums]}
+  - {slug: sd.case-distributed-cache, domain: SD, title: "Case study: distributed cache", level: 4}
+  - {slug: sd.case-message-queue, domain: SD, title: "Case study: distributed message queue", level: 5}
+  - {slug: sd.case-id-generator, domain: SD, title: "Case study: unique ID generator", level: 3}
+  - {slug: sd.case-booking, domain: SD, title: "Case study: hotel/ticket booking", level: 4}
+  - {slug: sd.case-ad-aggregation, domain: SD, title: "Case study: ad click aggregation", level: 5}
+  - {slug: sd.case-leaderboard, domain: SD, title: "Case study: real-time leaderboard", level: 3}
+  - {slug: dist.batch-vs-stream, domain: DIST, title: "Batch vs stream processing", level: 3}
+  - {slug: sd.data-pipelines, domain: SD, title: "Data pipelines, ETL and ELT", level: 3}
+  - {slug: sd.geo-routing, domain: SD, title: "Geo-routing, anycast and global load balancing", level: 4}
+  - {slug: sd.data-residency, domain: SD, title: "Data residency and compliance constraints", level: 4}
+  - {slug: sd.case-recommendations, domain: SD, title: "Case study: recommendation system", level: 5}
+  - {slug: sd.case-fraud, domain: SD, title: "Case study: real-time fraud detection", level: 5}
+  - {slug: lead.build-vs-buy, domain: LEAD, title: "Build vs buy decisions", level: 4}
+  - {slug: sd.design-doc, domain: SD, title: "Writing a system design document", level: 3}
