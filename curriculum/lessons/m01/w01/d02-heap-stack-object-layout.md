@@ -1,7 +1,24 @@
+---
+id: m01-w01-d02
+title: "Day 2 — Heap vs Stack، Object Layout و Escape Analysis"
+kind: CORE
+status: VALIDATED
+statusNote: "منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده"
+difficulty: 3
+minutes: 60
+topics: [java.memory-layout]
+code: [code/Escape.java]
+references:
+  - {title: "JVMS SE 25, Chapter 2 (§2.5.3 Heap، §2.6 Frames)", url: https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html}
+  - {title: "Java HotSpot Virtual Machine Performance Enhancements (JDK 25): Compressed Oops، Escape Analysis", url: https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html}
+  - {title: "JEP 450 — Compact Object Headers (Experimental): header layout (mark word / class word)", url: https://openjdk.org/jeps/450}
+  - {title: "JEP 519 — Compact Object Headers (product feature در JDK 25، پیش‌فرض نیست)", url: https://openjdk.org/jeps/519}
+  - {title: "HotSpot GC Tuning Guide (JDK 25): Generational Garbage Collection (پیش‌خوان روز ۳)", url: https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html}
+  - {title: "JOL (Java Object Layout)", url: https://openjdk.org/projects/code-tools/jol/}
+---
 # Day 2 — Heap vs Stack، Object Layout و Escape Analysis
 
 **ماه ۱ · هفته ۱ · روز ۲** · سختی: ۳ از ۵ · زمان: ۶۰ دقیقه · Competency: CS، Java، Performance
-**وضعیت کیفیت:** VALIDATED (منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده)
 
 | بخش | زمان |
 |---|---|

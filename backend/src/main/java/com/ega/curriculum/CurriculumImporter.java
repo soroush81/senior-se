@@ -46,7 +46,7 @@ public class CurriculumImporter {
     @Transactional
     public Result importFrom(Path dir) {
         LoadedCurriculum c = CurriculumLoader.load(dir);
-        List<String> problems = CurriculumValidator.validate(c, dir.resolve("lessons"));
+        List<String> problems = CurriculumValidator.validate(c);
         if (!problems.isEmpty()) {
             throw new CurriculumException(problems);
         }
@@ -77,6 +77,7 @@ public class CurriculumImporter {
                 INSERT INTO curriculum.curriculum_versions (version, checksum) VALUES (:v, :c) RETURNING id""")
                 .param("v", version).param("c", c.checksum()).query(Long.class).single();
         int sessions = 0;
+        int lessons = 0;
         for (Month m : c.months()) {
             long phaseId = jdbc.sql("""
                     INSERT INTO curriculum.phases (version_id, month_no, slug, title, title_fa, difficulty,
@@ -107,8 +108,12 @@ public class CurriculumImporter {
                             .param("dow", s.day()).param("kind", s.kind().name()).param("title", s.title())
                             .param("minutes", s.estMinutes() != null ? s.estMinutes() : 60)
                             .param("difficulty", s.difficulty() != null ? s.difficulty() : m.difficulty())
-                            .param("lesson", s.lesson()).param("status", s.statusOrDefault().name())
+                            .param("lesson", s.lesson()).param("status", contentStatus(c, s))
                             .query(Long.class).single();
+                    if (s.lesson() != null) {
+                        insertLesson(versionId, sessionId, c.lessons().get(s.lesson()));
+                        lessons++;
+                    }
                     for (String t : s.topicsOrEmpty()) {
                         jdbc.sql("INSERT INTO curriculum.session_topics (session_plan_id, topic_id) VALUES (:s, :t)")
                                 .param("s", sessionId).param("t", topicIds.get(t)).update();
@@ -118,8 +123,29 @@ public class CurriculumImporter {
             }
         }
         activate(versionId);
-        log.info("Curriculum version {} imported: {} sessions, {} topics", version, sessions, topicIds.size());
+        log.info("Curriculum version {} imported: {} sessions, {} lessons, {} topics", version, sessions, lessons,
+                topicIds.size());
         return new Result(version, c.checksum(), Outcome.IMPORTED);
+    }
+
+    private static String contentStatus(LoadedCurriculum c, Session s) {
+        return s.lesson() == null ? SyllabusModel.ContentStatus.SYLLABUS.name()
+                : c.lessons().get(s.lesson()).meta().status().name();
+    }
+
+    private void insertLesson(long versionId, long sessionId, LessonFile l) {
+        var m = l.meta();
+        jdbc.sql("""
+                INSERT INTO curriculum.lessons (version_id, session_plan_id, ref, title, status, status_note,
+                                                difficulty, minutes, body_md, refs, code)
+                VALUES (:vid, :sid, :ref, :title, :status, :note, :difficulty, :minutes, :body,
+                        CAST(:refs AS jsonb), CAST(:code AS jsonb))""")
+                .param("vid", versionId).param("sid", sessionId).param("ref", l.ref()).param("title", m.title())
+                .param("status", m.status().name()).param("note", m.statusNote()).param("difficulty", m.difficulty())
+                .param("minutes", m.minutes()).param("body", l.body())
+                .param("refs", json.writeValueAsString(m.referencesOrEmpty()))
+                .param("code", json.writeValueAsString(l.code()))
+                .update();
     }
 
     private Map<String, Long> upsertTopics(List<Topic> topics) {

@@ -1,3 +1,15 @@
+---
+id: m01-w01-d07
+title: "Day 7 — مرور هفته ۱ و Weekly Assessment"
+kind: REVIEW
+status: VALIDATED
+statusNote: "مرور هفته؛ ادعای تازه‌ای ندارد و به درس‌های همین هفته ارجاع می‌دهد"
+difficulty: 2
+minutes: 60
+topics: []
+code: []
+references: []
+---
 # Day 7 — مرور هفته ۱ و Weekly Assessment
 
 **ماه ۱ · هفته ۱ · روز ۷ (Review / Buffer)** · زمان: ۶۰ دقیقه

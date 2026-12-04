@@ -1,8 +1,19 @@
+---
+id: m01-w01-d06
+title: "Day 6 — System Design Lab #1: Back-of-the-Envelope Estimation"
+kind: LAB
+status: VALIDATED
+statusNote: "فقط محاسبه با فرض‌های صریح؛ ادعای خارجی ندارد"
+difficulty: 2
+minutes: 60
+topics: [sd.estimation]
+code: []
+references: []
+---
 # Day 6 — System Design Lab #1: Back-of-the-Envelope Estimation
 
 **ماه ۱ · هفته ۱ · روز ۶ (Lab)** · سختی: ۲ از ۵ · زمان: ۶۰ دقیقه · Competency: System Design
 **نوع:** Lab. جواب مرجع (reference) **بعد از** تلاش خودت باز می‌شود. اول بنویس، بعد نگاه کن.
-**وضعیت کیفیت:** VALIDATED (فقط محاسبه با فرض‌های صریح؛ ادعای خارجی ندارد)
 
 | بخش | زمان |
 |---|---|

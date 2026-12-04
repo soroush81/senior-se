@@ -1,7 +1,24 @@
+---
+id: m01-w01-d05
+title: "Day 5 — JIT Compilation: Interpreter، C1/C2، Tiered Compilation و Deoptimization"
+kind: CORE
+status: VALIDATED
+statusNote: "با یک استثنا: benchmark بخش JMH در محیط ما اجرا نشده و برچسب «اجرا نشده» دارد."
+difficulty: 4
+minutes: 60
+topics: [java.jit, java.benchmarking]
+code: [code/JitDemo.java, code/jmh/DeadCodeBenchmark.java]
+references:
+  - {title: "Java Virtual Machine Technology Overview (JDK 25)", url: https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html}
+  - {title: "Java HotSpot VM Performance Enhancements (Tiered Compilation، Segmented Code Cache)", url: https://docs.oracle.com/en/java/javase/25/vm/java-hotspot-virtual-machine-performance-enhancements.html}
+  - {title: "Ergonomics (JDK 25)", url: https://docs.oracle.com/en/java/javase/25/gctuning/ergonomics.html}
+  - {title: "HotSpot Glossary (C1، C2، deoptimization، dependency، OSR، nmethod)", url: https://openjdk.org/groups/hotspot/docs/HotSpotGlossary.html}
+  - {title: "The java Command (-XX:+PrintCompilation، -XX:ReservedCodeCacheSize، -XX:-TieredCompilation)", url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html}
+  - {title: "JMH", url: https://openjdk.org/projects/code-tools/jmh/}
+---
 # Day 5 — JIT Compilation: Interpreter، C1/C2، Tiered Compilation و Deoptimization
 
 **ماه ۱ · هفته ۱ · روز ۵** · سختی: ۴ از ۵ · زمان: ۶۰ دقیقه · Competency: Java، Performance، CS
-**وضعیت کیفیت:** VALIDATED، با یک استثنا: benchmark بخش JMH در محیط ما اجرا نشده و برچسب «اجرا نشده» دارد.
 
 سختی ۴ است، پس زمان‌بندی تغییر کرده (طبق Adaptive Engine):
 

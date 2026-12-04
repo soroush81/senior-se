@@ -13,13 +13,13 @@ weeks:
   - week: 1
     theme: JVM Internals
     sessions:
-      - {day: 1, kind: CORE, title: "JVM Architecture: ClassLoader subsystem, Runtime Data Areas, Execution Engine", topics: [java.jvm-architecture], lesson: m01/w01/d01-jvm-architecture, contentStatus: VALIDATED}
-      - {day: 2, kind: CORE, title: "Heap vs Stack, Object layout, Escape Analysis", topics: [java.memory-layout], lesson: m01/w01/d02-heap-stack-object-layout, contentStatus: VALIDATED}
-      - {day: 3, kind: CORE, title: "Garbage Collection: generational hypothesis, G1, ZGC, GC logs", topics: [java.garbage-collection], lesson: m01/w01/d03-garbage-collection, contentStatus: VALIDATED}
-      - {day: 4, kind: CORE, title: "Class Loading: delegation model, custom ClassLoader, unloading", topics: [java.class-loading], lesson: m01/w01/d04-class-loading, contentStatus: VALIDATED}
-      - {day: 5, kind: CORE, title: "JIT Compilation: C1/C2, tiered compilation, deoptimization, JMH", topics: [java.jit, java.benchmarking], lesson: m01/w01/d05-jit-compilation, contentStatus: VALIDATED}
-      - {day: 6, kind: LAB, title: "Lab: Back-of-the-envelope estimation (QPS, storage, bandwidth)", topics: [sd.estimation], lesson: m01/w01/d06-lab-estimation, contentStatus: VALIDATED}
-      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment", lesson: m01/w01/d07-weekly-review, contentStatus: VALIDATED}
+      - {day: 1, kind: CORE, title: "JVM Architecture: ClassLoader subsystem, Runtime Data Areas, Execution Engine", topics: [java.jvm-architecture], lesson: m01/w01/d01-jvm-architecture}
+      - {day: 2, kind: CORE, title: "Heap vs Stack, Object layout, Escape Analysis", topics: [java.memory-layout], lesson: m01/w01/d02-heap-stack-object-layout}
+      - {day: 3, kind: CORE, title: "Garbage Collection: generational hypothesis, G1, ZGC, GC logs", topics: [java.garbage-collection], lesson: m01/w01/d03-garbage-collection}
+      - {day: 4, kind: CORE, title: "Class Loading: delegation model, custom ClassLoader, unloading", topics: [java.class-loading], lesson: m01/w01/d04-class-loading}
+      - {day: 5, kind: CORE, title: "JIT Compilation: C1/C2, tiered compilation, deoptimization, JMH", topics: [java.jit, java.benchmarking], lesson: m01/w01/d05-jit-compilation}
+      - {day: 6, kind: LAB, title: "Lab: Back-of-the-envelope estimation (QPS, storage, bandwidth)", topics: [sd.estimation], lesson: m01/w01/d06-lab-estimation}
+      - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment", lesson: m01/w01/d07-weekly-review}
   - week: 2
     theme: Java Memory Model & Concurrency I
     sessions:

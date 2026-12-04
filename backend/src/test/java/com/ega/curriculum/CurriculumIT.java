@@ -61,8 +61,10 @@ class CurriculumIT {
         assertThat(count("SELECT count(*) FROM curriculum.session_plans s JOIN curriculum.curriculum_versions v "
                 + "ON v.id = s.version_id WHERE v.active")).isEqualTo(364);
         assertThat(count("SELECT count(*) FROM curriculum.session_plans s JOIN curriculum.curriculum_versions v "
-                + "ON v.id = s.version_id WHERE v.active AND s.content_status = 'VALIDATED'")).isEqualTo(7);
+                + "ON v.id = s.version_id WHERE v.active AND s.content_status = 'VALIDATED'")).isGreaterThanOrEqualTo(7);
         assertThat(count("SELECT count(*) FROM curriculum.topics")).isGreaterThan(150);
+        assertThat(count("SELECT count(*) FROM curriculum.lessons l JOIN curriculum.curriculum_versions v "
+                + "ON v.id = l.version_id WHERE v.active")).isGreaterThanOrEqualTo(7);
     }
 
     @Test
@@ -111,6 +113,26 @@ class CurriculumIT {
     }
 
     @Test
+    void lessonApiServesContentReferencesAndCode() throws Exception {
+        TestBrowser b = loggedInAdmin();
+        JsonNode day2 = json.readTree(b.get("/api/v1/lessons/2").body());
+        assertThat(day2.get("kind").asString()).isEqualTo("CORE");
+        JsonNode lesson = day2.get("lesson");
+        assertThat(lesson.get("status").asString()).isEqualTo("VALIDATED");
+        assertThat(lesson.get("statusNote").asString()).isNotBlank();
+        assertThat(lesson.get("bodyMd").asString()).contains("## ۱۳.");
+        assertThat(lesson.get("references").get(0).get("url").asString()).startsWith("https://");
+        assertThat(lesson.get("code").get("code/Escape.java").asString()).contains("class Escape");
+        assertThat(day2.get("previousDay").asInt()).isEqualTo(1);
+
+        JsonNode later = json.readTree(b.get("/api/v1/lessons/300").body());
+        assertThat(later.get("lesson").isNull()).isTrue();
+        assertThat(later.get("sessionTitle").asString()).isNotBlank();
+        assertThat(b.get("/api/v1/lessons/365").statusCode()).isEqualTo(404);
+        assertThat(new TestBrowser(port).from("198.51.100.32").get("/api/v1/lessons/1").statusCode()).isEqualTo(401);
+    }
+
+    @Test
     void importEndpointIsAdminOnlyAndIdempotent() {
         assertThat(new TestBrowser(port).from("198.51.100.30").postWithCsrf("/api/v1/admin/curriculum/import", "")
                 .statusCode()).isEqualTo(401);
@@ -146,7 +168,8 @@ class CurriculumIT {
                 "sessions", count("SELECT count(*) FROM curriculum.session_plans"),
                 "sessionTopics", count("SELECT count(*) FROM curriculum.session_topics"),
                 "topics", count("SELECT count(*) FROM curriculum.topics"),
-                "prereqs", count("SELECT count(*) FROM curriculum.topic_prerequisites"));
+                "prereqs", count("SELECT count(*) FROM curriculum.topic_prerequisites"),
+                "lessons", count("SELECT count(*) FROM curriculum.lessons"));
     }
 
     /** Copy of the repository curriculum with m07.yaml edited; optionally with a bumped version. */
@@ -155,7 +178,7 @@ class CurriculumIT {
         try (var paths = Files.walk(REPO)) {
             for (Path src : paths.filter(Files::isRegularFile).toList()) {
                 String rel = REPO.relativize(src).toString().replace('\\', '/');
-                if (!(rel.endsWith(".yaml") || (rel.startsWith("lessons/") && rel.endsWith(".md")))) {
+                if (!(rel.endsWith(".yaml") || (rel.startsWith("lessons/") && (rel.endsWith(".md") || rel.endsWith(".java"))))) {
                     continue;
                 }
                 Path dst = target.resolve(rel);

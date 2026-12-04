@@ -1,7 +1,26 @@
+---
+id: m01-w01-d03
+title: "Day 3 — Garbage Collection: Generational Hypothesis، G1 و ZGC"
+kind: CORE
+status: VALIDATED
+statusNote: "منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده"
+difficulty: 3
+minutes: 60
+topics: [java.garbage-collection]
+code: [code/GcDemo.java]
+references:
+  - {title: "HotSpot GC Tuning Guide (JDK 25) — Garbage Collector Implementation", url: https://docs.oracle.com/en/java/javase/25/gctuning/garbage-collector-implementation.html}
+  - {title: "Available Collectors", url: https://docs.oracle.com/en/java/javase/25/gctuning/available-collectors.html}
+  - {title: "Ergonomics", url: https://docs.oracle.com/en/java/javase/25/gctuning/ergonomics.html}
+  - {title: "Garbage-First (G1) Garbage Collector", url: https://docs.oracle.com/en/java/javase/25/gctuning/garbage-first-g1-garbage-collector1.html}
+  - {title: "JEP 439: Generational ZGC", url: https://openjdk.org/jeps/439}
+  - {title: "JEP 474: ZGC: Generational Mode by Default", url: https://openjdk.org/jeps/474}
+  - {title: "JEP 490: ZGC: Remove the Non-Generational Mode", url: https://openjdk.org/jeps/490}
+  - {title: "The java Command (-Xlog)", url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html}
+---
 # Day 3 — Garbage Collection: Generational Hypothesis، G1 و ZGC
 
 **ماه ۱ · هفته ۱ · روز ۳** · سختی: ۳ از ۵ · زمان: ۶۰ دقیقه · Competency: CS، Java، Performance
-**وضعیت کیفیت:** VALIDATED (منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده)
 
 | Review | Lesson | Practice | Exercise | Quiz | Journal |
 |---|---|---|---|---|---|

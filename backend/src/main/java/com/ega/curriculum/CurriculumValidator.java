@@ -5,8 +5,6 @@ import com.ega.curriculum.SyllabusModel.Session;
 import com.ega.curriculum.SyllabusModel.SessionKind;
 import com.ega.curriculum.SyllabusModel.Topic;
 import com.ega.curriculum.SyllabusModel.Week;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.HashMap;
@@ -26,7 +24,6 @@ final class CurriculumValidator {
             Set.of("JAVA", "SPRING", "CS", "DB", "ARCH", "DIST", "SD", "INFRA", "PERF", "SEC", "LEAD");
     private static final Pattern VERSION = Pattern.compile("\\d{4}\\.\\d{1,2}\\.\\d{1,3}");
     private static final Pattern SLUG = Pattern.compile("[a-z]+\\.[a-z0-9-]+");
-    private static final Pattern LESSON_REF = Pattern.compile("m\\d{2}/w\\d{2}/d\\d{2}-[a-z0-9-]+");
     private static final Set<SessionKind> WEEKDAY_KINDS = EnumSet.of(SessionKind.CORE, SessionKind.PROJECT, SessionKind.EXAM);
     private static final Set<SessionKind> DAY6_KINDS = EnumSet.of(SessionKind.LAB, SessionKind.EXAM);
     private static final Set<SessionKind> DAY7_KINDS = EnumSet.of(SessionKind.REVIEW, SessionKind.EXAM);
@@ -34,15 +31,23 @@ final class CurriculumValidator {
     private CurriculumValidator() {
     }
 
-    /** @param lessonsDir where lesson files live (curriculum/lessons); lesson refs must exist as .md there */
-    static List<String> validate(LoadedCurriculum c, Path lessonsDir) {
-        List<String> errors = new ArrayList<>();
+    static List<String> validate(LoadedCurriculum c) {
+        List<String> errors = new ArrayList<>(c.problems());
         var manifest = c.manifest();
         if (manifest.version() == null || !VERSION.matcher(manifest.version()).matches()) {
             errors.add("curriculum.yaml: version must look like YYYY.M.N, was " + manifest.version());
         }
         if (manifest.weeks() != 52 || manifest.daysPerWeek() != 7) {
             errors.add("curriculum.yaml: expected 52 weeks × 7 days");
+        }
+
+        if (c.sourceHosts().isEmpty()) {
+            errors.add("sources.yaml: at least one allowed host is required");
+        }
+        for (String h : c.sourceHosts()) {
+            if (h == null || !h.matches("[a-z0-9.-]+\\.[a-z]{2,}")) {
+                errors.add("sources.yaml: invalid host " + h);
+            }
         }
 
         Map<String, Topic> topics = new HashMap<>();
@@ -111,7 +116,12 @@ final class CurriculumValidator {
                     continue;
                 }
                 for (int i = 0; i < 7; i++) {
-                    validateSession(w.sessions().get(i), i + 1, wk, topics, lessonsDir, errors);
+                    Session s = w.sessions().get(i);
+                    validateSession(s, i + 1, wk, topics, errors);
+                    LessonFile lesson = s.lesson() == null ? null : c.lessons().get(s.lesson());
+                    if (lesson != null && s.kind() != null) {
+                        LessonValidator.validate(lesson, s, topics.keySet(), c.sourceHosts(), errors);
+                    }
                 }
             }
         }
@@ -125,7 +135,7 @@ final class CurriculumValidator {
     }
 
     private static void validateSession(Session s, int expectedDay, String wk, Map<String, Topic> topics,
-                                        Path lessonsDir, List<String> errors) {
+                                        List<String> errors) {
         String where = wk + " day " + expectedDay;
         if (s.day() != expectedDay) {
             errors.add(where + ": day must be " + expectedDay + ", was " + s.day());
@@ -158,15 +168,6 @@ final class CurriculumValidator {
         }
         if (s.difficulty() != null && (s.difficulty() < 1 || s.difficulty() > 5)) {
             errors.add(where + ": difficulty must be 1..5");
-        }
-        if (s.lesson() != null) {
-            if (!LESSON_REF.matcher(s.lesson()).matches()) {
-                errors.add(where + ": lesson ref must look like m01/w01/d01-slug, was " + s.lesson());
-            } else if (lessonsDir != null && !Files.isRegularFile(lessonsDir.resolve(s.lesson() + ".md"))) {
-                errors.add(where + ": lesson file not found: " + s.lesson() + ".md");
-            }
-        } else if (s.statusOrDefault() != SyllabusModel.ContentStatus.SYLLABUS) {
-            errors.add(where + ": contentStatus " + s.statusOrDefault() + " needs a lesson ref");
         }
     }
 

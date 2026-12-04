@@ -1,7 +1,22 @@
+---
+id: m01-w01-d04
+title: "Day 4 — Class Loading: Loading، Linking، Initialization و ClassLoaderها"
+kind: CORE
+status: VALIDATED
+statusNote: "منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده"
+difficulty: 3
+minutes: 60
+topics: [java.class-loading]
+code: [code/LoaderDemo.java]
+references:
+  - {title: "JVMS SE 25, Chapter 5 — Loading, Linking, and Initializing", url: https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html}
+  - {title: "JLS SE 25, §12.4.1 When Initialization Occurs", url: https://docs.oracle.com/javase/specs/jls/se25/html/jls-12.html}
+  - {title: "java.lang.ClassLoader Javadoc (JDK 25)", url: https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/ClassLoader.html}
+  - {title: "The java Command (-Xlog:class+load)", url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html}
+---
 # Day 4 — Class Loading: Loading، Linking، Initialization و ClassLoaderها
 
 **ماه ۱ · هفته ۱ · روز ۴** · سختی: ۳ از ۵ · زمان: ۶۰ دقیقه · Competency: Java، CS، Spring Boot
-**وضعیت کیفیت:** VALIDATED (منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده)
 
 | Review | Lesson | Practice | Exercise | Quiz | Journal |
 |---|---|---|---|---|---|

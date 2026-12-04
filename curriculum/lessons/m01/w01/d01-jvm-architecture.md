@@ -1,7 +1,24 @@
+---
+id: m01-w01-d01
+title: "Day 1 — JVM Architecture: Run-Time Data Areas و Frame"
+kind: CORE
+status: VALIDATED
+statusNote: "منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده"
+difficulty: 2
+minutes: 60
+topics: [java.jvm-architecture]
+code: [code/JvmTour.java]
+references:
+  - {title: "JVMS SE 25, Chapter 2 — The Structure of the Java Virtual Machine (§2.5 Run-Time Data Areas, §2.6 Frames)", url: https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-2.html}
+  - {title: "JVMS SE 25, Chapter 5 — Loading, Linking, and Initializing (پیش‌خوان روز ۴)", url: https://docs.oracle.com/javase/specs/jvms/se25/html/jvms-5.html}
+  - {title: "JEP 122 — Remove the Permanent Generation", url: https://openjdk.org/jeps/122}
+  - {title: "The java Command (JDK 25) — -Xss, -Xmx, -XX:MaxMetaspaceSize, -Xlog", url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/java.html}
+  - {title: "The javap Command (JDK 25)", url: https://docs.oracle.com/en/java/javase/25/docs/specs/man/javap.html}
+  - {title: "Java Virtual Machine Technology Overview (JDK 25 VM Guide)", url: https://docs.oracle.com/en/java/javase/25/vm/java-virtual-machine-technology-overview.html}
+---
 # Day 1 — JVM Architecture: Run-Time Data Areas و Frame
 
 **ماه ۱ · هفته ۱ · روز ۱** · سختی: ۲ از ۵ · زمان: ۶۰ دقیقه · Competency: CS، Java
-**وضعیت کیفیت:** VALIDATED (منابع خوانده و کد اجرا شده؛ هنوز بازبینی انسانی نشده)
 
 | بخش | زمان |
 |---|---|

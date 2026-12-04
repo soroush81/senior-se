@@ -22,7 +22,8 @@ class CurriculumValidatorTest {
     @Test
     void repositorySyllabusIsValid() {
         LoadedCurriculum c = CurriculumLoader.load(REPO_CURRICULUM);
-        assertThat(CurriculumValidator.validate(c, REPO_CURRICULUM.resolve("lessons"))).isEmpty();
+        assertThat(CurriculumValidator.validate(c)).isEmpty();
+        assertThat(c.lessons()).hasSizeGreaterThanOrEqualTo(7);
         assertThat(c.months()).hasSize(12);
         assertThat(c.months().stream().mapToInt(m -> m.weeks().size()).sum()).isEqualTo(52);
         assertThat(c.months().stream().flatMap(m -> m.weeks().stream()).mapToInt(w -> w.sessions().size()).sum())
@@ -73,6 +74,52 @@ class CurriculumValidatorTest {
                 .anyMatch(p -> p.contains("lesson file not found: m01/w01/d04-does-not-exist.md"));
     }
 
+    static final String D02 = "lessons/m01/w01/d02-heap-stack-object-layout.md";
+
+    @Test
+    void urlThatIsNotADeclaredReferenceIsReported() throws IOException {
+        assertThat(problems(D02, s -> s.replace("## ۱۳. نکات کلیدی", "See https://docs.oracle.com/extra\n\n## ۱۳. نکات کلیدی")))
+                .anyMatch(p -> p.contains("not a declared reference: https://docs.oracle.com/extra"));
+    }
+
+    @Test
+    void referenceOnAHostOutsideTheAllowlistIsReported() throws IOException {
+        assertThat(problems(D02, s -> s.replace("https://openjdk.org/projects/code-tools/jol/",
+                "https://example.com/jol")))
+                .anyMatch(p -> p.contains("reference host not in sources.yaml: example.com"));
+    }
+
+    @Test
+    void missingLessonPartIsReported() throws IOException {
+        assertThat(problems(D02, s -> s.replace("## ۸. Trade-offها", "## Trade-offها")))
+                .anyMatch(p -> p.contains("need sections ## ۱. .. ## ۱۳."));
+    }
+
+    @Test
+    void unlistedCodeLinkIsReported() throws IOException {
+        assertThat(problems(D02, s -> s.replace("code: [code/Escape.java]", "code: []")))
+                .anyMatch(p -> p.contains("linked code file is not listed in front matter: code/Escape.java"));
+    }
+
+    @Test
+    void lessonTopicsMustMatchTheSession() throws IOException {
+        assertThat(problems(D02, s -> s.replace("topics: [java.memory-layout]", "topics: [java.jit]")))
+                .anyMatch(p -> p.contains("differ from the session's"));
+    }
+
+    @Test
+    void lessonWithoutFrontMatterIsReported() throws IOException {
+        assertThat(problems(D02, s -> s.substring(s.indexOf("\n---\n") + 5)))
+                .anyMatch(p -> p.contains("missing YAML front matter"));
+    }
+
+    @Test
+    void lessonEditChangesTheChecksum() throws IOException {
+        Path changed = copyWith(D02, s -> s.replace("Escape Analysis", "Escape analysis"));
+        assertThat(CurriculumLoader.load(changed).checksum())
+                .isNotEqualTo(CurriculumLoader.load(REPO_CURRICULUM).checksum());
+    }
+
     @Test
     void unknownYamlKeysAreRejected() throws IOException {
         Path copy = copyWith("syllabus/m06.yaml", s -> s.replace("difficulty: 4", "difficulty: 4\nunexpected: 1"));
@@ -82,7 +129,7 @@ class CurriculumValidatorTest {
 
     private List<String> problems(String file, UnaryOperator<String> edit) throws IOException {
         Path copy = copyWith(file, edit);
-        return CurriculumValidator.validate(CurriculumLoader.load(copy), copy.resolve("lessons"));
+        return CurriculumValidator.validate(CurriculumLoader.load(copy));
     }
 
     /** Copies curriculum.yaml, topics.yaml, syllabus/ and lessons/*.md, editing one file (edit may be null). */
@@ -91,7 +138,7 @@ class CurriculumValidatorTest {
         try (var paths = Files.walk(REPO_CURRICULUM)) {
             for (Path src : paths.filter(Files::isRegularFile).toList()) {
                 String rel = REPO_CURRICULUM.relativize(src).toString().replace('\\', '/');
-                if (!(rel.endsWith(".yaml") || (rel.startsWith("lessons/") && rel.endsWith(".md")))) {
+                if (!(rel.endsWith(".yaml") || (rel.startsWith("lessons/") && (rel.endsWith(".md") || rel.endsWith(".java"))))) {
                     continue;
                 }
                 Path dst = target.resolve(rel);
