@@ -17,9 +17,20 @@ spring:
   mvc:
     problemdetails:
       enabled: true
+  session:
+    timeout: 8h            # idle timeout; absolute lifetime: ega.identity.session-absolute-timeout
+    jdbc:
+      initialize-schema: never   # tables come from Flyway (V2__identity.sql)
 
 server:
   shutdown: graceful
+  servlet:
+    session:
+      cookie:
+        name: EGA_SESSION
+        http-only: true
+        same-site: lax
+        secure: ${EGA_COOKIE_SECURE:false}   # true in the prod profile
   error:
     include-stacktrace: never
 
@@ -38,3 +49,9 @@ ega:
   default-timezone: ${EGA_DEFAULT_TIMEZONE:Europe/Amsterdam}
   ai-provider: ${EGA_AI_PROVIDER:none}
   public-base-url: ${APP_PUBLIC_BASE_URL:http://localhost:8080}
+  identity:
+    admin-email: ${EGA_ADMIN_EMAIL:}
+    admin-initial-password: ${EGA_ADMIN_INITIAL_PASSWORD:}
+    login-max-failures: 5
+    login-failure-window: 15m
+    session-absolute-timeout: 14d

@@ -1,13 +1,59 @@
-import { ActionIcon, AppShell, Burger, Group, NavLink, ScrollArea, Text, Title, useMantineColorScheme } from '@mantine/core';
+import { ActionIcon, AppShell, Burger, Button, Center, Group, Loader, NavLink, ScrollArea, Text, Title, useMantineColorScheme } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { useEffect } from 'react';
 import { NavLink as RouterNavLink, Route, Routes } from 'react-router';
+import { fetchMe, logout, type Me } from './api';
+import { ForcedPasswordChange } from './auth/ForcedPasswordChange';
+import { LoginPage } from './auth/LoginPage';
 import { ComingSoonPage } from './pages/ComingSoonPage';
 import { HomePage } from './pages/HomePage';
+import { SettingsPage } from './pages/SettingsPage';
 import { sections } from './sections';
 
+/** Decides between login, forced password change and the app itself. */
 export function App() {
+  const queryClient = useQueryClient();
+  const me = useQuery({ queryKey: ['me'], queryFn: fetchMe, retry: false });
+  const refreshMe = () => queryClient.invalidateQueries({ queryKey: ['me'] });
+
+  if (me.isPending) {
+    return (
+      <Center mih="100vh">
+        <Loader aria-label="در حال بارگذاری" />
+      </Center>
+    );
+  }
+  if (me.isError) {
+    return (
+      <Center mih="100vh" p="md">
+        <Text>اتصال به سرور برقرار نشد. ({me.error.message})</Text>
+      </Center>
+    );
+  }
+  if (me.data === null) {
+    return <LoginPage onLoggedIn={refreshMe} />;
+  }
+  if (me.data.mustChangePassword) {
+    return <ForcedPasswordChange onChanged={refreshMe} />;
+  }
+  return <Shell me={me.data} />;
+}
+
+function Shell({ me }: { me: Me }) {
+  const queryClient = useQueryClient();
   const [opened, { toggle, close }] = useDisclosure();
-  const { colorScheme, toggleColorScheme } = useMantineColorScheme();
+  const { colorScheme, setColorScheme, toggleColorScheme } = useMantineColorScheme();
+
+  const savedTheme = me.preferences.theme;
+  useEffect(() => {
+    setColorScheme(savedTheme);
+  }, [savedTheme, setColorScheme]);
+
+  async function signOut() {
+    await logout();
+    queryClient.setQueryData(['me'], null);
+  }
 
   return (
     <AppShell
@@ -16,19 +62,23 @@ export function App() {
       padding="md"
     >
       <AppShell.Header>
-        <Group h="100%" px="md" justify="space-between">
-          <Group gap="sm">
+        <Group h="100%" px="md" justify="space-between" wrap="nowrap">
+          <Group gap="sm" wrap="nowrap">
             <Burger opened={opened} onClick={toggle} hiddenFrom="sm" size="sm" aria-label="منو" />
-            <Title order={4} dir="ltr">Engineering Growth Academy</Title>
+            <Title order={4} dir="ltr" visibleFrom="xs">Engineering Growth Academy</Title>
+            <Title order={4} dir="ltr" hiddenFrom="xs">EGA</Title>
           </Group>
-          <ActionIcon
-            variant="default"
-            size="lg"
-            onClick={toggleColorScheme}
-            aria-label={colorScheme === 'dark' ? 'تم روشن' : 'تم تیره'}
-          >
-            <Text size="sm" aria-hidden>{colorScheme === 'dark' ? '☀' : '☾'}</Text>
-          </ActionIcon>
+          <Group gap="xs" wrap="nowrap">
+            <ActionIcon
+              variant="default"
+              size="lg"
+              onClick={toggleColorScheme}
+              aria-label={colorScheme === 'dark' ? 'تم روشن' : 'تم تیره'}
+            >
+              <Text size="sm" aria-hidden>{colorScheme === 'dark' ? '☀' : '☾'}</Text>
+            </ActionIcon>
+            <Button variant="default" size="xs" h={34} onClick={signOut}>خروج</Button>
+          </Group>
         </Group>
       </AppShell.Header>
 
@@ -52,9 +102,10 @@ export function App() {
 
       <AppShell.Main>
         <Routes>
-          <Route path="/" element={<HomePage />} />
+          <Route path="/" element={<HomePage me={me} />} />
+          <Route path="/settings" element={<SettingsPage me={me} />} />
           {sections
-            .filter((s) => s.path !== '/')
+            .filter((s) => s.path !== '/' && s.path !== '/settings')
             .map((s) => (
               <Route key={s.path} path={s.path} element={<ComingSoonPage section={s} />} />
             ))}

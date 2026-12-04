@@ -32,6 +32,11 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       EGA_DEFAULT_TIMEZONE: ${EGA_DEFAULT_TIMEZONE:-Europe/Amsterdam}
       EGA_AI_PROVIDER: none
+      SPRING_PROFILES_ACTIVE: prod
+      EGA_COOKIE_SECURE: ${EGA_COOKIE_SECURE:-true}
+      # Used only on first start, when no user exists. Remove from .env after the first login.
+      EGA_ADMIN_EMAIL: ${EGA_ADMIN_EMAIL:-}
+      EGA_ADMIN_INITIAL_PASSWORD: ${EGA_ADMIN_INITIAL_PASSWORD:-}
       APP_PUBLIC_BASE_URL: ${APP_PUBLIC_BASE_URL:-http://localhost:8080}
     ports:
       - "127.0.0.1:8080:8080"   # localhost only; put a TLS reverse proxy in front for remote access

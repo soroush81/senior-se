@@ -5,7 +5,7 @@ Target checklist: OWASP ASVS 4.0 Level 2 (relevant sections); OWASP Top 10 revie
 ## 1. Authentication & sessions (ADR-0007)
 - Email + password; **Argon2id** (Spring Security `Argon2PasswordEncoder`, tuned to ~200–500 ms); min length 12, breached-password check optional offline list.
 - Server-side sessions (Spring Session JDBC); cookie `HttpOnly; Secure; SameSite=Lax; Path=/`; session id rotated on login; idle 8 h, absolute 14 d; logout invalidates server-side.
-- Login rate limit: 5 failures / 15 min per account + per IP (Bucket4j, in-memory for single instance; DB-backed if scaled).
+- Login rate limit: 5 failures / 15 min per account + per IP. *Implemented (M1) as a small in-memory sliding window (`LoginAttemptLimiter`) instead of Bucket4j: one dependency less, same behavior for a single instance; state resets on restart. Move to a DB-backed limiter if the app is ever scaled out.*
 - Optional TOTP 2FA (post-MVP).
 - Bootstrap admin from env; forced password change at first login.
 
@@ -40,7 +40,7 @@ Target checklist: OWASP ASVS 4.0 Level 2 (relevant sections); OWASP Top 10 revie
 Login (above); mentor (per user: e.g., 60 msgs/hour + budget cap); Telegram inbound per chat; link-token creation (5/hour).
 
 ## 8. Audit logging
-See DATABASE_DESIGN §5. Sensitive operations audited; audit log append-only for the app role (no UPDATE/DELETE grant).
+See DATABASE_DESIGN §5. *M1: IP and user agent are stored as HMAC-SHA256 (truncated) with a random per-installation key (`identity.installation_keys`), so they are comparable but not reversible. Failed logins record only the email domain. Append-only grants come with the separate DB roles (M14).* Sensitive operations audited; audit log append-only for the app role (no UPDATE/DELETE grant).
 
 ## 9. Data protection
 - DB not exposed publicly (compose internal network); app DB user has least privilege (no DDL in prod; Flyway uses a separate migration user).

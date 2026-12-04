@@ -5,10 +5,10 @@ automated test suite is green in CI. "Verified" = automated test and/or a record
 `docs/plan/VERIFICATION_LOG.md`.
 
 ## 1. Authentication
-- [ ] AC-1.1 Admin bootstrap user is created from env only once; no default password exists in code.
-- [ ] AC-1.2 Wrong password ×5 → rate limited (429) for 15 min; login events audited.
-- [ ] AC-1.3 Session cookie is HttpOnly, Secure (in prod profile), SameSite=Lax; state-changing requests without CSRF token → 403.
-- [ ] AC-1.4 Unauthenticated API calls → 401; another user's resource → 404 (no existence leak).
+- [x] AC-1.1 Admin bootstrap user is created from env only once; no default password exists in code.
+- [x] AC-1.2 Wrong password ×5 → rate limited (429) for 15 min; login events audited.
+- [x] AC-1.3 Session cookie is HttpOnly, Secure (in prod profile), SameSite=Lax; state-changing requests without CSRF token → 403. *(M1: `IdentityIT` + browser check of the prod container: httpOnly, secure, Lax.)*
+- [ ] AC-1.4 Unauthenticated API calls → 401; another user's resource → 404 (no existence leak). *(401 part verified in M1 — `IdentityIT`; the 404 part needs user-owned resources and is tested from M4 on.)*
 
 ## 2. Dashboard
 - [ ] AC-2.1 Shows: current phase/month/week, today's session + status, daily progress, total hours, weekly completion, 11 competency scores, weakest 3 domains, streak, monthly goals.

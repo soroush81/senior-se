@@ -1,15 +1,15 @@
 import { Alert, Badge, Card, Group, Loader, Stack, Text, Title } from '@mantine/core';
 import { useQuery } from '@tanstack/react-query';
-import { fetchSystemInfo } from '../api';
+import { fetchSystemInfo, type Me } from '../api';
 
-export function HomePage() {
+export function HomePage({ me }: { me: Me }) {
   const info = useQuery({ queryKey: ['system-info'], queryFn: fetchSystemInfo, retry: false });
 
   return (
     <Stack gap="md">
-      <Title order={2}>داشبورد</Title>
+      <Title order={2}>سلام {me.displayName}</Title>
       <Text c="dimmed">
-        نسخه‌ی پایه (M0). داشبورد کامل با درس امروز، پیشرفت و Competencyها در M4 ساخته می‌شود.
+        ورود و تنظیمات آماده است (M1). داشبورد کامل با درس امروز، پیشرفت و Competencyها در M4 ساخته می‌شود.
       </Text>
       <Card withBorder padding="lg" radius="md">
         <Title order={4} mb="sm">وضعیت سیستم</Title>
@@ -32,12 +32,19 @@ export function HomePage() {
               زمان محلی: <span dir="ltr">{info.data.localTimeInDefaultZone.replace('T', ' ').slice(0, 16)}</span>
             </Text>
             <Text>
-              AI provider: <span dir="ltr">{info.data.aiProvider}</span>{' '}
-              {info.data.aiProvider === 'none' && '(طبق ADR-0009: بدون هزینه‌ی API)'}
+              هوش مصنوعی در اپ: <span dir="ltr">{info.data.aiProvider}</span>
             </Text>
+            {info.data.aiProvider === 'none' && (
+              <Text size="sm" c="dimmed">اپ هیچ فراخوانی پولی API ندارد (ADR-0009).</Text>
+            )}
           </Stack>
         )}
       </Card>
+      {!me.preferences.curriculumStartDate && (
+        <Alert color="yellow" title="تاریخ شروع دوره تنظیم نشده">
+          از بخش «تنظیمات» تاریخ شروع را وارد کن تا «درس امروز» محاسبه شود.
+        </Alert>
+      )}
     </Stack>
   );
 }

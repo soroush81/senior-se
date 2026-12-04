@@ -4,7 +4,7 @@ A personal, AI-assisted engineering academy that takes a mid-level Java/Spring B
 Senior level (and toward Tech Lead) in 12 months at 1 hour/day. Web app (primary) + Telegram bot
 (secondary), one backend and one learner record.
 
-**Status:** M0 (foundation) done: backend skeleton, RTL web shell, Docker Compose, CI. Week 1 lessons are in
+**Status:** M0 (foundation) and M1 (login, sessions, CSRF, rate limit, audit log, settings) done. Week 1 lessons are in
 [curriculum/lessons/m01/w01](curriculum/lessons/m01/w01). Design: [docs/00_DESIGN_REVIEW.md](docs/00_DESIGN_REVIEW.md).
 
 | Area | Document |
@@ -19,11 +19,14 @@ Senior level (and toward Tech Lead) in 12 months at 1 hour/day. Web app (primary
 **Server (Docker Compose, PostgreSQL + app):**
 
 ```bash
-cp deploy/.env.example deploy/.env   # then set a long random DB_PASSWORD
+cp deploy/.env.example deploy/.env   # set DB_PASSWORD, EGA_ADMIN_EMAIL, EGA_ADMIN_INITIAL_PASSWORD
 docker compose -f deploy/docker-compose.yml --env-file deploy/.env up -d --build
 ```
 
-Open http://localhost:8080. The port is bound to localhost only; use a TLS reverse proxy for remote access.
+Open http://localhost:8080 and log in with the admin email and initial password; you must change the password
+at first login. Then remove the two `EGA_ADMIN_*` lines from `.env`. The session cookie is `Secure` by default
+(HTTPS only; browsers allow it on `localhost`). The port is bound to localhost only; use a TLS reverse proxy
+for remote access.
 
 **Development:**
 

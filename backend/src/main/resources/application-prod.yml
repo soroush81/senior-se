@@ -1,0 +1,7 @@
+# Production: behind a TLS reverse proxy (Caddy) on the same host.
+server:
+  forward-headers-strategy: native   # trust X-Forwarded-* from the local reverse proxy (port bound to 127.0.0.1)
+  servlet:
+    session:
+      cookie:
+        secure: ${EGA_COOKIE_SECURE:true}
