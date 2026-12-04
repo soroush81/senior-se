@@ -105,10 +105,13 @@ starting tomorroe one month ahead yes 5+1+1 is okay"
 | Generation | One month ahead | `/generate-month` each month |
 | Week | 5 + 1 + 1 | As in the roadmap |
 
-## 7. Still open
-1. **Timezone** (IANA name, e.g. `Asia/Tehran`). The system must not assume one.
-2. **Server:** do you already have one? If not: a paid VPS (about $4–6/month) or a free tier (e.g. Oracle Cloud
-   Always Free; free capacity is not always available). Telegram polling also works from any always-on machine.
-3. **Source access:** this Claude environment blocks official documentation hosts (docs.oracle.com, openjdk.org,
-   …). Lessons must cite sources that were actually read, so these hosts need to be allowed in the environment's
-   network settings before lesson content is written.
+## 7. Owner answers, round 2 (2026-12-04)
+Quoted: "netherland/ free option"
+
+| Question | Answer | Effect |
+|---|---|---|
+| Timezone | Netherlands | Default `Europe/Amsterdam` (configurable in preferences; DST handled by the IANA rules) |
+| Server | Free option | Plan: Oracle Cloud Always Free VM (Amsterdam region if capacity allows). Free capacity is not guaranteed; fallback is any always-on machine with Telegram polling. Set up at M14; nothing is paid |
+| Sources | Environment "Engineering Growth Academy" created with official doc hosts allowed | Lessons cite only sources read in-session |
+
+Learning started 2026-12-05 with Day 1. Lessons are delivered as rendered pages until the app exists.
