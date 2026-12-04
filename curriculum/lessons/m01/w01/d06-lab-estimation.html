@@ -1,0 +1,210 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Day 6 — System Design Lab #1: Back-of-the-Envelope Estimation</title><style>
+*{box-sizing:border-box}html,body{overflow-x:hidden}
+:root{color-scheme:light dark;--bg:#fbfaf7;--fg:#1d1d1f;--mut:#666;--acc:#2b6cb0;--code:#f1efe9;--bd:#ddd}
+@media(prefers-color-scheme:dark){:root{--bg:#16171a;--fg:#e9e9ea;--mut:#9a9a9a;--acc:#7fb3ff;--code:#23252a;--bd:#333}}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.9 Vazirmatn,"Segoe UI",Tahoma,sans-serif}
+main{max-width:820px;margin:auto;padding:20px 16px 60px;min-width:0;overflow-wrap:anywhere}
+h1{font-size:1.45em;line-height:1.5}h2{margin-top:2em;border-bottom:1px solid var(--bd);padding-bottom:.2em;font-size:1.2em}
+pre,code{direction:ltr;text-align:left;font-family:"JetBrains Mono",Menlo,Consolas,monospace;font-size:.85em}
+code{background:var(--code);padding:1px 5px;border-radius:4px;unicode-bidi:isolate;overflow-wrap:anywhere}
+pre{max-width:100%;background:var(--code);padding:12px;border-radius:8px;overflow-x:auto;line-height:1.5}
+pre code{padding:0;background:none;overflow-wrap:normal}
+table{border-collapse:collapse;display:block;max-width:100%;overflow-x:auto;font-size:.92em}
+th,td{border:1px solid var(--bd);padding:6px 8px;vertical-align:top}
+blockquote{margin:1em 0;padding:.2em 1em;border-inline-start:4px solid var(--acc);color:var(--mut)}
+details{background:var(--code);padding:10px 14px;border-radius:8px}summary{cursor:pointer;font-weight:600}
+a{color:var(--acc)}pre.mermaid{text-align:center;background:transparent;direction:ltr}
+</style></head><body><main><h1>Day 6 — System Design Lab #1: Back-of-the-Envelope Estimation</h1>
+<p><strong>ماه ۱ · هفته ۱ · روز ۶ (Lab)</strong> · سختی: ۲ از ۵ · زمان: ۶۰ دقیقه · Competency: System Design
+<strong>نوع:</strong> Lab. جواب مرجع (reference) <strong>بعد از</strong> تلاش خودت باز می‌شود. اول بنویس، بعد نگاه کن.
+<strong>وضعیت کیفیت:</strong> VALIDATED (فقط محاسبه با فرض‌های صریح؛ ادعای خارجی ندارد)</p>
+<table>
+<thead>
+<tr>
+<th>بخش</th>
+<th>زمان</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ابزار تخمین (درس کوتاه)</td>
+<td>۱۰</td>
+</tr>
+<tr>
+<td>تمرین ۱: QPS</td>
+<td>۱۰</td>
+</tr>
+<tr>
+<td>تمرین ۲: Storage</td>
+<td>۱۵</td>
+</tr>
+<tr>
+<td>تمرین ۳: Bandwidth و حافظه</td>
+<td>۱۵</td>
+</tr>
+<tr>
+<td>بازبینی با reference و Journal</td>
+<td>۱۰</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>۱. چرا؟</h2>
+<p>در هر مصاحبه‌ی System Design و هر جلسه‌ی معماری واقعی، اولین سؤال این است: «<strong>چقدر؟</strong>» چند request در ثانیه، چقدر داده در سال، و چند سرور. هدف دقت تا رقم آخر نیست. هدف <strong>مرتبه‌ی بزرگی (order of magnitude)</strong> درست و <strong>فرض‌های صریح</strong> است تا تصمیم معماری (یک DB یا sharding؟ cache لازم است؟) قابل دفاع باشد.</p>
+<h2>۲. ابزار تخمین (۱۰ دقیقه)</h2>
+<p><strong>عددهای ریاضی (دقیق):</strong></p>
+<table>
+<thead>
+<tr>
+<th>کمیت</th>
+<th>مقدار</th>
+<th>تقریب ذهنی</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ثانیه در روز</td>
+<td>86,400</td>
+<td>≈ 10⁵ (حدود ۱۵٪ بیشتر از واقعی)</td>
+</tr>
+<tr>
+<td>ثانیه در ماه (۳۰ روز)</td>
+<td>2,592,000</td>
+<td>≈ 2.5 × 10⁶</td>
+</tr>
+<tr>
+<td>روز در سال</td>
+<td>365</td>
+<td>≈ 400 برای محاسبه‌ی محافظه‌کارانه</td>
+</tr>
+<tr>
+<td>2¹⁰</td>
+<td>1,024</td>
+<td>≈ 10³ (KB)</td>
+</tr>
+<tr>
+<td>2²⁰ / 2³⁰ / 2⁴⁰</td>
+<td>MB / GB / TB</td>
+<td>≈ 10⁶ / 10⁹ / 10¹²</td>
+</tr>
+</tbody>
+</table>
+<p><strong>روش ۵ مرحله‌ای:</strong></p>
+<ol>
+<li><strong>فرض‌ها را بنویس</strong> (کاربر فعال روزانه = DAU، رفتار هر کاربر، اندازه‌ی هر رکورد).</li>
+<li><strong>میانگین</strong> را حساب کن: request در روز ÷ 10⁵ = QPS میانگین.</li>
+<li><strong>Peak</strong> را جدا حساب کن: ضریب peak را <strong>فرض</strong> کن (مثلاً ۲ تا ۵ برابر، یا اگر traffic در یک پنجره‌ی زمانی متمرکز است، از روی آن پنجره).</li>
+<li><strong>نسبت read به write</strong> را جدا کن.</li>
+<li><strong>Sanity check</strong>: «یک سرور معمولی این را تحمل می‌کند یا نه؟» عدد مطلق ظرفیت یک سرور را حفظ نکن. آن را با benchmark سیستم خودت بسنج (روز ۵).</li>
+</ol>
+<blockquote>
+<p>در این Lab عمداً «latency numbers» یا ظرفیت سرور معروف از اینترنت نمی‌آوریم. در دوره فقط عددی استفاده می‌شود که منبعش را خوانده یا خودمان اندازه گرفته‌ایم.</p>
+</blockquote>
+<h2>۳. مسئله</h2>
+<p><strong>Engineering Growth Academy به‌عنوان یک SaaS عمومی:</strong> فرض کن همین پلتفرم تو برای <strong>۲ میلیون کاربر ثبت‌نامی</strong> عرضه شود.</p>
+<ul>
+<li>۲۵٪ کاربران روزانه فعال‌اند (DAU).</li>
+<li>هر کاربر فعال در روز: ۱ جلسه‌ی درس، ۴۰ request API در طول جلسه (صفحه، heartbeat، quiz و …)، ۱ quiz attempt با ۶ جواب، ۱ journal با حدود ۱ KB متن، و ۱۰ پیام mentor با میانگین ۲ KB برای هر پیام (سؤال و جواب با هم).</li>
+<li>اعلان Telegram: ۸:۰۰ صبح <strong>به وقت محلی</strong> هر کاربر. فرض کن ۶۰٪ کاربران در <strong>یک</strong> time zone هستند.</li>
+<li>محتوای درس: ۳۶۴ درس × ۳۰ KB (برای همه مشترک).</li>
+</ul>
+<hr>
+<h2>۴. تمرین ۱: QPS (۱۰ دقیقه)</h2>
+<p>بنویس:</p>
+<ul>
+<li>(a) QPS میانگین API</li>
+<li>(b) QPS در peak، با فرض این‌که ۵۰٪ جلسه‌ها در یک پنجره‌ی ۳ ساعته‌ی شب (به وقت time zone اصلی) هستند</li>
+<li>(c) نرخ ارسال اعلان Telegram در ساعت ۸:۰۰. اگر بخواهی همه در ۶۰ ثانیه ارسال شوند، چند پیام در ثانیه می‌شود؟ این چه مشکلی با rate limit یک API بیرونی دارد؟ (rate limit واقعی Telegram را <strong>از مستندات رسمی‌اش</strong> بخوان؛ اینجا حدس نزن.)</li>
+</ul>
+<details><summary>Reference: تمرین ۱ (بعد از نوشتن جواب خودت باز کن)</summary><ul>
+<li>DAU = 2M × 0.25 = <strong>500,000</strong></li>
+<li>Request در روز = 500k × 40 = <strong>20M</strong>؛ QPS میانگین ≈ 20M / 10⁵ = <strong>200</strong> (دقیق: 20M / 86,400 ≈ 231)</li>
+<li>Peak: نیمی از 20M یعنی 10M request در ۳ ساعت (10,800 ثانیه) ≈ <strong>926 QPS</strong> (حدود ۴ برابر میانگین)</li>
+<li>اعلان: ۶۰٪ از 500k فعال… صبر کن: اعلان به <strong>همه‌ی کاربرانی</strong> می‌رود که اعلان را فعال کرده‌اند، نه فقط DAU. یک <strong>فرض</strong> بنویس، مثلاً ۵۰٪ از ۲M = 1M نفر اعلان فعال دارند. ۶۰٪ آن‌ها، یعنی <strong>600k پیام در ساعت ۸:۰۰</strong> در یک time zone. در ۶۰ ثانیه یعنی <strong>10,000 پیام در ثانیه</strong>.</li>
+<li>درس معماری: این burst باید <strong>صف</strong> شود و در یک پنجره پخش شود (مثلاً ۸:۰۰ تا ۸:۱۵ یعنی حدود 667 پیام در ثانیه)، با rate limiting سمت ما مطابق محدودیت مستند Telegram. این دقیقاً همان notification pipeline با outbox و retry است که در طراحی پلتفرم داریم.</li>
+<li>اشتباه رایج: محاسبه‌ی اعلان از روی DAU به‌جای کاربران دارای اعلان فعال، یا فراموش کردن تمرکز time zone.</li>
+</ul></details>
+
+<h2>۵. تمرین ۲: Storage (۱۵ دقیقه)</h2>
+<p>برای <strong>یک سال</strong> حساب کن:</p>
+<ul>
+<li>(a) mentor messages</li>
+<li>(b) journal و quiz answers (فرض: هر جواب ۲۰۰ بایت)</li>
+<li>(c) evidence records (فرض: هر جلسه ۱۵ رکورد × ۱۰۰ بایت)</li>
+<li>(d) محتوای درس‌ها</li>
+<li>(e) جمع کل، و با ضریب ۲ برای index و overhead</li>
+</ul>
+<details><summary>Reference: تمرین ۲</summary><p>روزانه (برای 500k DAU):</p>
+<ul>
+<li>Mentor: 500k × 10 × 2 KB = <strong>10 GB/روز</strong> ← سالانه ≈ 10 × 365 ≈ <strong>3.65 TB</strong></li>
+<li>Journal: 500k × 1 KB = 0.5 GB/روز؛ Quiz: 500k × 6 × 200 B = 0.6 GB/روز ← مجموعاً حدود 1.1 GB/روز ≈ <strong>0.4 TB/سال</strong></li>
+<li>Evidence: 500k × 15 × 100 B = 0.75 GB/روز ≈ <strong>0.27 TB/سال</strong></li>
+<li>درس‌ها: 364 × 30 KB ≈ <strong>11 MB</strong> (ناچیز و ثابت)</li>
+<li>جمع ≈ 4.3 TB/سال؛ با ضریب ۲ ≈ <strong>~9 TB/سال</strong></li>
+</ul>
+<p>درس معماری: <strong>۸۵٪ حجم مال mentor messages است.</strong> پس سیاست retention، خلاصه‌سازی گفتگوها یا ذخیره در storage ارزان‌تر (object storage) بیشترین اثر را دارد. evidence و quiz کوچک‌اند و باید در DB رابطه‌ای بمانند (برای query و competency). این همان «data-driven decision» است.</p></details>
+
+<h2>۶. تمرین ۳: Bandwidth و حافظه‌ی cache (۱۵ دقیقه)</h2>
+<ul>
+<li>(a) bandwidth خروجی peak برای API، با فرض میانگین پاسخ ۵ KB</li>
+<li>(b) اگر بخواهی همه‌ی درس‌ها را در حافظه‌ی هر سرور cache کنی، چقدر حافظه لازم است؟ ارزشش را دارد؟</li>
+<li>(c) اگر «context snapshot» هر کاربر فعال (۵۰ KB) را برای mentor در cache نگه داری، کل حافظه‌ی لازم چقدر است؟ در یک سرور جا می‌شود یا cache توزیع‌شده لازم است؟</li>
+</ul>
+<details><summary>Reference: تمرین ۳</summary><ul>
+<li>(a) 926 QPS × 5 KB ≈ 4.6 MB/s ≈ <strong>37 Mbit/s</strong> در peak. کوچک است و bandwidth گلوگاه نیست.</li>
+<li>(b) 11 MB. کاملاً بله: در حافظه‌ی process (مثلاً Caffeine) با تقریباً هیچ هزینه‌ای جا می‌شود. نیازی به Redis نیست.</li>
+<li>(c) 500k × 50 KB = <strong>25 GB</strong>. در یک سرور بزرگ ممکن است جا شود، ولی با چند instance هر کدام cache جدا و تکراری دارند. تصمیم واقعی بین این‌هاست: (۱) cache توزیع‌شده (Redis)، (۲) cache فقط برای کاربران <strong>همزمان</strong> (نه همه‌ی DAU؛ مثلاً اگر ۵٪ همزمان فعال باشند، 25k × 50 KB = 1.25 GB)، (۳) ساخت on-demand با TTL کوتاه.</li>
+<li>درس: «چند کاربر <strong>همزمان</strong>؟» سؤالی است که عدد را ۲۰ برابر تغییر می‌دهد. همیشه همزمانی را جدا از DAU تخمین بزن.</li>
+</ul></details>
+
+<hr>
+<h2>۷. ارزیابی خودت (rubric این Lab)</h2>
+<table>
+<thead>
+<tr>
+<th>معیار</th>
+<th>وزن</th>
+<th>سؤال از خودت</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>فرض‌ها صریح بودند؟</td>
+<td>۳۰٪</td>
+<td>هر عدد یک فرض نوشته‌شده پشتش داشت؟</td>
+</tr>
+<tr>
+<td>محاسبه درست</td>
+<td>۲۵٪</td>
+<td>واحدها (KB، MB، ثانیه) درست بودند؟</td>
+</tr>
+<tr>
+<td>Peak جدا از میانگین</td>
+<td>۱۵٪</td>
+<td>burst ساعت ۸ و پنجره‌ی شب را دیدی؟</td>
+</tr>
+<tr>
+<td>نتیجه‌ی معماری</td>
+<td>۲۰٪</td>
+<td>از عددها تصمیم گرفتی؟ (صف، retention، cache)</td>
+</tr>
+<tr>
+<td>Sanity check</td>
+<td>۱۰٪</td>
+<td>گفتی کدام عدد را باید با اندازه‌گیری واقعی تأیید کرد؟</td>
+</tr>
+</tbody>
+</table>
+<p>امتیاز خودت را از ۰ تا ۱۰۰ بنویس. وقتی Mentor در دسترس باشد، همین جواب‌ها را review می‌کند و امتیاز نهایی evidence ثبت می‌شود.</p>
+<h2>۸. سؤال‌های follow-up (مثل مصاحبه‌گر)</h2>
+<ol>
+<li>اگر DAU از ۲۵٪ به ۵۰٪ برسد، کدام بخش طراحی اول تحت فشار قرار می‌گیرد؟</li>
+<li>۳.۶۵ TB پیام mentor در سال: retention یک‌ساله با خلاصه‌سازی بعد از ۳۰ روز چقدر ذخیره می‌کند؟ (فرض خلاصه = ۱۰٪ حجم)</li>
+<li>burst اعلان ساعت ۸ را بدون صف حل کن. ممکن است؟ چه trade-offی دارد؟</li>
+</ol>
+<h2>۹. Journal</h2>
+<ul>
+<li>کجا فرضم با reference فرق داشت و چرا؟</li>
+<li>کدام عدد بیشتر غافلگیرم کرد؟</li>
+<li>امتیاز خودم طبق rubric: …</li>
+</ul></main><script type="module">import m from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";m.initialize({startOnLoad:true,securityLevel:"strict",theme:matchMedia("(prefers-color-scheme: dark)").matches?"dark":"default"});</script></body></html>
