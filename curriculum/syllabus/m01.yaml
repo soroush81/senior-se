@@ -16,7 +16,7 @@ weeks:
       - {day: 1, kind: CORE, title: "What system design is: components, trade-offs and a repeatable process", topics: [sd.process], lesson: m01/w01/d01-what-is-system-design}
       - {day: 2, kind: CORE, title: "Requirements: functional vs non-functional, constraints and clarifying questions", topics: [sd.requirements], lesson: m01/w01/d02-requirements}
       - {day: 3, kind: CORE, title: "Latency and throughput: percentiles, p99 and tail latency", topics: [sd.latency-throughput], lesson: m01/w01/d03-latency-throughput}
-      - {day: 4, kind: CORE, title: "Availability in numbers: nines, SLIs, SLOs and error budgets", topics: [perf.slo]}
+      - {day: 4, kind: CORE, title: "Availability in numbers: nines, SLIs, SLOs and error budgets", topics: [perf.slo], lesson: m01/w01/d04-availability-slo}
       - {day: 5, kind: CORE, title: "Back-of-the-envelope estimation: QPS, storage and bandwidth", topics: [sd.estimation]}
       - {day: 6, kind: LAB, title: "Lab: requirements and estimates for a photo-sharing app", topics: [sd.requirements, sd.estimation]}
       - {day: 7, kind: REVIEW, title: "مرور هفته ۱ و Weekly Assessment"}
